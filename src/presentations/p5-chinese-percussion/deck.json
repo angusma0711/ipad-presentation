@@ -1,0 +1,252 @@
+{
+  "title": "P5 · 中國打擊樂器",
+  "order": 2.2,
+  "assetBase": "/media/p5-chinese-percussion/",
+  "viewClass": "pc-view",
+  "tracks": [
+    {
+      "id": "bo",
+      "name": "鈸",
+      "material": "金屬類",
+      "method": "雙手各執一片，互相碰擊。",
+      "hint": "觀察兩片鈸如何接觸。",
+      "sample": "audio/bo.mp3",
+      "sampleLabel": "京劇鐃鈸樣本",
+      "source": "https://freesound.org/people/ajaysm/sounds/205975/",
+      "author": "ajaysm（Ajay Srinivasamurthy）",
+      "license": "CC BY 4.0",
+      "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+      "sourceTitle": "naobo_05",
+      "duration": null
+    },
+    {
+      "id": "muyu",
+      "name": "木魚",
+      "material": "木類",
+      "method": "用小木槌敲擊中空的木魚。",
+      "hint": "聽敲擊後的聲音怎樣消失。",
+      "sample": "audio/muyu.mp3",
+      "sampleLabel": "木魚錄音",
+      "source": "https://freesound.org/people/the_very_Real_Horst/sounds/205999/",
+      "author": "the_very_Real_Horst",
+      "license": "CC BY 4.0",
+      "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+      "sourceTitle": "Fischtrommel_Muyu.mp3",
+      "duration": null
+    },
+    {
+      "id": "jingluo",
+      "name": "京鑼",
+      "material": "金屬類",
+      "method": "用鑼槌敲擊鑼面。",
+      "hint": "聽鑼聲的餘音。",
+      "sample": "audio/jingluo.mp3",
+      "sampleLabel": "京劇大鑼（Daluo）樣本",
+      "source": "https://freesound.org/people/ajaysm/sounds/206023/",
+      "author": "ajaysm（Ajay Srinivasamurthy）",
+      "license": "CC BY 4.0",
+      "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+      "sourceTitle": "daluo_04",
+      "duration": null
+    },
+    {
+      "id": "tanggu",
+      "name": "小堂鼓",
+      "material": "皮革類",
+      "method": "用鼓槌敲打鼓面。",
+      "hint": "鼓身是木製，鼓面蒙皮。",
+      "sample": null,
+      "sampleLabel": null,
+      "source": "https://www.youtube.com/watch?v=CmQjEupNsS8",
+      "sourceTitle": "皮膜類｜香港中樂團",
+      "author": "香港中樂團HKCO",
+      "license": "官方線上示範；未確認開放授權",
+      "licenseURL": null
+    },
+    {
+      "id": "yunluo",
+      "name": "雲鑼",
+      "material": "金屬類",
+      "method": "用鑼槌敲擊不同的小銅鑼。",
+      "hint": "有固定音高，可以演奏旋律。",
+      "sample": null,
+      "sampleLabel": null,
+      "source": "https://www.youtube.com/watch?v=xulzKkqeBzU",
+      "sourceTitle": "雲鑼Yunluo｜香港中樂團",
+      "author": "香港中樂團HKCO",
+      "license": "官方線上示範；未確認開放授權",
+      "licenseURL": null
+    }
+  ],
+  "slides": [
+    {
+      "id": "p5perc-cover",
+      "title": "中國打擊樂器",
+      "kind": "cover",
+      "body": "觀察・聆聽・說出音樂的情境",
+      "notes": "學生先打開課本22–23頁。按已確認的七部分內容製作，為方便聆聽將四件樂器介紹拆頁。這一課不依賴學校已備齊樂器；有實物時可加入短示範。沒有指定課長，不自行塞入額外遊戲或創作。",
+      "media": [],
+      "actions": []
+    },
+    {
+      "id": "p5perc-instruments",
+      "title": "認識四件打擊樂器",
+      "kind": "overview",
+      "body": "看圖片，說出它們的名字。",
+      "notes": "第2部分簡單提及材料：皮革類、木類、金屬類。分類依主要發聲部分，小堂鼓鼓身是木製但鼓面蒙皮；不另加分類測驗。照片依課本22頁四個選項排列。",
+      "media": [],
+      "actions": [],
+      "page": 22
+    },
+    {
+      "id": "p5perc-bo",
+      "title": "鈸",
+      "kind": "instrument",
+      "body": "雙手各執一片，互相碰擊。",
+      "notes": "課本22頁及教師用書2.11–2.13。雙手各執一片，互相碰擊。 開放授權錄音：naobo_05；作者 ajaysm（Ajay Srinivasamurthy）；CC BY 4.0。來源：https://freesound.org/people/ajaysm/sounds/205975/。使用官方可公開預聽的MP3版本，未修改／調音／合成。錄音為同類樂器的實際樣本，不表示與照片是同一件實物或與課本指定錄音完全相同。",
+      "media": [
+        {
+          "kind": "audio",
+          "src": "./audio/bo.mp3"
+        }
+      ],
+      "actions": [],
+      "track": "bo",
+      "page": 22
+    },
+    {
+      "id": "p5perc-muyu",
+      "title": "木魚",
+      "kind": "instrument",
+      "body": "用小木槌敲擊中空的木魚。",
+      "notes": "課本22頁及教師用書2.11–2.13。用小木槌敲擊中空的木魚。 開放授權錄音：Fischtrommel_Muyu.mp3；作者 the_very_Real_Horst；CC BY 4.0。來源：https://freesound.org/people/the_very_Real_Horst/sounds/205999/。使用官方可公開預聽的MP3版本，未修改／調音／合成。錄音為同類樂器的實際樣本，不表示與照片是同一件實物或與課本指定錄音完全相同。",
+      "media": [
+        {
+          "kind": "audio",
+          "src": "./audio/muyu.mp3"
+        }
+      ],
+      "actions": [],
+      "track": "muyu",
+      "page": 22
+    },
+    {
+      "id": "p5perc-jingluo",
+      "title": "京鑼",
+      "kind": "instrument",
+      "body": "用鑼槌敲擊鑼面。",
+      "notes": "課本22頁及教師用書2.11–2.13。用鑼槌敲擊鑼面。 開放授權錄音：daluo_04；作者 ajaysm（Ajay Srinivasamurthy）；CC BY 4.0。來源：https://freesound.org/people/ajaysm/sounds/206023/。使用官方可公開預聽的MP3版本，未修改／調音／合成。錄音為同類樂器的實際樣本，不表示與照片是同一件實物或與課本指定錄音完全相同。",
+      "media": [
+        {
+          "kind": "audio",
+          "src": "./audio/jingluo.mp3"
+        }
+      ],
+      "actions": [],
+      "track": "jingluo",
+      "page": 22
+    },
+    {
+      "id": "p5perc-tanggu",
+      "title": "小堂鼓",
+      "kind": "instrument",
+      "body": "用鼓槌敲打鼓面。",
+      "notes": "課本22頁及教師用書2.11–2.13。用鼓槌敲打鼓面。 尚未找到可可靠辨認且明確開放授權的小堂鼓單音錄音，沒有用花盆鼓／板鼓／軍鼓冒充。教師可開香港中樂團「皮膜類」官方示範（鼓類綜合介紹，須手動選相應段落）：https://www.youtube.com/watch?v=CmQjEupNsS8。影片不是已確認的開放授權素材，沒有下載或擷取音訊。",
+      "media": [],
+      "actions": [],
+      "track": "tanggu",
+      "page": 22
+    },
+    {
+      "id": "p5perc-piece",
+      "title": "《鴨子拌嘴》",
+      "kind": "video",
+      "body": "",
+      "notes": "第3部分。安志順；小巨人絲竹樂團官方上載，2016.5.8演出。原片：https://www.youtube.com/watch?v=h0AHd1Qvnfo 。沿用原生YouTube播放器，autoplay=0，關閉／換頁卸載；手動選段，不預設未核對秒數。不同演出版的樂器配置可能不同，聆聽圈選按實際所播片段判斷，不直接套用電子課本錄音答案。此演出未確認開放授權，僅嵌入／外開，不下載。",
+      "media": [
+        {
+          "kind": "youtube",
+          "src": "h0AHd1Qvnfo"
+        }
+      ],
+      "actions": [],
+      "mediaCanvas": true,
+      "mediaDismissible": true,
+      "mediaLayout": {
+        "x": 0.08,
+        "y": 0.08,
+        "width": 0.84
+      }
+    },
+    {
+      "id": "p5perc-listen",
+      "title": "你聽到哪些樂器？",
+      "kind": "listen",
+      "body": "1. 仔細聆聽，你聽到以下哪些打擊樂器的聲音？把它們圈出來。",
+      "notes": "課本22頁原題。四個選項依原頁閱讀次序：鈸、木魚、京鑼、小堂鼓。教師按當次播放片段手動圈選；這些是課堂選擇，不是自動給定正確答案。可以使用既有畫筆補充圈選。所選演出版與課本錄音未完成逐段對照；沒有固定勾選答案。",
+      "media": [],
+      "actions": [],
+      "page": 22
+    },
+    {
+      "id": "p5perc-atmosphere",
+      "title": "鴨子正在做甚麼？",
+      "kind": "analysis",
+      "body": "2. 你認為樂曲中的鴨子正在做甚麼？哪些音樂元素構成這種情境？",
+      "notes": "第4部分。課本22頁原題；答案開放，接受以音色、速度、力度作合理聯想。教師版2.12參考：小鈸與水鈸互相呼應、樂器齊鳴、輕快熱烈、漸弱及漸慢等；它們依原錄音全曲敘事，不應當成所有演出版與任意片段的固定答案。學生畫面只提供音色、速度、力度三個作答欄，不預先展示標準故事。蠟筆連續情境圖按教師參考呈現鴨子互相呼應、追逐、拌嘴及走遠；作為聆聽聯想提示，仍接受以音樂元素支持的其他合理答案。",
+      "media": [],
+      "actions": [],
+      "page": 22
+    },
+    {
+      "id": "p5perc-yunluo",
+      "title": "雲鑼",
+      "kind": "yunluo",
+      "body": "用鑼槌敲擊不同的小銅鑼。",
+      "notes": "第5部分。課本23頁：由若干大小、厚薄、音高不一的小銅鑼掛在木架上編組而成，可演奏旋律，也可作各種節奏型伴奏。不說所有打擊樂器都無固定音高。沒有找到可核對的CC單件雲鑼錄音；使用香港中樂團官方示範，未下載或擷取。",
+      "media": [],
+      "actions": [],
+      "page": 23
+    },
+    {
+      "id": "p5perc-yunluo-video",
+      "title": "聽聽雲鑼的聲音",
+      "kind": "video",
+      "body": "",
+      "notes": "香港中樂團官方影片「雲鑼Yunluo」：https://www.youtube.com/watch?v=xulzKkqeBzU 。手動控制選段；此來源不是已確認的開放授權音訊。留意不同小銅鑼的音高。",
+      "media": [
+        {
+          "kind": "youtube",
+          "src": "xulzKkqeBzU"
+        }
+      ],
+      "actions": [],
+      "mediaCanvas": true,
+      "mediaDismissible": true,
+      "mediaLayout": {
+        "x": 0.08,
+        "y": 0.08,
+        "width": 0.84
+      }
+    },
+    {
+      "id": "p5perc-discovery",
+      "title": "我的發現",
+      "kind": "discovery",
+      "body": "看圖片，完成課本的記錄。",
+      "notes": "第6部分。課本23頁原題欄位：樂器名稱、演奏方法、聲音特色（答案可多於一個）。教師版：雲鑼；以鑼槌敲打大小不同的鑼，發出不同高低的聲音；勾選「有固定音高」「清脆響亮」。保留另兩個原選項「無固定音高」「柔和細膩」。初始不顯示答案，教師可依次揭示。",
+      "media": [],
+      "actions": [],
+      "page": 23
+    },
+    {
+      "id": "p5perc-summary",
+      "title": "看圖說出演奏方法",
+      "kind": "summary",
+      "body": "碰擊？敲擊？",
+      "notes": "第7部分：以五件樂器照片直接回顧名稱及演奏方法；再指出雲鑼可演奏旋律。不要增加大型研究、遊戲或另一套測驗。",
+      "media": [],
+      "actions": []
+    }
+  ]
+}
