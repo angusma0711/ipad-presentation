@@ -80,6 +80,91 @@
   ],
   "slides": [
     {
+      "id": "assessment-a1",
+      "title": "（甲）（一）節奏型",
+      "kind": "assessment",
+      "reviewId": "a1",
+      "body": "",
+      "notes": "使用教師提供的節奏錄音；按需要播放三次。答案可逐項揭示。",
+      "media": [
+        {
+          "kind": "audio",
+          "src": "./audio/assessment-rhythm.wav"
+        }
+      ],
+      "actions": []
+    },
+    {
+      "id": "assessment-a2",
+      "title": "（甲）（二）唱名",
+      "kind": "assessment",
+      "reviewId": "a2",
+      "body": "",
+      "notes": "使用教師提供的旋律錄音；按需要播放三次。答案可逐項揭示。",
+      "media": [
+        {
+          "kind": "audio",
+          "src": "./audio/assessment-melody.wav"
+        }
+      ],
+      "actions": []
+    },
+    {
+      "id": "assessment-a3",
+      "title": "（甲）（三）拍子",
+      "kind": "assessment",
+      "reviewId": "a3",
+      "body": "",
+      "notes": "歌曲一：Twinkle Twinkle Little Star，0:04–0:46；歌曲二：Chopin Nocturne Op. 9 No. 2，0:04–0:33。以教師裝置選擇及播放影片，聲音由教師裝置輸出；可連接課室喇叭。評估卷答案頁標示歌曲一 4/4、歌曲二 3/4，但蕭邦 Op. 9 No. 2 原譜為 12/8，與歌曲二答案不一致；請教師核對所用版本及評估答案，未確認前不宜把 3/4 當成已核實正解。",
+      "media": [],
+      "actions": []
+    },
+    {
+      "id": "assessment-a4",
+      "title": "（甲）（四）聆聽樂曲",
+      "kind": "assessment",
+      "reviewId": "a4",
+      "body": "",
+      "notes": "使用教師提供的 Edelweiss 錄音；按需要播放兩次。答案可逐項揭示。",
+      "media": [
+        {
+          "kind": "audio",
+          "src": "./audio/assessment-edelweiss.wav"
+        }
+      ],
+      "actions": []
+    },
+    {
+      "id": "assessment-b1",
+      "title": "（乙）（一）音樂術語",
+      "kind": "assessment",
+      "reviewId": "b1",
+      "body": "",
+      "notes": "評估卷重溫：教師可逐題揭示或隱藏答案。按原卷保留題目次序及譜例。",
+      "media": [],
+      "actions": []
+    },
+    {
+      "id": "assessment-b2",
+      "title": "（乙）（二）小節線",
+      "kind": "assessment",
+      "reviewId": "b2",
+      "body": "",
+      "notes": "評估卷重溫：教師可逐題揭示或隱藏答案。按原卷保留題目次序及譜例。",
+      "media": [],
+      "actions": []
+    },
+    {
+      "id": "assessment-b3",
+      "title": "（乙）（三）閱讀樂句",
+      "kind": "assessment",
+      "reviewId": "b3",
+      "body": "",
+      "notes": "評估卷重溫：教師可逐題揭示或隱藏答案。按原卷保留題目次序及譜例。",
+      "media": [],
+      "actions": []
+    },
+    {
       "id": "p5perc-cover",
       "title": "中國打擊樂器",
       "kind": "cover",
@@ -92,8 +177,8 @@
       "id": "p5perc-instruments",
       "title": "認識四件打擊樂器",
       "kind": "overview",
-      "body": "看圖片，說出它們的名字。",
-      "notes": "第2部分簡單提及材料：皮革類、木類、金屬類。分類依主要發聲部分，小堂鼓鼓身是木製但鼓面蒙皮；不另加分類測驗。照片依課本22頁四個選項排列。",
+      "body": "",
+      "notes": "課本22頁：先認識鈸、木魚、小堂鼓及京鑼；以實物示範或錄音比較演奏方法及聲音。圖片按課本次序排列。",
       "media": [],
       "actions": [],
       "page": 22
@@ -131,6 +216,17 @@
       "page": 22
     },
     {
+      "id": "p5perc-tanggu",
+      "title": "小堂鼓",
+      "kind": "instrument",
+      "body": "用鼓槌敲打鼓面。",
+      "notes": "課本22頁及教師用書2.11–2.13。用鼓槌敲打鼓面。 尚未找到可可靠辨認且明確開放授權的小堂鼓單音錄音，沒有用花盆鼓／板鼓／軍鼓冒充。教師可開香港中樂團「皮膜類」官方示範（鼓類綜合介紹，須手動選相應段落）：https://www.youtube.com/watch?v=CmQjEupNsS8。影片不是已確認的開放授權素材，沒有下載或擷取音訊。",
+      "media": [],
+      "actions": [],
+      "track": "tanggu",
+      "page": 22
+    },
+    {
       "id": "p5perc-jingluo",
       "title": "京鑼",
       "kind": "instrument",
@@ -144,58 +240,6 @@
       ],
       "actions": [],
       "track": "jingluo",
-      "page": 22
-    },
-    {
-      "id": "p5perc-tanggu",
-      "title": "小堂鼓",
-      "kind": "instrument",
-      "body": "用鼓槌敲打鼓面。",
-      "notes": "課本22頁及教師用書2.11–2.13。用鼓槌敲打鼓面。 尚未找到可可靠辨認且明確開放授權的小堂鼓單音錄音，沒有用花盆鼓／板鼓／軍鼓冒充。教師可開香港中樂團「皮膜類」官方示範（鼓類綜合介紹，須手動選相應段落）：https://www.youtube.com/watch?v=CmQjEupNsS8。影片不是已確認的開放授權素材，沒有下載或擷取音訊。",
-      "media": [],
-      "actions": [],
-      "track": "tanggu",
-      "page": 22
-    },
-    {
-      "id": "p5perc-piece",
-      "title": "《鴨子拌嘴》",
-      "kind": "video",
-      "body": "",
-      "notes": "第3部分。安志順；小巨人絲竹樂團官方上載，2016.5.8演出。原片：https://www.youtube.com/watch?v=h0AHd1Qvnfo 。沿用原生YouTube播放器，autoplay=0，關閉／換頁卸載；手動選段，不預設未核對秒數。不同演出版的樂器配置可能不同，聆聽圈選按實際所播片段判斷，不直接套用電子課本錄音答案。此演出未確認開放授權，僅嵌入／外開，不下載。",
-      "media": [
-        {
-          "kind": "youtube",
-          "src": "h0AHd1Qvnfo"
-        }
-      ],
-      "actions": [],
-      "mediaCanvas": true,
-      "mediaDismissible": true,
-      "mediaLayout": {
-        "x": 0.08,
-        "y": 0.08,
-        "width": 0.84
-      }
-    },
-    {
-      "id": "p5perc-listen",
-      "title": "你聽到哪些樂器？",
-      "kind": "listen",
-      "body": "1. 仔細聆聽，你聽到以下哪些打擊樂器的聲音？把它們圈出來。",
-      "notes": "課本22頁原題。四個選項依原頁閱讀次序：鈸、木魚、京鑼、小堂鼓。教師按當次播放片段手動圈選；這些是課堂選擇，不是自動給定正確答案。可以使用既有畫筆補充圈選。所選演出版與課本錄音未完成逐段對照；沒有固定勾選答案。",
-      "media": [],
-      "actions": [],
-      "page": 22
-    },
-    {
-      "id": "p5perc-atmosphere",
-      "title": "鴨子正在做甚麼？",
-      "kind": "analysis",
-      "body": "2. 你認為樂曲中的鴨子正在做甚麼？哪些音樂元素構成這種情境？",
-      "notes": "第4部分。課本22頁原題；答案開放，接受以音色、速度、力度作合理聯想。教師版2.12參考：小鈸與水鈸互相呼應、樂器齊鳴、輕快熱烈、漸弱及漸慢等；它們依原錄音全曲敘事，不應當成所有演出版與任意片段的固定答案。學生畫面只提供音色、速度、力度三個作答欄，不預先展示標準故事。蠟筆連續情境圖按教師參考呈現鴨子互相呼應、追逐、拌嘴及走遠；作為聆聽聯想提示，仍接受以音樂元素支持的其他合理答案。",
-      "media": [],
-      "actions": [],
       "page": 22
     },
     {
@@ -241,12 +285,53 @@
     },
     {
       "id": "p5perc-summary",
-      "title": "看圖說出演奏方法",
+      "title": "打擊樂器的材料",
       "kind": "summary",
-      "body": "碰擊？敲擊？",
-      "notes": "第7部分：以五件樂器照片直接回顧名稱及演奏方法；再指出雲鑼可演奏旋律。不要增加大型研究、遊戲或另一套測驗。",
+      "body": "它們用甚麼材料製成？",
+      "notes": "教案第二部分：完成雲鑼「我的發現」後，按主要發聲材料在黑板分類：皮革類—小堂鼓；木類—木魚；金屬類—鈸、京鑼、雲鑼。",
       "media": [],
       "actions": []
+    },
+    {
+      "id": "p5perc-piece",
+      "title": "《鴨子拌嘴》",
+      "kind": "video",
+      "body": "",
+      "notes": "第3部分。安志順；小巨人絲竹樂團官方上載，2016.5.8演出。原片：https://www.youtube.com/watch?v=h0AHd1Qvnfo 。沿用原生YouTube播放器，autoplay=0，關閉／換頁卸載；手動選段，不預設未核對秒數。不同演出版的樂器配置可能不同，聆聽圈選按實際所播片段判斷，不直接套用電子課本錄音答案。此演出未確認開放授權，僅嵌入／外開，不下載。",
+      "media": [
+        {
+          "kind": "youtube",
+          "src": "h0AHd1Qvnfo"
+        }
+      ],
+      "actions": [],
+      "mediaCanvas": true,
+      "mediaDismissible": true,
+      "mediaLayout": {
+        "x": 0.08,
+        "y": 0.08,
+        "width": 0.84
+      }
+    },
+    {
+      "id": "p5perc-listen",
+      "title": "你聽到哪些樂器？",
+      "kind": "listen",
+      "body": "1. 仔細聆聽，你聽到以下哪些打擊樂器的聲音？把它們圈出來。",
+      "notes": "課本22頁原題。四個選項依原頁閱讀次序：鈸、木魚、京鑼、小堂鼓。教師按當次播放片段手動圈選；這些是課堂選擇，不是自動給定正確答案。可以使用既有畫筆補充圈選。所選演出版與課本錄音未完成逐段對照；沒有固定勾選答案。",
+      "media": [],
+      "actions": [],
+      "page": 22
+    },
+    {
+      "id": "p5perc-atmosphere",
+      "title": "鴨子正在做甚麼？",
+      "kind": "analysis",
+      "body": "2. 你認為樂曲中的鴨子正在做甚麼？哪些音樂元素構成這種情境？",
+      "notes": "第4部分。課本22頁原題；答案開放，接受以音色、速度、力度作合理聯想。教師版2.12參考：小鈸與水鈸互相呼應、樂器齊鳴、輕快熱烈、漸弱及漸慢等；它們依原錄音全曲敘事，不應當成所有演出版與任意片段的固定答案。學生畫面只提供音色、速度、力度三個作答欄，不預先展示標準故事。蠟筆連續情境圖按教師參考呈現鴨子互相呼應、追逐、拌嘴及走遠；作為聆聽聯想提示，仍接受以音樂元素支持的其他合理答案。",
+      "media": [],
+      "actions": [],
+      "page": 22
     }
   ]
 }
