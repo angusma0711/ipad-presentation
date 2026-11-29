@@ -1,0 +1,7 @@
+春風與小鳥 — 原創課堂直笛小曲
+旋律：本次課堂教材原創，沿用使用者已確認的八小節版本。
+Demo: synthesized monophonic soprano-recorder pitch guide, quarter note = 72; not a live recorder recording.
+Soprano recorder sounds one octave above the written staff notation.
+Fingering reference: Yamaha Soprano recorder (Baroque) fingering chart.
+https://www.yamaha.com/en/musical_instrument_guide/common/images/recorder/fingering_baroque.pdf
+Diagrams and engraving: newly drawn for this lesson. Music glyphs rendered using Bravura (SIL Open Font License); font not distributed in these raster images.

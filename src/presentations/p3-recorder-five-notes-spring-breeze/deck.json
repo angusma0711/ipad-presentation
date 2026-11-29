@@ -1,0 +1,76 @@
+{
+  "title": "P3 · 直笛五音練習：春風與小鳥",
+  "order": 1.35,
+  "assetBase": "/media/p3-recorder-five-notes-spring-breeze/",
+  "viewClass": "recorder-five-deck",
+  "slides": [
+    {
+      "id": "recorder-note-b",
+      "title": "B 指法",
+      "notes": "英式／Baroque 高音直笛。0為背面左拇指；1至3為左手，4至7為右手。學生畫面只顯示音名、譜例、指法及孔號。",
+      "html": "<img src=\"./images/note-b.webp\" alt=\"B 指法及五線譜\">",
+      "image": "./images/note-b.webp",
+      "media": [],
+      "actions": []
+    },
+    {
+      "id": "recorder-note-a",
+      "title": "A 指法",
+      "notes": "英式／Baroque 高音直笛。0為背面左拇指；1至3為左手，4至7為右手。學生畫面只顯示音名、譜例、指法及孔號。",
+      "html": "<img src=\"./images/note-a.webp\" alt=\"A 指法及五線譜\">",
+      "image": "./images/note-a.webp",
+      "media": [],
+      "actions": []
+    },
+    {
+      "id": "recorder-note-g",
+      "title": "G 指法",
+      "notes": "英式／Baroque 高音直笛。0為背面左拇指；1至3為左手，4至7為右手。學生畫面只顯示音名、譜例、指法及孔號。",
+      "html": "<img src=\"./images/note-g.webp\" alt=\"G 指法及五線譜\">",
+      "image": "./images/note-g.webp",
+      "media": [],
+      "actions": []
+    },
+    {
+      "id": "recorder-note-e",
+      "title": "E 指法",
+      "notes": "英式／Baroque 高音直笛。0為背面左拇指；1至3為左手，4至7為右手。學生畫面只顯示音名、譜例、指法及孔號。",
+      "html": "<img src=\"./images/note-e.webp\" alt=\"E 指法及五線譜\">",
+      "image": "./images/note-e.webp",
+      "media": [],
+      "actions": []
+    },
+    {
+      "id": "recorder-note-f-sharp",
+      "title": "F♯ 指法",
+      "notes": "英式／Baroque 高音直笛。0為背面左拇指；1至3為左手，4至7為右手。學生畫面只顯示音名、譜例、指法及孔號。",
+      "html": "<img src=\"./images/note-f-sharp.webp\" alt=\"F♯ 指法及五線譜\">",
+      "image": "./images/note-f-sharp.webp",
+      "media": [],
+      "actions": []
+    },
+    {
+      "id": "spring-breeze-song",
+      "title": "春風與小鳥",
+      "notes": "原創八小節G大調、4/4、四分音符=72。只使用G、A、B、E、F♯。旋律與已確認預覽相同；歌詞和指示已移除。音訊是合成高音直笛音高示範，非真人錄音。播放、重播及暫停由此頁功能操作；投影電腦亦可直接播放。換頁停止播放。",
+      "html": "<img src=\"./images/spring-breeze.webp\" alt=\"春風與小鳥五線譜\">",
+      "image": "./images/spring-breeze.webp",
+      "demoAudio": "./audio/spring-breeze-demo.wav",
+      "media": [],
+      "actions": [
+        {
+          "id": "demo-play",
+          "label": "播放示範"
+        },
+        {
+          "id": "demo-restart",
+          "label": "重新播放"
+        },
+        {
+          "id": "demo-pause",
+          "label": "暫停"
+        }
+      ]
+    }
+  ]
+}
