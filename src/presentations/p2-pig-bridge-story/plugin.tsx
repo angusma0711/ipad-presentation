@@ -9,9 +9,6 @@ function attach(root: HTMLElement) {
  const reader = attachReading(page);
  const id = page.id, max = Number(page.dataset.steps ?? 0), final = page.dataset.final === 'true';
  let current = Math.min(max, steps.get(id) ?? 0), timers: number[] = [];
- const prev = page.querySelector<HTMLButtonElement>('[data-action="pg-prev"]')!;
- const next = page.querySelector<HTMLButtonElement>('[data-action="pg-next"]')!;
- const replay = page.querySelector<HTMLButtonElement>('[data-action="pg-replay"]');
  const cancel = () => { timers.forEach(window.clearTimeout); timers = []; };
  function render() {
   steps.set(id, current); page.dataset.step = String(current);
@@ -24,13 +21,6 @@ function attach(root: HTMLElement) {
    const n = Number(el.dataset.dot ?? el.dataset.word);
    el.classList.toggle('pg-on', current === 6 + n);
   });
-  prev.textContent = current > 0 ? '上一步' : '上一頁';
-  prev.disabled = id === 'pg-cover' && current === 0;
-  next.disabled = final && current === max;
-  next.textContent = final && current === max ? '示範完成' : current < max ? '下一步' : '下一頁';
-  if (replay) replay.disabled = current < 5;
-  const progress = page.querySelector('.pg-progress');
-  if (progress) progress.textContent = max ? `${current + 1} / ${max + 1} 步` : '';
  }
  function navigate(key: 'ArrowLeft' | 'ArrowRight') {
   // Reuse the host's existing preview/projector navigation, including cloud sync.
