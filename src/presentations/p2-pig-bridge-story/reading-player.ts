@@ -42,10 +42,7 @@ export function attachReading(page:HTMLElement) {
   const pulse=layer.querySelector<HTMLElement>('.pg-reading-pulse')!;
   pulse.style.opacity=playing?String(1-(t-Math.floor(t))*.7):'.35';
   layer.querySelector<HTMLElement>('.pg-reading-page')!.textContent=`${pane+1} / ${compiled.ranges.length} 頁`;
-  const play=layer.querySelector<HTMLButtonElement>('[data-reader="play"]')!;
-  layer.querySelector<HTMLButtonElement>('[data-reader="audio"]')!.hidden=!(playing&&sound&&clock==='visual');
-  play.textContent=playing?'暫停':paused?'繼續':'開始朗讀';
-  layer.querySelector<HTMLSelectElement>('[data-reader="bpm"]')!.disabled=playing||paused;
+
  }
  function loop(){
   if(!playing||!layer)return;
@@ -78,23 +75,11 @@ export function attachReading(page:HTMLElement) {
  }
  const escape=(s:string)=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
  function open(){
-  if(!supported)return;if(layer){void play();return}
+  if(!supported)return;if(layer){if(!playing)void play();return}
   compiled=compileReading(all.slice(Math.max(0,initial)));elapsed=0;pane=0;
   layer=document.createElement('section');layer.className='pg-reading-layer';layer.setAttribute('role','dialog');layer.setAttribute('aria-label','跟拍朗讀');layer.setAttribute('aria-modal','true');
   const img=page.querySelector<HTMLImageElement>('img');const base=img?new URL('.',img.src).href:new URL('media/p2-pig-bridge-story/images/',document.baseURI).href;
-  layer.innerHTML=`<header class="pg-reading-head"><h2>${isFront?'前半部':'後半部'}跟拍朗讀</h2><p>${isFront?'沿用上一課節奏':'教師建議節奏'} · 跟着亮點讀</p></header><div class="pg-reading-window"><div class="pg-reading-track">${all.slice(Math.max(0,initial)).map((p,i)=>`<article class="pg-reading-pane" data-reading-pane="${i}"><img src="${escape(base+p.image)}" alt="" aria-hidden="true"><div class="pg-reading-copy">${p.lines.map((line,j)=>`<p data-line="${j}">${Array.from(line).map((ch,k)=>`<span data-char="${k}">${escape(ch)}</span>`).join('')}</p>`).join('')}</div></article>`).join('')}</div></div><div class="pg-reading-feedback"><i class="pg-reading-pulse" aria-hidden="true"></i><strong class="pg-reading-status" role="status"></strong><span class="pg-reading-page"></span><button type="button" data-reader="audio" hidden>點按啟用拍子聲</button></div><nav class="pg-reader-controls" aria-label="跟拍朗讀控制"><label>速度 <select data-reader="bpm"><option>60</option><option selected>72</option><option>80</option><option>100</option></select></label><label><input type="checkbox" data-reader="sound" checked>拍子聲</label><button type="button" data-reader="play">開始朗讀</button><button type="button" data-reader="stop">重來</button><button type="button" data-reader="close">返回課件</button></nav>`;
-  layer.querySelector<HTMLSelectElement>('[data-reader="bpm"]')!.value=String(bpm);
-  layer.querySelector<HTMLInputElement>('[data-reader="sound"]')!.checked=sound;
-  layer.addEventListener('click',event=>{
-   const value=(event.target as HTMLElement).closest<HTMLElement>('[data-reader]')?.dataset.reader;
-   if(value==='audio'){pause();void play()}if(value==='play')void play();if(value==='stop')stop();if(value==='close')close();
-   if(value)event.stopPropagation();
-  });
-  layer.addEventListener('change',event=>{
-   const el=event.target as HTMLInputElement;
-   if(el.dataset.reader==='sound'){sound=el.checked;if(!sound)silence()}
-   if(el.dataset.reader==='bpm'){bpm=Number(el.value);elapsed=0;draw()}
-  });
+  layer.innerHTML=`<header class="pg-reading-head"><h2>${isFront?'前半部':'後半部'}跟拍朗讀</h2><p>${isFront?'沿用上一課節奏':'教師建議節奏'} · 跟着亮點讀</p></header><div class="pg-reading-window"><div class="pg-reading-track">${all.slice(Math.max(0,initial)).map((p,i)=>`<article class="pg-reading-pane" data-reading-pane="${i}"><img src="${escape(base+p.image)}" alt="" aria-hidden="true"><div class="pg-reading-copy">${p.lines.map((line,j)=>`<p data-line="${j}">${Array.from(line).map((ch,k)=>`<span data-char="${k}">${escape(ch)}</span>`).join('')}</p>`).join('')}</div></article>`).join('')}</div></div><div class="pg-reading-feedback"><i class="pg-reading-pulse" aria-hidden="true"></i><strong class="pg-reading-status" role="status"></strong><span class="pg-reading-page"></span></div>`;
   [...page.children].forEach(el=>{if(el instanceof HTMLElement){inertBefore.set(el,el.inert);el.inert=true}});
   page.append(layer);layer.tabIndex=-1;layer.focus({preventScroll:true});page.classList.add('pg-reading-active');draw();void play();
  }
@@ -102,11 +87,31 @@ export function attachReading(page:HTMLElement) {
 
  return {
   isOpen:()=>!!layer,
-  action:(action:string)=>{if(action==='pg-read-play')open();if(action==='pg-read-pause')pause();if(action==='pg-read-stop')close()},
+  action(action: string) {
+   if (action === 'pg-read-play') open();
+   if (action === 'pg-read-pause') pause();
+   if (action === 'pg-read-stop') close();
+   if (action === 'pg-read-restart') { stop(); if (layer) void play(); else open(); }
+   if (action === 'pg-read-sound-on') sound = true;
+   if (action === 'pg-read-sound-off') { sound = false; silence(); }
+   const tempo = /^pg-read-bpm-(60|72|80|100)$/.exec(action);
+   if (tempo) {
+    const beatsElapsed = position() / seconds();
+    bpm = Number(tempo[1]);
+    elapsed = beatsElapsed * seconds();
+    if (playing) {
+     silence();
+     origin = now() - elapsed;
+     nextClick = Math.ceil(beatsElapsed);
+    }
+    draw();
+   }
+  },
   handleKey:(event:KeyboardEvent)=>{
    if(!layer||event.ctrlKey||event.metaKey||event.altKey)return false;if(event.key==='Escape'){close();return true}
    if(event.target instanceof HTMLElement&&event.target.closest('input,select,button'))return false;
    if(event.repeat)return true;
+   if(event.code==='KeyA' && sound && clock==='visual'){pause();void play();return true}
    if(event.code==='Space'){void play();return true}
    if(event.key==='ArrowLeft'){seek(-1);return true}if(event.key==='ArrowRight'){seek(1);return true}return false;
   },
