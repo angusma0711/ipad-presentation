@@ -14,18 +14,10 @@
       "actions": []
     },
     {
-      "id": "nv-note-tree",
-      "title": "音符樹",
-      "kind": "tree",
-      "notes": "以四分音符為一拍：全音符四拍，二分音符兩拍，四分音符一拍，八分音符半拍。",
-      "media": [],
-      "actions": []
-    },
-    {
       "id": "nv-question-1",
       "title": "第 1 題",
       "kind": "question",
-      "notes": "模式 B：依原工作紙重新繪製，每題一頁，保留原題號及原印刷示例，空格未填答案。",
+      "notes": "每小節共3拍。",
       "image": "./redrawn/question-1.svg",
       "pageWidth": 1600,
       "pageHeight": 900,
@@ -60,13 +52,14 @@
             "quarter"
           ]
         ]
-      }
+      },
+      "answerImage": "./redrawn/question-1-answer.svg"
     },
     {
       "id": "nv-question-2",
       "title": "第 2 題",
       "kind": "question",
-      "notes": "模式 B：依原工作紙重新繪製，每題一頁，保留原題號及原印刷示例，空格未填答案。",
+      "notes": "每小節共2拍。",
       "image": "./redrawn/question-2.svg",
       "pageWidth": 1600,
       "pageHeight": 900,
@@ -97,13 +90,14 @@
             "half"
           ]
         ]
-      }
+      },
+      "answerImage": "./redrawn/question-2-answer.svg"
     },
     {
       "id": "nv-question-3",
       "title": "第 3 題",
       "kind": "question",
-      "notes": "模式 B：依原工作紙重新繪製，每題一頁，保留原題號及原印刷示例，空格未填答案。",
+      "notes": "每小節共2拍。",
       "image": "./redrawn/question-3.svg",
       "pageWidth": 1600,
       "pageHeight": 900,
@@ -133,13 +127,14 @@
             "half"
           ]
         ]
-      }
+      },
+      "answerImage": "./redrawn/question-3-answer.svg"
     },
     {
       "id": "nv-question-4",
       "title": "第 4 題",
       "kind": "question",
-      "notes": "模式 B：依原工作紙重新繪製，每題一頁，保留原題號及原印刷示例，空格未填答案。",
+      "notes": "每小節共3拍。",
       "image": "./redrawn/question-4.svg",
       "pageWidth": 1600,
       "pageHeight": 900,
@@ -172,13 +167,14 @@
             "quarter"
           ]
         ]
-      }
+      },
+      "answerImage": "./redrawn/question-4-answer.svg"
     },
     {
       "id": "nv-question-5",
       "title": "第 5 題",
       "kind": "question",
-      "notes": "模式 B：依原工作紙重新繪製，每題一頁，保留原題號及原印刷示例，空格未填答案。",
+      "notes": "每小節共4拍。",
       "image": "./redrawn/question-5.svg",
       "pageWidth": 1600,
       "pageHeight": 900,
@@ -211,13 +207,14 @@
             "half"
           ]
         ]
-      }
+      },
+      "answerImage": "./redrawn/question-5-answer.svg"
     },
     {
       "id": "nv-question-6",
       "title": "第 5 題（第二頁）",
       "kind": "question",
-      "notes": "模式 B：依原工作紙重新繪製，每題一頁，保留原題號及原印刷示例，空格未填答案。",
+      "notes": "每小節共4拍。",
       "image": "./redrawn/question-6.svg",
       "pageWidth": 1600,
       "pageHeight": 900,
@@ -251,13 +248,14 @@
             "half"
           ]
         ]
-      }
+      },
+      "answerImage": "./redrawn/question-6-answer.svg"
     },
     {
       "id": "nv-question-7",
       "title": "第 6 題（第二頁）",
       "kind": "question",
-      "notes": "模式 B：依原工作紙重新繪製，每題一頁，保留原題號及原印刷示例，空格未填答案。",
+      "notes": "每小節共4拍。",
       "image": "./redrawn/question-7.svg",
       "pageWidth": 1600,
       "pageHeight": 900,
@@ -292,7 +290,8 @@
             "quarter-rest"
           ]
         ]
-      }
+      },
+      "answerImage": "./redrawn/question-7-answer.svg"
     }
   ],
   "renderMode": "redrawn-svg"

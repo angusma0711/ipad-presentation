@@ -2,6 +2,7 @@ import { useCallback, useContext, useEffect, useLayoutEffect, useRef, useState }
 import type { PointerEvent as ReactPointerEvent } from 'react';
 import { useMatch } from 'react-router-dom';
 import type { SlideAction } from '../../components/ActionContext';
+import { InteractionContext } from '../../components/InteractionContext';
 import { InkHostSetter } from '../../components/InkHostContext';
 import { deckAsset } from '../registry';
 import type { Deck, DeckControlsProps, DeckPlugin } from '../types';
@@ -47,6 +48,7 @@ function place(view: { w: number; h: number }, pageAspect: number, region: Box) 
 
 function WorksheetSlide({ deck, index, preview = false, action = null }: { deck: Deck; index: number; passive?: boolean; preview?: boolean; action?: SlideAction | null }) {
  const page = deck.slides[index];
+ const { state } = useContext(InteractionContext);
  const pageWidth = Number(page.pageWidth);
  const pageHeight = Number(page.pageHeight);
  const setInkHost = useContext(InkHostSetter);
@@ -112,7 +114,7 @@ function WorksheetSlide({ deck, index, preview = false, action = null }: { deck:
  }
  return <div className="nv-viewport" ref={viewportRef} data-view={action?.action ?? 'view-full'}>
   <div className="nv-question-crop" style={{width:box.width*region.w,height:box.height*region.h,left:(viewSize.w-box.width*region.w)/2,top:(viewSize.h-box.height*region.h)/2}}><div className="nv-sheet" ref={sheetRef} style={{width:box.width,height:box.height,left:-region.x*box.width,top:-region.y*box.height}}>
-   <img src={deckAsset(String(page.image), deck.assetBase)} alt={page.title} width={pageWidth} height={pageHeight} draggable={false} />
+   <img src={deckAsset(String(state.revealed ? page.answerImage : page.image), deck.assetBase)} alt={page.title} width={pageWidth} height={pageHeight} draggable={false} />
    <div ref={hostRef} className="nv-ink-host" data-page-w={pageWidth} data-page-h={pageHeight} />
    {picking && <div className="nv-pick" aria-label="拖曳矩形以放大該範圍" onPointerDown={pickDown} onPointerMove={pickMove} onPointerUp={pickUp} onPointerCancel={pickUp}>
     {drag && <div className="nv-pick-rect" style={{ left: `${Math.min(drag.a.x, drag.b.x) * 100}%`, top: `${Math.min(drag.a.y, drag.b.y) * 100}%`, width: `${Math.abs(drag.a.x - drag.b.x) * 100}%`, height: `${Math.abs(drag.a.y - drag.b.y) * 100}%` }} />}
@@ -121,7 +123,7 @@ function WorksheetSlide({ deck, index, preview = false, action = null }: { deck:
  </div>;
 }
 
-function Controls({ deck, index, disabled, sendAction, action }: DeckControlsProps) {
+function Controls({ deck, index, disabled, sendAction, action, state, change }: DeckControlsProps) {
  const page = deck.slides[index];
  const current = action?.action ?? '';
  const mode = current === 'view-top' || current === 'view-bottom' || current === 'view-pick' ? current : ZOOM.test(current) ? 'zoom' : 'view-full';
@@ -137,6 +139,7 @@ function Controls({ deck, index, disabled, sendAction, action }: DeckControlsPro
  if(page.kind!=='question')return null;
  return <section className="card"><h2>題目範圍</h2>
   <div className="tool-bar" role="group" aria-label="頁面範圍">
+   <button type="button" disabled={disabled} aria-pressed={state.revealed} onClick={() => change({ revealed: !state.revealed })}>{state.revealed ? '隱藏答案' : '顯示答案'}</button>
    <button type="button" aria-pressed={mode === 'view-full'} disabled={disabled} onClick={() => sendAction?.('view-full')}>全題</button>
    <button type="button" aria-pressed={mode === 'view-pick'} disabled={disabled} onClick={() => sendAction?.('view-pick')}>框選放大</button>
   </div>
@@ -144,17 +147,11 @@ function Controls({ deck, index, disabled, sendAction, action }: DeckControlsPro
  </section>;
 }
 
-function NoteTree(){
- const rows=[{count:1,y:65,label:'全音符',beats:'4 拍',kind:'whole'},{count:2,y:205,label:'二分音符',beats:'2 拍',kind:'half'},{count:4,y:345,label:'四分音符',beats:'1 拍',kind:'quarter'},{count:8,y:485,label:'八分音符',beats:'半拍',kind:'eighth'}];
- const x=(count:number,i:number)=>300+(i+.5)*1040/count;
- return <section className="nv-tree"><h1>音符樹</h1><svg viewBox="0 0 1400 580" role="img" aria-label="一個全音符等於兩個二分音符、四個四分音符或八個八分音符"><defs><g id="nv-whole"><ellipse cx="0" cy="0" rx="21" ry="13" fill="white" stroke="currentColor" strokeWidth="5"/></g><g id="nv-half"><ellipse cx="0" cy="0" rx="16" ry="11" transform="rotate(-20)" fill="white" stroke="currentColor" strokeWidth="4"/><path d="M15 -4V-64" stroke="currentColor" strokeWidth="4"/></g><g id="nv-quarter"><ellipse cx="0" cy="0" rx="17" ry="12" transform="rotate(-20)" fill="currentColor"/><path d="M15 -4V-64" stroke="currentColor" strokeWidth="4"/></g><g id="nv-eighth"><use href="#nv-quarter"/><path d="M15 -64C22 -44 48 -45 29 -17C37 -39 23 -37 15 -43Z" fill="currentColor"/></g></defs>{rows.slice(0,3).map((r,j)=>Array.from({length:r.count},(_,i)=>[0,1].map(k=><path key={`${j}-${i}-${k}`} d={`M${x(r.count,i)} ${r.y+20}L${x(r.count*2,i*2+k)} ${rows[j+1].y-78}`} fill="none" stroke="#9ab7ab" strokeWidth="3"/>)))}{rows.map(r=><g key={r.kind}><text x="10" y={r.y-5} fontSize="38" fill="#173f45" fontWeight="700">{r.label}</text><text x="10" y={r.y+40} fontSize="34" fill="#176b60">{r.beats}</text>{Array.from({length:r.count},(_,i)=><use key={i} href={`#nv-${r.kind}`} transform={`translate(${x(r.count,i)} ${r.y})`}/>)}</g>)}</svg><p>以四分音符為一拍</p></section>;
-}
-
-function NativeSlide({deck,index}:{deck:Deck;index:number}){
- const page=deck.slides[index],setInkHost=useContext(InkHostSetter);
+function NativeSlide(){
+ const setInkHost=useContext(InkHostSetter);
  const host=useCallback((node:HTMLDivElement|null)=>setInkHost(node),[setInkHost]);
- return <div className="nv-viewport">{page.kind==='title'?<section className="nv-title"><p>小二音樂</p><h1>音符時值</h1></section>:<NoteTree/>}<div ref={host} className="nv-ink-host" data-page-w="1600" data-page-h="900"/></div>;
+ return <div className="nv-viewport"><section className="nv-title"><p>小二音樂</p><h1>音符時值</h1></section><div ref={host} className="nv-ink-host" data-page-w="1600" data-page-h="900"/></div>;
 }
-function Slide(props:{deck:Deck;index:number;passive?:boolean;preview?:boolean;action?:SlideAction|null}){return props.deck.slides[props.index].kind==='question'?<WorksheetSlide {...props}/>:<NativeSlide deck={props.deck} index={props.index}/>;}
+function Slide(props:{deck:Deck;index:number;passive?:boolean;preview?:boolean;action?:SlideAction|null}){return props.deck.slides[props.index].kind==='question'?<WorksheetSlide {...props}/>:<NativeSlide/>;}
 
 export default { Slide, Controls } satisfies DeckPlugin;
