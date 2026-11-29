@@ -50,6 +50,33 @@
       "actions": []
     },
     {
+      "id": "recorder-exercise-1",
+      "title": "練習1：B、A、G",
+      "notes": "沿用已確認的第1段練習。4/4、四分音符=60；只用四分、二分及全音符。學生頁保留音名、拍號及樂譜，不加入指示文字或歌詞。",
+      "html": "<img src=\"./images/exercise-1.webp\" alt=\"練習1：B、A、G四小節樂譜\">",
+      "image": "./images/exercise-1.webp",
+      "media": [],
+      "actions": []
+    },
+    {
+      "id": "recorder-exercise-2",
+      "title": "練習2：E、F♯、G",
+      "notes": "沿用已確認的第2段練習。4/4、四分音符=60；只用四分、二分及全音符。學生頁保留音名、拍號及樂譜，不加入指示文字或歌詞。",
+      "html": "<img src=\"./images/exercise-2.webp\" alt=\"練習2：E、F♯、G四小節樂譜\">",
+      "image": "./images/exercise-2.webp",
+      "media": [],
+      "actions": []
+    },
+    {
+      "id": "recorder-exercise-3",
+      "title": "練習3：五音串連",
+      "notes": "沿用已確認的第3段練習。4/4、四分音符=60；只用四分、二分及全音符。學生頁保留音名、拍號及樂譜，不加入指示文字或歌詞。",
+      "html": "<img src=\"./images/exercise-3.webp\" alt=\"練習3：五音串連四小節樂譜\">",
+      "image": "./images/exercise-3.webp",
+      "media": [],
+      "actions": []
+    },
+    {
       "id": "spring-breeze-song",
       "title": "春風與小鳥",
       "notes": "原創八小節G大調、4/4、四分音符=72。只使用G、A、B、E、F♯。旋律與已確認預覽相同；歌詞和指示已移除。音訊是合成高音直笛音高示範，非真人錄音。播放、重播及暫停由此頁功能操作；投影電腦亦可直接播放。換頁停止播放。",
