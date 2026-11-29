@@ -18,7 +18,7 @@
       "title": "第 1 題",
       "kind": "question",
       "notes": "每小節共3拍。",
-      "image": "./redrawn/question-1.svg",
+      "image": "./redrawn/question-1.svg?v=2",
       "pageWidth": 1600,
       "pageHeight": 900,
       "region": {
@@ -53,14 +53,14 @@
           ]
         ]
       },
-      "answerImage": "./redrawn/question-1-answer.svg"
+      "answerImage": "./redrawn/question-1-answer.svg?v=2"
     },
     {
       "id": "nv-question-2",
       "title": "第 2 題",
       "kind": "question",
       "notes": "每小節共2拍。",
-      "image": "./redrawn/question-2.svg",
+      "image": "./redrawn/question-2.svg?v=2",
       "pageWidth": 1600,
       "pageHeight": 900,
       "region": {
@@ -91,14 +91,14 @@
           ]
         ]
       },
-      "answerImage": "./redrawn/question-2-answer.svg"
+      "answerImage": "./redrawn/question-2-answer.svg?v=2"
     },
     {
       "id": "nv-question-3",
       "title": "第 3 題",
       "kind": "question",
       "notes": "每小節共2拍。",
-      "image": "./redrawn/question-3.svg",
+      "image": "./redrawn/question-3.svg?v=2",
       "pageWidth": 1600,
       "pageHeight": 900,
       "region": {
@@ -128,14 +128,14 @@
           ]
         ]
       },
-      "answerImage": "./redrawn/question-3-answer.svg"
+      "answerImage": "./redrawn/question-3-answer.svg?v=2"
     },
     {
       "id": "nv-question-4",
       "title": "第 4 題",
       "kind": "question",
       "notes": "每小節共3拍。",
-      "image": "./redrawn/question-4.svg",
+      "image": "./redrawn/question-4.svg?v=2",
       "pageWidth": 1600,
       "pageHeight": 900,
       "region": {
@@ -168,14 +168,14 @@
           ]
         ]
       },
-      "answerImage": "./redrawn/question-4-answer.svg"
+      "answerImage": "./redrawn/question-4-answer.svg?v=2"
     },
     {
       "id": "nv-question-5",
       "title": "第 5 題",
       "kind": "question",
       "notes": "每小節共4拍。",
-      "image": "./redrawn/question-5.svg",
+      "image": "./redrawn/question-5.svg?v=2",
       "pageWidth": 1600,
       "pageHeight": 900,
       "region": {
@@ -208,14 +208,14 @@
           ]
         ]
       },
-      "answerImage": "./redrawn/question-5-answer.svg"
+      "answerImage": "./redrawn/question-5-answer.svg?v=2"
     },
     {
       "id": "nv-question-6",
       "title": "第 5 題（第二頁）",
       "kind": "question",
       "notes": "每小節共4拍。",
-      "image": "./redrawn/question-6.svg",
+      "image": "./redrawn/question-6.svg?v=2",
       "pageWidth": 1600,
       "pageHeight": 900,
       "region": {
@@ -249,14 +249,14 @@
           ]
         ]
       },
-      "answerImage": "./redrawn/question-6-answer.svg"
+      "answerImage": "./redrawn/question-6-answer.svg?v=2"
     },
     {
       "id": "nv-question-7",
       "title": "第 6 題（第二頁）",
       "kind": "question",
       "notes": "每小節共4拍。",
-      "image": "./redrawn/question-7.svg",
+      "image": "./redrawn/question-7.svg?v=2",
       "pageWidth": 1600,
       "pageHeight": 900,
       "region": {
@@ -291,7 +291,7 @@
           ]
         ]
       },
-      "answerImage": "./redrawn/question-7-answer.svg"
+      "answerImage": "./redrawn/question-7-answer.svg?v=2"
     }
   ],
   "renderMode": "redrawn-svg"
