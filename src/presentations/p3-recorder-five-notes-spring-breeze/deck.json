@@ -56,7 +56,8 @@
       "html": "<img src=\"./images/exercise-1.webp\" alt=\"練習1：B、A、G四小節樂譜\">",
       "image": "./images/exercise-1.webp",
       "media": [],
-      "actions": []
+      "actions": [],
+      "fingeringOverlay": "./images/exercise-1-fingerings.svg"
     },
     {
       "id": "recorder-exercise-2",
@@ -65,7 +66,8 @@
       "html": "<img src=\"./images/exercise-2.webp\" alt=\"練習2：E、F♯、G四小節樂譜\">",
       "image": "./images/exercise-2.webp",
       "media": [],
-      "actions": []
+      "actions": [],
+      "fingeringOverlay": "./images/exercise-2-fingerings.svg"
     },
     {
       "id": "recorder-exercise-3",
@@ -74,7 +76,8 @@
       "html": "<img src=\"./images/exercise-3.webp\" alt=\"練習3：五音串連四小節樂譜\">",
       "image": "./images/exercise-3.webp",
       "media": [],
-      "actions": []
+      "actions": [],
+      "fingeringOverlay": "./images/exercise-3-fingerings.svg"
     },
     {
       "id": "spring-breeze-song",
@@ -97,7 +100,8 @@
           "id": "demo-pause",
           "label": "暫停"
         }
-      ]
+      ],
+      "fingeringOverlay": "./images/spring-breeze-fingerings.svg"
     }
   ]
 }
