@@ -48,7 +48,7 @@ function Classroom({room,view,ticket}:{room:string;view:string;ticket:string}){
   let closed=false,sequence=0,detach=()=>{};
   function reset(){
    const current=++sequence;detach();detach=()=>{};setConfirmed(false);
-   if(!navigator.onLine||document.hidden)return;
+   if(!navigator.onLine||(view==='student'&&document.hidden))return;
    void database().then(db=>{
     if(closed||current!==sequence)return;
     detach=onSnapshot(doc(db,'jianpuRooms',room),{includeMetadataChanges:true},snap=>{
@@ -61,11 +61,12 @@ function Classroom({room,view,ticket}:{room:string;view:string;ticket:string}){
     },()=>{setConfirmed(false);setError('無法讀取課堂，請重新連線。')});
    }).catch(()=>{if(!closed&&current===sequence){setError('未能連接課堂，請重新載入。');setConfirmed(false)}});
   }
+  const visibility=()=>{if(view==='student')reset()};
   reset();
   const tick=window.setInterval(()=>setNow(Date.now()),1000);
-  window.addEventListener('online',reset);window.addEventListener('offline',reset);document.addEventListener('visibilitychange',reset);
-  return()=>{closed=true;sequence++;detach();clearInterval(tick);window.removeEventListener('online',reset);window.removeEventListener('offline',reset);document.removeEventListener('visibilitychange',reset)};
- },[room,valid]);
+  window.addEventListener('online',reset);window.addEventListener('offline',reset);document.addEventListener('visibilitychange',visibility);
+  return()=>{closed=true;sequence++;detach();clearInterval(tick);window.removeEventListener('online',reset);window.removeEventListener('offline',reset);document.removeEventListener('visibilitychange',visibility)};
+ },[room,valid,view]);
  useEffect(()=>{
   if(!teacher||!active)return;
   const timer=setInterval(()=>{if(navigator.onLine&&!document.hidden)void database().then(db=>updateDoc(doc(db,'jianpuRooms',room),{updated:serverTimestamp()})).catch(()=>{})},10000);
