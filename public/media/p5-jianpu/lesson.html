@@ -178,7 +178,7 @@ main[data-performing=true] .band-choices{margin-bottom:6px}
 <div class="console">
 <div class="portrait"><img id="portrait" alt=""><div class="caption"><span>彈撥樂器</span><strong>箏</strong></div></div>
 <div class="keyboard"><div class="keyboard-head"><h3>按數字演奏</h3><span>1 = C</span></div>
-<div id="pads" role="group" aria-label="簡譜音鍵"></div><p class="key-help">按住延音，滑到下一鍵連奏，提起手指收音。 鍵盤 1–8 亦可演奏。</p></div></div>
+<div id="pads" role="group" aria-label="簡譜音鍵"></div><p class="key-help">輕撥一下，聽弦聲漸弱。按住可延音，滑到下一鍵可連奏。 鍵盤 1–8 亦可演奏。</p></div></div>
 <div class="ribbon"><div class="phrase-line"><span class="small-label">我的短句</span><div id="trail" aria-live="off">彈幾個音，這裏會記下來。</div></div><div class="listen-buttons"><button id="replay" disabled>等拍重奏</button><button id="clear-riff" disabled>清除</button></div></div>
 <div class="prompt-line"><div><strong>聽一個短句</strong><div id="jasmine-score" class="mini-score" aria-label="do re mi"></div></div><div class="listen-buttons"><button id="jasmine">聽示範</button><button id="room-stop" disabled>停止</button></div></div>
 <p id="room-status" class="room-status" role="status"></p>
@@ -213,7 +213,7 @@ main[data-performing=true] .band-choices{margin-bottom:6px}
 </section>
 <section class="card lesson" id="phrase" hidden aria-labelledby="phrase-title">
 <div class="lesson-head"><h2 id="phrase-title" tabindex="-1">讀奏短句</h2><span class="key-sign">箏</span></div>
-<p>按住數字延長一個音；手指滑到下一鍵，聽兩個音怎樣連起來。</p>
+<p>輕點數字，放手聽餘音。按住可延音，滑到下一鍵可連奏。</p>
 <div class="pattern-title"><h3 id="phrase-name"></h3><button id="phrase-change">換一句</button></div>
 <div class="key-sign">1 = C　4/4　♩ = 80</div><div id="phrase-score" class="beat-score"></div>
 <div class="controls"><button id="phrase-clap">先試拍</button><button id="phrase-start" class="primary">開始試奏</button><button id="phrase-reference">聽起音</button><button id="phrase-model" disabled>聽示範</button><button id="phrase-stop" hidden>停止</button></div>
@@ -310,7 +310,7 @@ function audioFailure(){
   $('room-status').textContent=msg;
   $('connection').textContent=msg;
 }
-function voice(key, freq, start, seconds, interactive=false) {
+function voice(key, freq, start, seconds, mode='timed') {
   const distance = sample => Math.abs(Math.log2(sample.root/freq));
   const sample = noteSamples[key].reduce((a,b) => distance(a)<=distance(b) ? a : b);
   const source = ctx.createBufferSource();
@@ -341,12 +341,14 @@ function voice(key, freq, start, seconds, interactive=false) {
     if(!sounds.size && !freeSequence && !held.size && !$('room').hidden) $('room-stop').disabled=true;
   };
   source.start(start);
-  if(!interactive) {
+  if(mode==='timed') {
     const release = Math.min(.055,seconds*.25);
     fade(start+seconds-release,release);
   }
   return () => {
-    if(source.loop) fade(Math.max(start+.10,ctx.currentTime), .07);
+    // Let a plucked string ring after lift-off. The rhythm pad keeps a short release.
+    const tail = mode==='string' ? Math.min(1.05, .92*Math.sqrt(261.63/freq)) : .07;
+    if(source.loop) fade(Math.max(start+.10,ctx.currentTime), tail);
   };
 }
 function renderRiff(){
@@ -372,7 +374,7 @@ async function press(index,token){
     await ready();
     if(version!==playback)return;
     $('room-stop').disabled=false;
-    state.release=voice(selected,frequency(keyboardNotes[index]),ctx.currentTime+.004,1,true);
+    state.release=voice(selected,frequency(keyboardNotes[index]),ctx.currentTime+.004,1,'string');
     if(state.up)state.release();
   }catch{audioFailure()}
 }
@@ -612,7 +614,7 @@ function inputDown(tab,key,token,element){
   ready().then(()=>{
     if(version!==playback)return;
     const note=sensor?n(3):keyboardNotes[key];
-    state.release=voice(selected,frequency(note),ctx.currentTime+.002,1,true);
+    state.release=voice(selected,frequency(note),ctx.currentTime+.002,1,sensor?'tap':'string');
     if(state.up)state.release();
   }).catch(audioFailure);
 }
