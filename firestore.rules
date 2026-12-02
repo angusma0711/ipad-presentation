@@ -16,13 +16,33 @@ service cloud.firestore {
     && request.resource.data.owner == request.auth.uid && request.resource.data.created == request.time
     && request.resource.data.updated == request.time && request.resource.data.revision == 0
     && !request.resource.data.playing && !request.resource.data.ended;
-   allow update: if request.auth != null && request.auth.uid == resource.data.owner
+   allow update: if request.auth != null && (request.auth.uid == resource.data.owner
+    || get(/databases/$(database)/documents/jianpuRooms/$(id)/controller/ipad).data.uid == request.auth.uid)
     && (!resource.data.ended || request.resource.data.diff(resource.data).affectedKeys().hasOnly(['playing','practicePage','revision','updated']))
     && resource.data.created > request.time - duration.value(24,'h') && valid(request.resource.data)
     && request.resource.data.owner == resource.data.owner && request.resource.data.created == resource.data.created
     && request.resource.data.updated == request.time
     && (request.resource.data.revision == resource.data.revision+1
      || (resource.data.playing && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['updated'])));
+   match /controller/{slot} {
+    function room() { return get(/databases/$(database)/documents/jianpuRooms/$(id)).data; }
+    allow get: if request.auth != null && slot == 'ipad'
+     && (resource == null || resource.data.uid == request.auth.uid || room().owner == request.auth.uid);
+    allow create: if request.auth != null && slot == 'ipad'
+     && room().created > request.time - duration.value(24,'h')
+     && request.resource.data.keys().hasOnly(['uid','ticket'])
+     && request.resource.data.uid == request.auth.uid
+     && request.resource.data.ticket is string && request.resource.data.ticket.matches('^[a-f0-9]{40}$')
+     && get(/databases/$(database)/documents/jianpuTeacherLinks/$(request.resource.data.ticket)).data.room == id;
+   }
+  }
+  match /jianpuTeacherLinks/{ticket} {
+   allow get: if request.auth != null && ticket.matches('^[a-f0-9]{40}$');
+   allow create: if request.auth != null && ticket.matches('^[a-f0-9]{40}$')
+    && request.resource.data.keys().hasOnly(['room','screenTicket'])
+    && request.resource.data.room is string && request.resource.data.room.matches('^[a-f0-9]{20}$')
+    && request.resource.data.screenTicket is string && request.resource.data.screenTicket.matches('^[a-f0-9]{40}$')
+    && getAfter(/databases/$(database)/documents/jianpuRooms/$(request.resource.data.room)).data.owner == request.auth.uid;
   }
   // Optional Windows remote control. Independent from classroom-code permissions.
   match /remoteDevices/{deviceId} {

@@ -163,3 +163,9 @@ input:focus-visible,select:focus-visible{outline:3px solid #d78827;outline-offse
 .slide-zoom-surface{display:flex;flex-direction:column;justify-content:inherit;align-items:inherit;padding:inherit}
 
 .slide.sync-zoom-slide{overflow:hidden}
+.classroom-qr-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px;margin:16px 0 20px}
+.classroom-qr-grid>section{min-width:0;padding:16px;text-align:center;border:1px solid #d2dfe4;border-radius:14px;background:#f7fafb}
+.classroom-qr-grid h3{margin:0 0 8px;font-size:1.12rem}
+.classroom-qr-grid .qr{width:min(100%,220px);margin:0 auto}
+.classroom-qr-grid .qr svg{display:block;width:100%;height:auto}
+.classroom-qr-grid p{font-size:.92rem;margin:8px 0}
