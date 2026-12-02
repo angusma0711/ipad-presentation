@@ -5,18 +5,19 @@ service cloud.firestore {
   match /jianpuRooms/{id} {
    function valid(d) {
     return d.keys().hasAll(['owner','page','phase','scene','spot','playing','ended','created','updated','revision'])
-     && d.keys().hasOnly(['owner','page','phase','scene','spot','playing','ended','created','updated','revision'])
+     && d.keys().hasOnly(['practicePage','owner','page','phase','scene','spot','playing','ended','created','updated','revision'])
      && d.page is int && d.page >= 0 && d.page <= 11 && d.spot is int && d.spot >= 0 && d.spot <= 7
      && d.phase in ['read','work','review'] && d.scene in ['map','talk','lesson','end']
      && d.playing is bool && d.ended is bool && d.revision is int
-     && (!d.playing || (!d.ended && d.scene == 'lesson' && d.phase == 'work' && d.page >= 9));
+     && (!('practicePage' in d) || (d.practicePage is int && d.practicePage >= 9 && d.practicePage <= 11));
    }
    allow get: if request.auth != null && id.matches('^[a-zA-Z0-9]{20}$');
    allow create: if request.auth != null && id.matches('^[a-zA-Z0-9]{20}$') && valid(request.resource.data)
     && request.resource.data.owner == request.auth.uid && request.resource.data.created == request.time
     && request.resource.data.updated == request.time && request.resource.data.revision == 0
     && !request.resource.data.playing && !request.resource.data.ended;
-   allow update: if request.auth != null && request.auth.uid == resource.data.owner && !resource.data.ended
+   allow update: if request.auth != null && request.auth.uid == resource.data.owner
+    && (!resource.data.ended || request.resource.data.diff(resource.data).affectedKeys().hasOnly(['playing','practicePage','revision','updated']))
     && resource.data.created > request.time - duration.value(24,'h') && valid(request.resource.data)
     && request.resource.data.owner == resource.data.owner && request.resource.data.created == resource.data.created
     && request.resource.data.updated == request.time

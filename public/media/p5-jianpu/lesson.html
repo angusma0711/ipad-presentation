@@ -962,6 +962,7 @@ window.addEventListener('message',event=>{
     stopRoom();document.querySelector('main').hidden=true;return;
   }
   document.querySelector('main').hidden=false;
+  if(view==='student'&&pageIndex===state.page&&phase===state.phase&&scene===state.scene)return;
   updateBook(state.page,state.phase,state.revision,state.scene,state.spot);
 });
 pages.forEach((p,i)=>$('page-select').add(new Option((i+1)+'　'+p.title,i)));
