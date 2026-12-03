@@ -727,11 +727,11 @@ const exercises={
     {name:'溪流',groups:[[n(5)],[],[half(3),half(2)],[n(1)]]},
     {name:'回聲',groups:[[highDo],[n(0)],[half(6),half(5)],[n(3)]]},
     {name:'遠山',groups:[[n(2)],[half(3),half(5)],[highDo],[]]},
-    {name:'四小節合奏',groups:[
-      [n(3)],[half(5),half(6)],[n(0)],[highDo],
-      [n(2)],[half(3),half(5)],[highDo],[],
-      [n(6)],[n(0)],[half(5),half(3)],[n(2)],
-      [n(3)],[half(2),half(3)],[n(1)],[]
+    {name:'山間回聲',groups:[
+      [n(1)],[half(3),half(5)],[n(6)],[n(0)],
+      [half(6),half(5)],[n(3)],[n(5)],[],
+      [n(0)],[n(2)],[half(3),half(5)],[n(6)],
+      [half(3),half(2)],[n(3)],[n(1)],[]
     ]}
   ]
 };
@@ -1029,7 +1029,7 @@ const pages=[
  {title:'橫線讓聲音延長',tab:'rhythm',index:2,text:'數字右方每一條橫線，把前一個音延長一拍。看到 3 −，就把 mi 唱足兩拍。',action:'聽最後兩拍的 mi。手按下後，甚麼時候才放開？',example:[[n(3)],[n(0)],[n(3)],[]],answer:'練習從第一拍按住，到第三拍開始時放手。第三拍休止，第四拍再按。'},
  {title:'讀奏《山雀》',practiceTip:'第三拍休止，留意最後一拍的音高。',tab:'phrase',index:0,text:'讀一句新譜，先找每一拍的位置，拍出節奏，再唱出數字代表的唱名。',action:'先試下面的例子。到練習頁，再用這個方法讀《山雀》。',example:[[n(1)],[half(2),half(3)],[n(5)],[n(0)]],answer:'第一拍 mi，第二拍 sol、la，第三拍休止，第四拍奏高音 do。'},
  {title:'自己讀《遠山》',practiceTip:'最後一個音要持續到第四拍結束。',tab:'phrase',index:3,text:'先找半拍和需要延長的音，再用箏試奏。',action:'聽例子，留意長音是從第幾拍開始。然後獨立讀下一句。',example:[[n(1)],[],[n(3)],[n(5)]],answer:'第一拍 re，第二拍 mi、sol，第三拍奏高音 do，延到第四拍結束。'},
- {title:'全班箏合奏',tab:'phrase',index:4,practiceTip:'跟着四拍預備一起起奏。看到 0 要休止，看到 − 要保持上一個音。',text:'把《山雀》和《遠山》的節奏接成四小節。每小節四拍。',action:'先聽示範，再全班合奏。留意第 1、3 小節的休止，以及第 2、4 小節的兩拍長音。',example:exercises.phrase[4].groups,answer:'第 1 小節第 3 拍和第 3 小節第 2 拍休止。第 2、4 小節的最後一個音都從第 3 拍按到第 4 拍結束。'}
+ {title:'全班箏合奏',tab:'phrase',index:4,practiceTip:'跟着四拍預備一起起奏。看到 0 要休止，看到 − 要保持上一個音。',text:'新曲《山間回聲》共有四小節，每小節四拍。用前兩頁練過的半拍音、休止和延音來合奏。',action:'先聽示範，再全班合奏。第 1 小節最後一拍及第 3 小節第一拍要休止。',example:exercises.phrase[4].groups,answer:'第 1 小節第 4 拍、第 3 小節第 1 拍休止。第 2 小節的 5 和第 4 小節的 1 都由第 3 拍按到第 4 拍結束。'}
 ];
 const stops=[
   {name:'藏譜閣'},
