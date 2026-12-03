@@ -275,9 +275,103 @@ main[data-performing="true"] :is(.phrase-practice,.phrase-player){display:grid;a
   main[data-scene="lesson"] #book-example .beat-notes,
   main[data-scene="lesson"] #answer-score .beat-notes{font-size:clamp(26px,5dvh,42px)}
 }
+/* The read and review phases play as a dialogue scene. */
+main[data-dialogue="true"]{
+  --dialogue-gap:clamp(6px,1.4dvh,16px);
+  position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr);
+  grid-template-rows:auto minmax(min-content,1fr) auto auto;
+  gap:var(--dialogue-gap);color:#fff5df;background:#294238;
+}
+main[data-dialogue="true"]>.mast{grid-column:1;grid-row:1;z-index:2;background:#19322cee}
+.story-heading{line-height:1.2;min-width:0}
+.story-heading strong{font:700 clamp(19px,3.1dvh,35px)/1.2 var(--song);letter-spacing:.04em}
+.story-heading small{display:block;color:#eedab2;letter-spacing:.08em;margin-bottom:3px}
+main[data-dialogue="true"] .mast-end{flex:none}
+main[data-dialogue="true"] #world-banner{
+  position:absolute;inset:0;margin:0;display:block;z-index:-2;border-radius:0;background:#294238;
+}
+main[data-dialogue="true"] .world-heading{display:none}
+main[data-dialogue="true"] .world-view{position:absolute;inset:0}
+main[data-dialogue="true"] .world-view::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,#17352d6e 0%,#17352d24 28%,#19362b0a 62%,#102821db 100%);
+}
+main[data-dialogue="true"] .world-view img{width:100%;left:0;right:0;object-position:var(--scene-position,10%) center}
+main[data-dialogue="true"][data-stop="1"]{--scene-position:32%}
+main[data-dialogue="true"][data-stop="2"]{--scene-position:62%}
+main[data-dialogue="true"][data-stop="3"]{--scene-position:95%}
+main[data-dialogue="true"] :is(#world-route,.page-line){display:none}
+.story-cast{
+  grid-area:2 / 1 / 4 / 2;position:relative;z-index:-1;pointer-events:none;
+}
+.story-cast img{
+  position:absolute;bottom:clamp(65px,15dvh,136px);
+  width:clamp(95px,23vw,360px);height:min(93%,61dvh);object-fit:contain;object-position:bottom;
+  filter:drop-shadow(0 8px 11px #10251fa0);
+}
+.story-hero{left:0}
+.story-guide{right:0}
+main[data-dialogue="true"] #book-page{
+  grid-area:2 / 1;align-self:center;justify-self:center;width:min(55%,810px);min-width:0;
+}
+main[data-dialogue="true"] #book-page article{
+  background:#fff9eaf7;border:1px solid #bfae84;border-radius:11px;padding:clamp(7px,1.6dvh,19px);
+  color:var(--ink);margin:0;box-shadow:0 8px 24px #0e292c50;
+}
+main[data-dialogue="true"] #history .lesson-head,
+main[data-dialogue="true"] #reading .lesson-head h2,
+main[data-dialogue="true"] #solution>h2,
+main[data-dialogue="true"] .reading-copy,
+main[data-dialogue="true"] .hist-action{display:none}
+main[data-dialogue="true"] #reading .lesson-head{justify-content:center;margin:0 0 6px;padding-bottom:3px}
+main[data-dialogue="true"] .reading-layout,
+main[data-dialogue="true"] .history-grid{grid-template-columns:1fr;gap:5px;text-align:center}
+main[data-dialogue="true"] .hist-copy:has(>button[hidden]):not(:has(#history-feedback:not(:empty))){display:none}
+main[data-dialogue="true"] .worked-example{border:0;background:transparent;padding:0}
+main[data-dialogue="true"] #book-example .beat-score{margin:0}
+main[data-dialogue="true"] #book-example .beat-notes,
+main[data-dialogue="true"] #answer-score .beat-notes{font-size:clamp(23px,6dvh,48px)}
+main[data-dialogue="true"] #history .qin-scene{max-height:min(33dvh,365px)}
+main[data-dialogue="true"] :is(#book-hear,#history-listen,#answer-hear){min-height:41px;padding:4px 12px;margin-top:4px}
+.story-dialogue{
+  grid-area:3 / 1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.65fr);
+  gap:clamp(12px,2.5vw,34px);align-items:start;z-index:1;
+}
+.story-bubble{
+  --tail-pos:22%;--bubble:#faf0d9;--rim:#b28b5a;
+  position:relative;min-width:0;padding:clamp(9px,1.7dvh,18px) clamp(10px,2vw,24px);
+  background:var(--bubble);border:1px solid var(--rim);border-radius:16px;color:#223b31;box-shadow:0 5px 18px #10281f45;
+}
+.story-bubble::before{
+  content:"";position:absolute;left:var(--tail-pos);top:-9px;width:16px;height:16px;
+  background:var(--bubble);border:solid var(--rim);border-width:1px 0 0 1px;transform:rotate(45deg);
+}
+.story-bubble:last-child{--tail-pos:80%;--bubble:#fffaf0;--rim:#9fb29e}
+.story-bubble strong{font:750 clamp(17px,2.9dvh,27px)/1.25 var(--song);color:#315847}
+.story-bubble:first-child strong{color:#834a33}
+.story-bubble p{margin:3px 0 0;font-size:clamp(15px,2.6dvh,25px);line-height:1.42;overflow-wrap:anywhere}
+.story-bubble .story-task{font-size:clamp(13px,2.05dvh,20px);color:#805037}
+.story-task:empty{display:none}
+main[data-dialogue="true"] #book-controls{grid-area:4 / 1;z-index:2}
+main[data-dialogue="true"] .book-tools label{color:#fff5df}
+main[data-dialogue="true"] .book-controls summary,
+main[data-dialogue="true"] .book-controls details a,
+main[data-dialogue="true"] #connection{color:#fff5df}
+@media(max-width:560px){
+  main[data-dialogue="true"] .mast-end>#role-label{display:none}
+  main[data-dialogue="true"] #book-page{width:min(71%,390px)}
+  main[data-dialogue="true"] .story-cast img{width:26vw;height:min(81%,40dvh);bottom:26dvh}
+  .story-dialogue{gap:7px;grid-template-columns:1fr}
+  .story-bubble p{font-size:15px}
+}
+@media(max-height:550px) and (orientation:landscape){
+  main[data-dialogue="true"] .story-bubble p{font-size:clamp(13px,3dvh,17px)}
+  main[data-dialogue="true"] #history .qin-scene{max-height:28dvh}
+  main[data-dialogue="true"] .story-bubble{padding-block:6px}
+}
 </style>
 <main>
-<header class="mast"><span class="brand"><b aria-hidden="true">樂</b> 小五音樂</span><div class="mast-end"><span id="role-label">數字簡譜</span><button type="button" data-sources>資料來源</button></div></header>
+<header class="mast"><span class="brand"><b aria-hidden="true">樂</b> 小五音樂</span><div class="story-heading" id="story-heading" hidden><small id="story-chapter"></small><strong id="story-title"></strong></div><div class="mast-end"><span id="role-label">數字簡譜</span><button type="button" data-sources>資料來源</button></div></header>
 <div class="landscape" id="world-banner" hidden>
   <div class="world-heading"><p class="world-location" id="world-location">藏譜閣</p><h1 id="world-heading">古譜尋聲</h1><p class="intro" id="world-intro">如果沒有錄音，怎樣把一句音樂傳給遠方的人？</p></div>
   <div class="world-view"><img src="river.webp" alt="山水圖卷中的藏譜閣、山谷、石橋和樂亭"></div>
@@ -299,6 +393,14 @@ main[data-performing="true"] :is(.phrase-practice,.phrase-player){display:grid;a
       <button id="map-talk" class="primary">對話</button><button id="map-enter" class="primary" hidden>進入任務</button><button id="map-back" hidden>返回地圖</button>
     </div>
   </div>
+</section>
+<div class="story-cast" id="story-cast" hidden aria-hidden="true">
+  <img class="story-hero" id="story-hero" alt="" draggable="false">
+  <img class="story-guide" id="story-guide" alt="" draggable="false">
+</div>
+<section class="story-dialogue" id="story-dialogue" aria-label="任務對話" hidden>
+  <div class="story-bubble"><strong>阿音</strong><p id="story-question"></p></div>
+  <div class="story-bubble"><strong id="story-npc"></strong><p id="story-reply"></p><p id="story-task" class="story-task"></p></div>
 </section>
 <div id="mission-voice" class="mission-voice" hidden>
   <div class="speaker-icon"><img id="mission-face" alt=""></div>
@@ -865,15 +967,15 @@ wirePitchKeyboard($('pads'),press,release);
 wirePitchKeyboard($('phrase-pads'),(i,token,pad)=>inputDown('phrase',i,token,pad),inputUp);
 // Page order is shared with the classroom server. Each page has a worked example and a different task.
 const pages=[
- {title:'數字變成唱名',tab:'pitch',index:0,text:'簡譜用 1 至 7 記下 do、re、mi、fa、sol、la、ti。本課用 C 作 do。',action:'從左到右指着數字，一邊聽，一邊唱。',notes:[1,2,3,4,5,6,7].map(d=>n(d)),answer:'右邊的 3 唱 mi。從 do 唱到 mi，中間經過 re。'},
- {title:'圓點在上方',tab:'pitch',index:1,text:'數字上方有一點，就把同一唱名提高一個八度。兩個 5 都唱 sol。',action:'先唱普通的 sol，再聽高八度的 sol。',notes:[n(5),n(5,{octave:1})],answer:'兩個 1 都唱 do。上方有點的 do 比起音高八度。'},
- {title:'圓點在下方',tab:'pitch',index:2,text:'數字下方有一點，音就低一個八度。留意圓點在數字的哪一邊。',action:'聽聽兩個 mi。第二個音向上走，還是向下走？',notes:[n(3),n(3,{octave:-1})],answer:'下方有點的 1 是低音 do，比起音低八度。'},
- {title:'一拍裏有幾個音？',tab:'rhythm',index:0,text:'以四分音符為一拍。一個沒有下線的數字佔一拍。兩個數字共用一條下線，各佔半拍。',action:'一手拍膝維持四拍，另一手跟着每個音輕點。',example:[[half(3),half(3)],[n(3)],[n(3)],[n(3)]],answer:'練習的第二拍有兩個半拍。數「一、二及、三、四」，在「二」和「及」各輕點一次。'},
- {title:'休止也要數拍',tab:'rhythm',index:1,text:'0 表示休止。這裏一個 0 佔一拍。樂音停下來，心裏的拍子繼續。',action:'例子的第三拍只有拍子聲。試在第四拍準時接回樂音。',example:[[n(3)],[n(3)],[n(0)],[n(3)]],answer:'練習在第二拍休止，第三拍重新進入並奏兩個半拍。'},
- {title:'橫線讓聲音延長',tab:'rhythm',index:2,text:'數字右方每一條橫線，把前一個音延長一拍。看到 3 −，就把 mi 唱足兩拍。',action:'聽最後兩拍的 mi。手按下後，甚麼時候才放開？',example:[[n(3)],[n(0)],[n(3)],[]],answer:'練習從第一拍按住，到第三拍開始時放手。第三拍休止，第四拍再按。'},
- {title:'讀奏《山雀》',tab:'phrase',index:0,text:'讀一句新譜，先找每一拍的位置，拍出節奏，再唱出數字代表的唱名。',action:'先試下面的例子。到練習頁，再用這個方法讀《山雀》。',example:[[n(1)],[half(2),half(3)],[n(5)],[n(0)]],answer:'第一拍 mi，第二拍 sol、la，第三拍休止，第四拍奏高音 do。'},
- {title:'自己讀《遠山》',tab:'phrase',index:3,text:'先找半拍和需要延長的音，再用箏試奏。',action:'聽例子，留意長音是從第幾拍開始。然後獨立讀下一句。',example:[[n(1)],[],[n(3)],[n(5)]],answer:'第一拍 re，第二拍 mi、sol，第三拍奏高音 do，延到第四拍結束。'},
- {title:'用箏把音連起來',tab:'room',text:'先分開彈 1、2、3，再用一隻手指從 1 滑到 2、3，聽兩次的分別。',action:'自己選三至五個音。先按住第一音，再連着滑奏，把短句傳給同桌。',notes:[n(1),n(2),n(3)],answer:'按住同一鍵會延長一個音。連奏時，前一音接到下一音，中間聽不到空隙。'}
+ {title:'數字變成唱名',prompt:'這行數字要怎樣唱？',tab:'pitch',index:0,text:'簡譜用 1 至 7 記下 do、re、mi、fa、sol、la、ti。本課用 C 作 do。',action:'從左到右指着數字，一邊聽，一邊唱。',notes:[1,2,3,4,5,6,7].map(d=>n(d)),answer:'右邊的 3 唱 mi。從 do 唱到 mi，中間經過 re。'},
+ {title:'圓點在上方',prompt:'兩個都是 5，為甚麼右邊那個聽起來更高？',tab:'pitch',index:1,text:'數字上方有一點，就把同一唱名提高一個八度。兩個 5 都唱 sol。',action:'先唱普通的 sol，再聽高八度的 sol。',notes:[n(5),n(5,{octave:1})],answer:'兩個 1 都唱 do。上方有點的 do 比起音高八度。'},
+ {title:'圓點在下方',prompt:'這次圓點跑到數字下面了。聲音會怎樣變？',tab:'pitch',index:2,text:'數字下方有一點，音就低一個八度。留意圓點在數字的哪一邊。',action:'聽聽兩個 mi。第二個音向上走，還是向下走？',notes:[n(3),n(3,{octave:-1})],answer:'下方有點的 1 是低音 do，比起音低八度。'},
+ {title:'一拍裏有幾個音？',prompt:'踏一步的時間，可以彈兩個音嗎？',tab:'rhythm',index:0,text:'以四分音符為一拍。一個沒有下線的數字佔一拍。兩個數字共用一條下線，各佔半拍。',action:'一手拍膝維持四拍，另一手跟着每個音輕點。',example:[[half(3),half(3)],[n(3)],[n(3)],[n(3)]],answer:'練習的第二拍有兩個半拍。數「一、二及、三、四」，在「二」和「及」各輕點一次。'},
+ {title:'休止也要數拍',prompt:'遇到 0，我還要繼續數拍嗎？',tab:'rhythm',index:1,text:'0 表示休止。這裏一個 0 佔一拍。樂音停下來，心裏的拍子繼續。',action:'例子的第三拍只有拍子聲。試在第四拍準時接回樂音。',example:[[n(3)],[n(3)],[n(0)],[n(3)]],answer:'練習在第二拍休止，第三拍重新進入並奏兩個半拍。'},
+ {title:'橫線讓聲音延長',prompt:'數字右邊多了一條橫線，要按多久？',tab:'rhythm',index:2,text:'數字右方每一條橫線，把前一個音延長一拍。看到 3 −，就把 mi 唱足兩拍。',action:'聽最後兩拍的 mi。手按下後，甚麼時候才放開？',example:[[n(3)],[n(0)],[n(3)],[]],answer:'練習從第一拍按住，到第三拍開始時放手。第三拍休止，第四拍再按。'},
+ {title:'讀奏《山雀》',prompt:'看到一段新譜，第一步應該做甚麼？',tab:'phrase',index:0,text:'讀一句新譜，先找每一拍的位置，拍出節奏，再唱出數字代表的唱名。',action:'先試下面的例子。到練習頁，再用這個方法讀《山雀》。',example:[[n(1)],[half(2),half(3)],[n(5)],[n(0)]],answer:'第一拍 mi，第二拍 sol、la，第三拍休止，第四拍奏高音 do。'},
+ {title:'自己讀《遠山》',prompt:'我想自己試奏《遠山》，要留意哪些拍子？',tab:'phrase',index:3,text:'先找半拍和需要延長的音，再用箏試奏。',action:'聽例子，留意長音是從第幾拍開始。然後獨立讀下一句。',example:[[n(1)],[],[n(3)],[n(5)]],answer:'第一拍 re，第二拍 mi、sol，第三拍奏高音 do，延到第四拍結束。'},
+ {title:'用箏把音連起來',prompt:'我可以把幾個音連起來，彈出自己的短句嗎？',tab:'room',text:'先分開彈 1、2、3，再用一隻手指從 1 滑到 2、3，聽兩次的分別。',action:'自己選三至五個音。先按住第一音，再連着滑奏，把短句傳給同桌。',notes:[n(1),n(2),n(3)],answer:'按住同一鍵會延長一個音。連奏時，前一音接到下一音，中間聽不到空隙。'}
 ];
 const stops=[
   {name:'藏譜閣',heading:'古譜尋聲',intro:'如果沒有錄音，怎樣把一句音樂傳給遠方的人？'},
@@ -882,15 +984,15 @@ const stops=[
   {name:'合奏亭',heading:'把旋律傳下去',intro:'在河邊的樂亭留下樂譜，讓下一位樂師也能奏出你的旋律。'}
 ];
 const historyPages=[
-  {id:9,tab:'history',exhibit:'oral',title:'沒有錄音，怎樣傳一首曲？',
+  {id:9,tab:'history',exhibit:'oral',title:'沒有錄音，怎樣傳一首曲？',prompt:'沒有錄音，我怎樣把這首曲教給別人？',
    text:'老師唱一句，徒弟聽清楚，再唱回去。老師也會示範手勢，讓徒弟跟着做。這種傳授音樂的方法叫「口傳心授」。',
    action:'聽箏彈四個音，然後用「啦」唱給同桌聽。',question:'再聽一次。最後一個音比前一個音怎樣？',
    options:['較高','較低','一樣高'],correct:1,answer:'最後從 sol 回到 mi，音降低了。聽的人也能把這一句接下去。',notes:[n(1),n(3),n(5),n(3)]},
-  {id:10,tab:'history',exhibit:'qin',title:'把手勢寫進古琴譜',
+  {id:10,tab:'history',exhibit:'qin',title:'把手勢寫進古琴譜',prompt:'如果忘了哪隻手指要動，古琴譜能提醒我嗎？',
    text:'明代《神奇秘譜》（1425 年）用減字譜保存琴曲。琴人把指法、按弦位置和弦序合在一個譜字裏，讓後人知道雙手怎樣彈。',
    action:'看七條弦。這個《關山月》的譜字提示右手用中指勾第四弦。',question:'另一位琴人看見這個指示，該做哪個動作？',
    options:['連拍四下','勾第四弦','休息四拍'],correct:1,answer:'用右手中指勾第四弦。「四」在這個指示裏說的是弦的位置。'},
-  {id:11,tab:'history',exhibit:'gong',title:'用漢字把旋律留下來',
+  {id:11,tab:'history',exhibit:'gong',title:'用漢字把旋律留下來',prompt:'這幾個漢字，原來也可以唱出來？',
    text:'廣東音樂等傳統樂種也用工尺譜。樂師用「上、尺、工」等字記音高。近代，數字簡譜經日本傳入中國，學校也開始用數字記旋律。',
    action:'從左到右讀這四個譜字，找出回來了的那個音。',question:'例句中，哪個譜字出現兩次？',
    options:['上','尺','工'],correct:1,answer:'第二個和第四個都是「尺」。沿着同一個調讀，兩處是同一個音。下一站，我們試用數字留下音高。'}
@@ -963,7 +1065,12 @@ function showAdventure(page,previousPosition){
   if(join.parentElement!==joinParent){join.open=false;joinParent.append(join)}
   main.dataset.performing=String(lesson&&phase==='work'&&['phrase','room'].includes(page.tab));
   $('adventure').hidden=lesson;$('world-banner').hidden=!lesson;$('world-route').hidden=!lesson;
-  $('mission-voice').hidden=!lesson;
+  const dialogue=lesson&&phase!=='work';
+  main.dataset.dialogue=String(dialogue);
+  $('mission-voice').hidden=!lesson||dialogue;
+  $('story-heading').hidden=!dialogue;
+  $('story-cast').hidden=!dialogue;
+  $('story-dialogue').hidden=!dialogue;
   $('book-controls').hidden=!canLead;
   $('book-controls').querySelector('.book-tools').hidden=!lesson;
   $('phase-buttons').hidden=!lesson;
@@ -992,6 +1099,16 @@ function showAdventure(page,previousPosition){
   }
   player.style.setProperty('--x',trail[position][0]+'%');player.style.setProperty('--y',trail[position][1]+'%');
   if(lesson){
+    if(dialogue){
+      $('story-hero').src=cast[0];
+      $('story-guide').src=cast[page.stop+1];
+      $('story-chapter').textContent=stops[page.stop].name+' · '+(pageIndex+1)+' / '+pages.length;
+      $('story-title').textContent=page.title;
+      $('story-question').textContent=phase==='review'?'我想核對剛才的答案。':page.prompt;
+      $('story-npc').textContent=guide.name;
+      $('story-reply').textContent=phase==='review'?page.answer:page.text;
+      $('story-task').textContent=phase==='read'?page.action:'';
+    }
     $('mission-face').src=cast[page.stop+1];$('mission-place').textContent=stops[page.stop].name;
     $('mission-npc').textContent=guide.name;
     const first=pages.findIndex(p=>p.stop===page.stop);
