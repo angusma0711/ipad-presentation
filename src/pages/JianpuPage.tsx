@@ -185,7 +185,7 @@ function Classroom({room,view,ticket}:{room:string;view:string;ticket:string}){
   const story=view==='student'
    ? {page:state.practicePage??(canPlay(state)?state.page:11),phase:'work',spot:7,scene:'lesson'}
    : {page:state.page,phase:state.phase,spot:state.spot,scene:state.scene,turn:state.turn??0};
-  frame.current?.contentWindow?.postMessage({type:'jianpu-state',...story,revision:state.revision,playing:state.playing,ensembleAt:state.ensembleAt??0,example:view==='student'?null:state.example??null},location.origin);
+  frame.current?.contentWindow?.postMessage({type:'jianpu-state',...story,revision:state.revision,connected:connection.current.ready,playing:state.playing,ensembleAt:state.ensembleAt??0,example:view==='student'?null:state.example??null},location.origin);
  },[view]);
  useEffect(()=>{
   function message(e:MessageEvent){
@@ -268,6 +268,6 @@ function Classroom({room,view,ticket}:{room:string;view:string;ticket:string}){
  {(!confirmed||teacher&&commandError)&&<p className="jp-connection" role="status">
   {!confirmed?'投影重新連線中，保留目前頁面。':commandError}
  </p>}
- {teacher&&data.ended?note('故事已結束','你仍可在教師選單開放或鎖定學生箏鍵。'):<iframe ref={frame} title={view==='student'?'箏的試奏鍵盤':'古譜尋聲課堂'} onLoad={send} src={assetURL('/media/p5-jianpu/lesson.html')+'?view='+(teacher?'presenter':view)+'&room='+room+'&v=3'}/>}
+ {teacher&&data.ended?note('故事已結束','你仍可在教師選單開放或鎖定學生箏鍵。'):<iframe ref={frame} title={view==='student'?'箏的試奏鍵盤':'古譜尋聲課堂'} onLoad={send} src={assetURL('/media/p5-jianpu/lesson.html')+'?view='+(teacher?'presenter':view)+'&room='+room+'&v=4'}/>}
  </div>;
 }

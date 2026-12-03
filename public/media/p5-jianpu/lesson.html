@@ -130,7 +130,7 @@ main[data-scene]:not([data-scene="lesson"])>.mast{display:none}
 .map-meta{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:7px 13px}
 .map-location{color:inherit;border-left-color:#d3ab6b}
 html[data-presenter] .map-title,html[data-presenter] main[data-scene="lesson"]>.mast{padding-right:126px}
-@media(max-width:580px){html[data-presenter] #role-label{display:none}}
+html[data-presenter] #role-label{display:none}
 .map-credits{color:#fff7e7;background:#19352c;border:1px solid #d2c29c;border-radius:6px;padding:5px 10px;min-height:36px;font-size:13px;white-space:nowrap}
 .map-field{width:100%;height:min(100%,45vw);align-self:center;aspect-ratio:auto;border:0;box-shadow:0 0 32px #10292061}
 .map-console{
@@ -178,6 +178,8 @@ main[data-scene="lesson"]>.mast{
   padding:6px var(--lesson-gutter);background:#203d34;color:#fff6df;
 }
 main[data-scene="lesson"] .mast-end button{color:#fff6df;background:transparent;border-color:#c5bc9f}
+main[data-scene="lesson"] #slide-next{min-height:36px;padding:4px 10px;background:#fff5dd;color:#203d34;border-color:#fff5dd;white-space:nowrap}
+main[data-scene="lesson"] #slide-next:disabled{opacity:.55}
 main[data-scene="lesson"] .page-line{margin:0 0 var(--lesson-gap)}
 main[data-scene="lesson"] .card{padding:clamp(10px,2dvh,25px);box-shadow:none}
 main[data-scene="lesson"] .lesson-head{padding-bottom:6px;margin-bottom:var(--lesson-gap)}
@@ -341,7 +343,14 @@ main .beat-score.four-bars .beat-cell{padding:1px 0}
 }
 </style>
 <main>
-<header class="mast"><span class="brand"><b aria-hidden="true">樂</b> 小五音樂</span><div class="mast-end"><span id="role-label">數字簡譜</span><button type="button" data-sources>資料來源</button></div></header>
+<header class="mast">
+  <span class="brand"><b aria-hidden="true">樂</b> 小五音樂</span>
+  <div class="mast-end">
+    <span id="role-label">數字簡譜</span>
+    <button type="button" data-sources>資料來源</button>
+    <button id="slide-next" type="button" hidden><span id="slide-next-label">下一頁</span> <span aria-hidden="true">→</span></button>
+  </div>
+</header>
 <section id="adventure" class="adventure" aria-labelledby="game-title" hidden>
   <header class="map-title"><div><p>山水樂房 · 數字簡譜</p><h1 id="game-title">古譜尋聲</h1></div><div class="map-meta" id="map-meta"><div id="map-location" class="map-location"></div><button class="map-credits" type="button" data-sources>資料來源</button></div></header>
   <div id="map-field" class="map-field" role="group" aria-label="尋聲地圖" tabindex="0">
@@ -1067,6 +1076,8 @@ function showAdventure(page,previousPosition){
   $('adventure').hidden=lesson||ended;
   $('journey-success').hidden=!ended;
   $('journey-return').hidden=!canLead;
+  $('slide-next').hidden=!canLead||!lesson;
+  $('slide-next-label').textContent=pageIndex===pages.length-1?'完成旅程':'下一頁';
   const showSlide=lesson&&phase!=='work';
   const showTip=lesson&&phase==='work'&&Boolean(page.practiceTip);
   main.dataset.slide=String(showSlide);
@@ -1148,6 +1159,7 @@ guides.forEach((guide,i)=>{
 $('walk-left').onclick=()=>travel(position-1);$('walk-right').onclick=()=>travel(position+1);
 $('map-talk').onclick=speak;$('map-enter').onclick=enterMission;
 $('map-back').onclick=returnToMap;
+$('slide-next').onclick=()=>stepPage(1);
 document.addEventListener('keydown',e=>{
   if(!canLead||e.altKey||e.ctrlKey||e.metaKey||document.querySelector('dialog[open]'))return;
   if(e.key==='Escape'){
@@ -1365,6 +1377,7 @@ window.addEventListener('message',event=>{
   if(event.origin!==location.origin||event.source!==parent||event.data?.type!=='jianpu-state')return;
   const state=event.data;
   if(state.revision<revision)return;
+  $('slide-next').disabled=state.connected===false;
   if(view==='student'&&!(state.playing&&state.scene==='lesson'&&state.phase==='work'&&state.page>=9&&state.page<=11)){
     stopRoom();document.querySelector('main').hidden=true;return;
   }
