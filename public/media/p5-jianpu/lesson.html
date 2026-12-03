@@ -282,7 +282,7 @@ main[data-dialogue="true"]{
   grid-template-rows:auto minmax(min-content,1fr) auto auto;
   gap:var(--dialogue-gap);color:#fff5df;background:#294238;
 }
-main[data-dialogue="true"]>.mast{grid-column:1;grid-row:1;z-index:2;background:#19322cee}
+main[data-dialogue="true"]>.mast{grid-column:1;grid-row:1;z-index:2;background:linear-gradient(#102820e8,#10282066)}
 .story-heading{line-height:1.2;min-width:0}
 .story-heading strong{font:700 clamp(19px,3.1dvh,35px)/1.2 var(--song);letter-spacing:.04em}
 .story-heading small{display:block;color:#eedab2;letter-spacing:.08em;margin-bottom:3px}
@@ -314,6 +314,8 @@ main[data-dialogue="true"] :is(#world-route,.page-line){display:none}
 main[data-dialogue="true"] #book-page{
   grid-area:2 / 1;align-self:center;justify-self:center;width:min(55%,810px);min-width:0;
 }
+main[data-dialogue="true"][data-speaker="hero"] #book-page{visibility:hidden}
+main[data-dialogue="true"] .world-view img{object-fit:cover}
 main[data-dialogue="true"] #book-page article{
   background:#fff9eaf7;border:1px solid #bfae84;border-radius:11px;padding:clamp(7px,1.6dvh,19px);
   color:var(--ink);margin:0;box-shadow:0 8px 24px #0e292c50;
@@ -331,12 +333,24 @@ main[data-dialogue="true"] .worked-example{border:0;background:transparent;paddi
 main[data-dialogue="true"] #book-example .beat-score{margin:0}
 main[data-dialogue="true"] #book-example .beat-notes,
 main[data-dialogue="true"] #answer-score .beat-notes{font-size:clamp(23px,6dvh,48px)}
-main[data-dialogue="true"] #history .qin-scene{max-height:min(33dvh,365px)}
+main[data-dialogue="true"] #history:has(#exhibit-oral:not([hidden])){
+  padding:0;background:transparent;box-shadow:none;border:0;
+}
+main[data-dialogue="true"] #history .qin-scene{
+  max-height:min(36dvh,390px);object-fit:contain;border-radius:0;
+}
+main[data-dialogue="true"] #exhibit-oral figcaption{
+  width:fit-content;margin:3px auto 0;padding:2px 7px;background:#183029eb;color:#fff5df;border-radius:4px;
+}
 main[data-dialogue="true"] :is(#book-hear,#history-listen,#answer-hear){min-height:41px;padding:4px 12px;margin-top:4px}
 .story-dialogue{
-  grid-area:3 / 1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.65fr);
-  gap:clamp(12px,2.5vw,34px);align-items:start;z-index:1;
+  grid-area:3 / 1;display:flex;align-items:end;z-index:1;
 }
+main[data-speaker="guide"] .story-dialogue{justify-content:flex-end}
+main[data-speaker="guide"] .story-hero,
+main[data-speaker="hero"] .story-guide{opacity:.78}
+.story-bubble{width:min(100%,900px)}
+#story-hero-line{width:min(100%,620px)}
 .story-bubble{
   --tail-pos:22%;--bubble:#faf0d9;--rim:#b28b5a;
   position:relative;min-width:0;padding:clamp(9px,1.7dvh,18px) clamp(10px,2vw,24px);
@@ -361,7 +375,6 @@ main[data-dialogue="true"] #connection{color:#fff5df}
   main[data-dialogue="true"] .mast-end>#role-label{display:none}
   main[data-dialogue="true"] #book-page{width:min(71%,390px)}
   main[data-dialogue="true"] .story-cast img{width:26vw;height:min(81%,40dvh);bottom:26dvh}
-  .story-dialogue{gap:7px;grid-template-columns:1fr}
   .story-bubble p{font-size:15px}
 }
 @media(max-height:550px) and (orientation:landscape){
@@ -398,9 +411,9 @@ main[data-dialogue="true"] #connection{color:#fff5df}
   <img class="story-hero" id="story-hero" alt="" draggable="false">
   <img class="story-guide" id="story-guide" alt="" draggable="false">
 </div>
-<section class="story-dialogue" id="story-dialogue" aria-label="任務對話" hidden>
-  <div class="story-bubble"><strong>阿音</strong><p id="story-question"></p></div>
-  <div class="story-bubble"><strong id="story-npc"></strong><p id="story-reply"></p><p id="story-task" class="story-task"></p></div>
+<section class="story-dialogue" id="story-dialogue" aria-label="任務對話" aria-live="polite" hidden>
+  <div class="story-bubble" id="story-hero-line"><strong>阿音</strong><p id="story-question"></p></div>
+  <div class="story-bubble" id="story-guide-line"><strong id="story-npc"></strong><p id="story-reply"></p><p id="story-task" class="story-task"></p></div>
 </section>
 <div id="mission-voice" class="mission-voice" hidden>
   <div class="speaker-icon"><img id="mission-face" alt=""></div>
@@ -1051,7 +1064,7 @@ const guides=[
 ];
 const cast=JSON.parse($('rpg-cast').textContent);
 const canLead=controller;
-let scene='',position=0;
+let scene='',position=0,dialogueTurn=0;
 function guideSpot(stop){return stop*2+1}
 function showAdventure(page,previousPosition){
   const lesson=scene==='lesson',map=scene==='map',talk=scene==='talk',ended=scene==='end';
@@ -1067,6 +1080,7 @@ function showAdventure(page,previousPosition){
   $('adventure').hidden=lesson;$('world-banner').hidden=!lesson;$('world-route').hidden=!lesson;
   const dialogue=lesson&&phase!=='work';
   main.dataset.dialogue=String(dialogue);
+  main.dataset.speaker=dialogue&&dialogueTurn===0?'hero':dialogue?'guide':'';
   $('mission-voice').hidden=!lesson||dialogue;
   $('story-heading').hidden=!dialogue;
   $('story-cast').hidden=!dialogue;
@@ -1100,6 +1114,8 @@ function showAdventure(page,previousPosition){
   player.style.setProperty('--x',trail[position][0]+'%');player.style.setProperty('--y',trail[position][1]+'%');
   if(lesson){
     if(dialogue){
+      $('story-hero-line').hidden=dialogueTurn!==0;
+      $('story-guide-line').hidden=dialogueTurn!==1;
       $('story-hero').src=cast[0];
       $('story-guide').src=cast[page.stop+1];
       $('story-chapter').textContent=stops[page.stop].name+' · '+(pageIndex+1)+' / '+pages.length;
@@ -1114,7 +1130,7 @@ function showAdventure(page,previousPosition){
     const first=pages.findIndex(p=>p.stop===page.stop);
     $('mission-line').textContent=phase==='read'?page.text:phase==='review'?page.answer:guide.cues[pageIndex-first];
     const next=pages[pageIndex+1];
-    $('next-page').textContent=!next?'完成旅程':next.stop!==page.stop?'前往下一站':'下一頁';
+    $('next-page').textContent=dialogue&&dialogueTurn===0?'下一句':!next?'完成旅程':next.stop!==page.stop?'前往下一站':'下一頁';
     $('next-page').disabled=false;
     $('phase-buttons').querySelector('[data-phase=work]').textContent='課堂練習';
     return;
@@ -1141,6 +1157,10 @@ function enterMission(){
 }
 function returnToMap(){changeBook(pageIndex,'read','map',scene==='lesson'?guideSpot(pages[pageIndex].stop):position)}
 function nextMissionPage(){
+  if(scene==='lesson'&&phase!=='work'&&dialogueTurn===0){
+    changeBook(pageIndex,phase,'lesson',position,1);
+    return;
+  }
   const page=pages[pageIndex],next=pages[pageIndex+1];
   if(!next){changeBook(pageIndex,'review','end',guideSpot(page.stop));return}
   if(page.stop!==next.stop){changeBook(pageIndex+1,'read','map',guideSpot(next.stop));return}
@@ -1191,15 +1211,15 @@ function basicGrid(groups){
 function exampleNotes(page){
   return page.notes||eventsFor(page.example).map(e=>({...e.note,beats:e.length}));
 }
-function updateBook(index,nextPhase,rev,nextScene='lesson',spot=guideSpot(pages[index]?.stop??0)){
+function updateBook(index,nextPhase,rev,nextScene='lesson',spot=guideSpot(pages[index]?.stop??0),turn=0){
   if(!pages[index]||!Object.prototype.hasOwnProperty.call(phases,nextPhase)||rev<revision)return;
   if(!['map','talk','lesson','end'].includes(nextScene)||!Number.isInteger(spot)||!trail[spot])return;
   if(nextScene==='talk'&&spot!==guideSpot(pages[index].stop))return;
-  if(rev===revision && pageIndex===index && phase===nextPhase&&scene===nextScene&&position===spot)return;
+  if(rev===revision && pageIndex===index && phase===nextPhase&&scene===nextScene&&position===spot&&dialogueTurn===turn)return;
   const previousPosition=scene?position:spot;
   scene=nextScene;position=spot;
   stopRoom();
-  pageIndex=index;phase=nextPhase;revision=rev;
+  pageIndex=index;phase=nextPhase;revision=rev;dialogueTurn=turn===1?1:0;
   const page=pages[index],answer=work[page.id]||{};
   showWorld(page);
   $('book-page').hidden=scene!=='lesson';
@@ -1242,9 +1262,9 @@ $('answer-hear').onclick=()=>{
   const notes=p.tab==='pitch'?[pitchTasks[p.index].a,pitchTasks[p.index].b]:p.tab==='room'?(riff.length?riff:p.notes):eventsFor(currentExercise(p.tab).groups).map(e=>({...e.note,beats:e.length}));
   listen(notes,selected,p.tab==='rhythm'||p.tab==='phrase');
 };
-function changeBook(page,phase,scene='lesson',spot=guideSpot(pages[page]?.stop??0)){
+function changeBook(page,phase,scene='lesson',spot=guideSpot(pages[page]?.stop??0),turn=0){
   if(!canLead||page<0||page>=pages.length)return;
-  parent.postMessage({type:'jianpu-move',page,phase,scene,spot,revision},location.origin);
+  parent.postMessage({type:'jianpu-move',page,phase,scene,spot,turn,revision},location.origin);
 }
 window.addEventListener('message',event=>{
   if(event.origin!==location.origin||event.source!==parent||event.data?.type!=='jianpu-state')return;
@@ -1254,7 +1274,7 @@ window.addEventListener('message',event=>{
   }
   document.querySelector('main').hidden=false;
   if(view==='student'&&pageIndex===state.page&&phase===state.phase&&scene===state.scene)return;
-  updateBook(state.page,state.phase,state.revision,state.scene,state.spot);
+  updateBook(state.page,state.phase,state.revision,state.scene,state.spot,state.turn);
 });
 pages.forEach((p,i)=>$('page-select').add(new Option((i+1)+'　'+p.title,i)));
 $('prev-page').onclick=()=>changeBook(pageIndex-1,'read');
