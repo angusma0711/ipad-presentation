@@ -5,10 +5,14 @@ service cloud.firestore {
   match /jianpuRooms/{id} {
    function valid(d) {
     return d.keys().hasAll(['owner','page','phase','scene','spot','playing','ended','created','updated','revision'])
-     && d.keys().hasOnly(['ensembleAt','turn','practicePage','owner','page','phase','scene','spot','playing','ended','created','updated','revision'])
+     && d.keys().hasOnly(['example','ensembleAt','turn','practicePage','owner','page','phase','scene','spot','playing','ended','created','updated','revision'])
      && d.page is int && d.page >= 0 && d.page <= 11 && d.spot is int && d.spot >= 0 && d.spot <= 7
      && d.phase in ['read','work','review'] && d.scene in ['map','talk','lesson','end']
      && d.playing is bool && d.ended is bool && d.revision is int
+     && (!('example' in d) || d.example == null || (
+      d.scene == 'lesson' && d.example is map && d.example.keys().hasAll(['kind','at'])
+      && d.example.keys().hasOnly(['kind','at']) && d.example.at is int && d.example.at > 0
+      && d.example.kind in ['book-hear','answer-hear','pitch-reference','pitch-compare','rhythm-model','phrase-reference','phrase-model','ensemble-demo']))
      && (!('ensembleAt' in d) || d.ensembleAt == null || (d.ensembleAt is int && d.ensembleAt > 0))
      && (!('turn' in d) || (d.turn is int && (d.turn == 0 || (d.turn == 1 && d.scene == 'lesson' && d.phase != 'work'))))
      && (!('practicePage' in d) || (d.practicePage is int && d.practicePage >= 9 && d.practicePage <= 11));

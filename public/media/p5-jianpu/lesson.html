@@ -49,7 +49,7 @@ nav button{flex:1}nav button:last-child{flex:0 1 auto;margin-left:auto}
 #book-example{display:flex;justify-content:center;gap:clamp(5px,1.2vw,14px);flex-wrap:wrap}
 .ex-note{min-width:26px;display:inline-flex;flex-direction:column;align-items:center}.ex-note>span{font:600 clamp(28px,4vw,45px) Georgia,serif}.ex-note small{font:16px Georgia,serif;color:#456450}.lesson .beat-score.readback{margin-bottom:10px}
 .solution{border-left:4px solid var(--jade);padding:15px 20px;background:#e5eddf;margin:10px 0}.solution h2{font-size:23px}.solution p{margin:5px 0}.solution button{margin-top:8px}.foot .source-details{margin-top:10px}
-nav[aria-label="活動"],#pitch-next,#pitch-compare,#rhythm-change,#phrase-change,.lesson-end,#rhythm-model,#phrase-model,.lesson .reference{display:none}
+nav[aria-label="活動"],#pitch-next,#pitch-compare,#rhythm-change,#phrase-change,.lesson-end,.lesson .reference{display:none}
 .feedback:empty{display:none}#book-example>.beat-score{width:100%;margin:0}.performance-keys[hidden]{display:none!important}
 @media(max-width:670px){.book-tools{gap:6px}.book-controls{padding:12px}.phase-buttons button,.turn button{padding:6px 10px}}
 .review-pitch{font-size:32px}.solution button{min-height:44px}
@@ -328,6 +328,12 @@ main .beat-score.four-bars .beat-cell{padding:1px 0}
  main[data-performing="true"] #phrase:has(.four-bars) .phrase-practice{grid-template-columns:minmax(0,1.2fr) minmax(0,1.8fr)}
  main .beat-score.four-bars .beat-notes{font-size:clamp(14px,2.25vw,20px)}
 }
+.example-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.example-count{font-weight:700;color:#7b3d24;font-variant-numeric:tabular-nums}
+.example-count:empty{display:none}
+.score-note{display:inline-flex;align-items:center;border-radius:.12em}
+.current-note{color:#5d2d1c;background:#ffdf9e;outline:2px solid #9f522d;outline-offset:2px}
+.beat-cell.current .current-note{background:#fff7df}
 .journey-success{
  min-height:100dvh;display:grid;place-items:center;text-align:center;padding:20px;
  background:linear-gradient(#19362b95,#19362bd8),var(--map-art) center/cover;
@@ -406,8 +412,8 @@ main .beat-score.four-bars .beat-cell{padding:1px 0}
 <article id="reading" class="card reading">
 <div class="lesson-head"><span class="key-sign" id="reading-meter"></span></div>
 
-<div class="worked-example"><div id="book-example"></div><button id="book-hear">聽例子</button></div></article>
-<article id="solution" hidden class="solution"><h2>一起核對</h2><div id="answer-score"></div><p id="saved-answer"></p><button id="answer-hear">聽示範</button></article>
+<div class="worked-example"><div id="book-example"></div><div class="example-controls"><button id="book-hear">聽例子</button><span class="example-count" id="book-count"></span></div></div></article>
+<article id="solution" hidden class="solution"><h2>一起核對</h2><div id="answer-score"></div><p id="saved-answer"></p><div class="example-controls"><button id="answer-hear">聽示範</button><span class="example-count" id="answer-count"></span></div></article>
 </section>
 
 <noscript>請開啟 JavaScript 以使用互動課本。</noscript>
@@ -432,7 +438,7 @@ main .beat-score.four-bars .beat-cell{padding:1px 0}
 <div class="pitch-layout">
 <div class="pitch-paper">
 <div class="pitch-pair" id="pitch-pair"></div>
-<button id="pitch-reference">聽起音</button>
+<div class="example-controls"><button id="pitch-reference">聽起音</button><span class="example-count" id="pitch-count"></span></div>
 </div>
 <div class="pitch-task"><p class="small-label" id="pitch-counter"></p><h3 id="pitch-prompt"></h3><div id="pitch-options" class="options"></div>
 <p id="pitch-feedback" class="answer-note" role="status"></p>
@@ -447,7 +453,7 @@ main .beat-score.four-bars .beat-cell{padding:1px 0}
 <p>先看四拍，跟預備拍開始。遇到 0 停一拍，遇到橫線就按住。</p>
 <div class="pattern-title"><h3 id="rhythm-name"></h3><button id="rhythm-change">換一題</button></div>
 <div id="rhythm-score" class="beat-score"></div>
-<div class="controls"><button id="rhythm-start" class="primary">開始試拍</button><button id="rhythm-model" disabled>聽示範</button><button id="rhythm-stop" hidden>停止</button></div>
+<div class="controls"><button id="rhythm-start" class="primary">開始試拍</button><button id="rhythm-model">聽示範</button><button id="rhythm-stop" hidden>停止</button></div>
 <p class="pulse" id="rhythm-pulse"></p>
 <button class="tap-surface" id="rhythm-tap" disabled>拍一下 <small>也可按空白鍵</small></button>
 <p id="rhythm-result" class="answer-note" role="status"></p>
@@ -460,7 +466,7 @@ main .beat-score.four-bars .beat-cell{padding:1px 0}
 <div class="phrase-practice"><div class="phrase-sheet"><div class="pattern-title"><h3 id="phrase-name"></h3><button id="phrase-change">換一句</button></div>
 <div id="phrase-score" class="beat-score"></div></div>
 <div class="phrase-player">
-<div class="controls"><button id="ensemble-demo" hidden>聽四小節示範</button><button id="phrase-clap">先試拍</button><button id="phrase-start" class="primary">開始試奏</button><button id="phrase-reference">聽起音</button><button id="phrase-model" disabled>聽示範</button><button id="phrase-stop" hidden>停止</button></div>
+<div class="controls"><button id="ensemble-demo" hidden>聽四小節示範</button><button id="phrase-clap">先試拍</button><button id="phrase-start" class="primary">開始試奏</button><button id="phrase-reference">聽起音</button><button id="phrase-model">聽示範</button><button id="phrase-stop" hidden>停止</button></div>
 <p class="pulse" id="phrase-pulse"></p>
 <button class="tap-surface" id="phrase-tap" hidden>拍一下 <small>也可按空白鍵</small></button>
 <div id="phrase-pads" class="performance-keys" role="group" aria-label="短句音鍵"></div>
@@ -489,7 +495,7 @@ function notation({degree,octave,lines,dotted,extend}) {
 let ctx;
 const sounds = new Set();
 const clearGestures=[];
-let timers = [], playback = 0;
+let timers = [], playback = 0, activeExample = null;
 function stop() {
   playback++;
   clearGestures.forEach(clear=>clear());
@@ -498,6 +504,7 @@ function stop() {
   sounds.clear(); timers=[];
   document.querySelectorAll('.active').forEach(el=>el.classList.remove('active'));
   leaveRun();
+  clearExample();
   resetEnsembleGuide();
 }
 function tone(freq,time,duration,volume,shape='sine'){
@@ -660,7 +667,7 @@ $('jasmine').onclick=()=>roomPhrase(freeExample,'留意 1、2、3 之間的連�
 $('replay').onclick=()=>roomPhrase(riff,'用箏按穩定的拍子重奏。');
 $('clear-riff').onclick=()=>{stopRoom();riff=[];renderRiff();remember({riff:[]})};
 $('room-stop').onclick=stopRoom;
-window.addEventListener('blur',stopRoom);
+window.addEventListener('blur',()=>{if(!activeExample)stopRoom()});
 window.addEventListener('pagehide',stopRoom);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stopRoom()});
 const beatSeconds = .75;
@@ -671,21 +678,6 @@ function soloName(note) {
 function schedule(at, callback) {
   const id = playback;
   timers.push(setTimeout(()=>{if(playback===id)callback()},Math.max(0,(at-ctx.currentTime)*1000)));
-}
-async function listen(notes,key,clicks=false) {
-  stop();
-  const version=playback;
-  try {
-    await ready();
-    if(version!==playback)return;
-    const start=ctx.currentTime+.035;
-    let beat=0;
-    for(const note of notes) {
-      if(note.degree)voice(key,frequency(note),start+beat*beatSeconds,note.beats*beatSeconds*.97);
-      beat+=note.beats;
-    }
-    if(clicks)for(let i=0;i<beat;i++)tone(880,start+i*beatSeconds,.035,.12);
-  }catch{audioFailure()}
 }
 const pitchTasks=[
   {a:n(1),b:n(3),q:'右邊的音用哪個唱名？',opts:['re','mi','sol'],answer:1,why:'3 唱 mi，比 1（do）高。'},
@@ -711,8 +703,6 @@ function drawPitch(){
     $('pitch-options').append(btn);
   });
 }
-$('pitch-reference').onclick=()=>listen([pitchTasks[pitchIndex].a],selected);
-$('pitch-compare').onclick=()=>listen([pitchTasks[pitchIndex].a,pitchTasks[pitchIndex].b],selected);
 const half=d=>n(d,{lines:1});
 // Each entry is one beat. An empty beat continues the previous sound.
 const highDo=n(1,{octave:1});
@@ -736,7 +726,6 @@ const exercises={
   ]
 };
 const indexByTab={rhythm:0,phrase:0};
-const attempted={rhythm:false,phrase:false};
 function currentExercise(tab){return exercises[tab][indexByTab[tab]]}
 function eventsFor(groups){
   const events=[];
@@ -758,12 +747,12 @@ function drawExercise(tab){
   }
   $(tab+'-name').textContent=ex.name;
   drawScore($(tab+'-score'),ex.groups);
-  $(tab+'-model').disabled=!attempted[tab];
+  if(tab==='phrase')$('phrase-model').hidden=ex.groups.length>4;
 }
 function drawScore(element,groups){
   const cells=groups.map((group,beat)=>{
     const accessible=group.length?group.map(note=>note.degree?(note.octave?'高音 ':'')+note.degree+(note.lines?' 半拍':' 一拍'):'休止').join('，'):'延長一拍';
-    return '<div class="beat-cell" aria-label="'+beatName(beat,groups.length)+'，'+accessible+'"><small class="beat-label">第 '+(beat%4+1)+' 拍</small><span class="beat-notes '+(group.length===2?'paired':'')+'">'+(group.length?group.map(notation).join(''):'−')+'</span></div>';
+    return '<div class="beat-cell" aria-label="'+beatName(beat,groups.length)+'，'+accessible+'"><small class="beat-label">第 '+(beat%4+1)+' 拍</small><span class="beat-notes '+(group.length===2?'paired':'')+'">'+(group.length?group.map(note=>'<span class="score-note">'+notation(note)+'</span>').join(''):'−')+'</span></div>';
   });
   element.classList.toggle('four-bars',groups.length>4);
   element.innerHTML=groups.length>4
@@ -785,7 +774,7 @@ function leaveRun(){
   const tab=run.tab;
   run=null;markBeat(tab,-1);
   $(tab+'-pulse').textContent='';$(tab+'-stop').hidden=true;
-  $(tab+'-start').disabled=false;$(tab+'-model').disabled=!attempted[tab];
+  $(tab+'-start').disabled=false;$(tab+'-model').disabled=false;
   if(tab==='rhythm')$('rhythm-tap').disabled=true;
   else{
     $('phrase-tap').hidden=true;$('phrase-pads').hidden=false;
@@ -821,14 +810,11 @@ function evaluateTake(events,take,melodic,beats){
 function finishRun(){
   if(!run)return;
   const {tab,mode,events,take,beats}=run;
-  if(mode!=='model'){
-    for(const input of downInputs.values())if(input.entry)input.entry.duration=Math.max(0,beats-input.entry.at);
-    if(take.length){
-      if(tab==='rhythm'||mode==='play')attempted[tab]=true;
-      $(tab+'-result').textContent=evaluateTake(events,take,mode==='play',beats)+(tab==='phrase'&&mode==='clap'?' 接着按「開始試奏」。':'');
-      remember({feedback:$(tab+'-result').textContent});
-    }else $(tab+'-result').textContent='未收到按鍵。聽完四下預備拍，再跟着第 1 拍開始。';
-  }
+  for(const input of downInputs.values())if(input.entry)input.entry.duration=Math.max(0,beats-input.entry.at);
+  if(take.length){
+    $(tab+'-result').textContent=evaluateTake(events,take,mode==='play',beats)+(tab==='phrase'&&mode==='clap'?' 接着按「開始試奏」。':'');
+    remember({feedback:$(tab+'-result').textContent});
+  }else $(tab+'-result').textContent='未收到按鍵。聽完四下預備拍，再跟着第 1 拍開始。';
   stop();
 }
 async function begin(tab,mode){
@@ -839,7 +825,7 @@ async function begin(tab,mode){
   run=state;$(tab+'-result').textContent='';$(tab+'-pulse').textContent='準備';$(tab+'-stop').hidden=false;
   $(tab+'-start').disabled=true;$(tab+'-model').disabled=true;
   if(tab==='phrase')$('ensemble-demo').disabled=true;
-  if(tab==='rhythm')$('rhythm-tap').disabled=mode==='model';
+  if(tab==='rhythm')$('rhythm-tap').disabled=false;
   else {
 
     $('phrase-clap').disabled=$('phrase-reference').disabled=true;
@@ -848,28 +834,22 @@ async function begin(tab,mode){
   try{
     await ready();if(version!==playback)return;
     const first=ctx.currentTime+.08;
-    state.start=first+(mode==='model'?0:4*beatSeconds);
-    if(mode!=='model'){
-      for(let i=0;i<4;i++){
-        const at=first+i*beatSeconds;
-        tone(i===0?1050:790,at,.045,.19);
-        schedule(at,()=>{$(tab+'-pulse').textContent='預備　'+(4-i)});
-      }
+    state.start=first+4*beatSeconds;
+    for(let i=0;i<4;i++){
+      const at=first+i*beatSeconds;
+      tone(i===0?1050:790,at,.045,.19);
+      schedule(at,()=>{$(tab+'-pulse').textContent='預備　'+(i+1)});
     }
     for(let i=0;i<state.beats;i++){
       const at=state.start+i*beatSeconds;
       tone(i%4===0?1050:790,at,.045,.16);
       schedule(at,()=>{markBeat(tab,i);$(tab+'-pulse').textContent=beatName(i,state.beats)});
     }
-    if(mode==='model'){
-      const instrument=selected;
-      for(const e of state.events)if(e.note.degree)voice(instrument,frequency(e.note),state.start+e.pos*beatSeconds,e.length*beatSeconds*.97);
-    }
     schedule(state.start+state.beats*beatSeconds,finishRun);
   }catch{if(version===playback){stop();audioFailure()}}
 }
 function inputDown(tab,key,token,element){
-  if(downInputs.has(token)||run?.mode==='model')return;
+  if(downInputs.has(token)||activeExample)return;
   if(!run && tab!=='phrase')return;
   const sensor=key===null;
   if(sensor && run?.mode!=='clap')return;
@@ -904,13 +884,11 @@ function wireInput(el,tab,key){
 for(const tab of ['rhythm','phrase']){
 
   $(tab+'-start').onclick=()=>begin(tab,tab==='rhythm'?'clap':'play');
-  $(tab+'-model').onclick=()=>begin(tab,'model');
   $(tab+'-stop').onclick=stop;
   wireInput($(tab+'-tap'),tab,null);
   drawExercise(tab);
 }
 $('phrase-clap').onclick=()=>begin('phrase','clap');
-$('ensemble-demo').onclick=()=>begin('phrase','model');
 const startPhrase=$('phrase-start').onclick;
 $('phrase-start').onclick=()=>{
   if(!canLead||currentExercise('phrase').groups.length===4){startPhrase();return}
@@ -937,7 +915,7 @@ function showEnsembleGuide(firstAt){
   const start=$('phrase-start'),pulse=$('phrase-pulse'),stopButton=$('phrase-stop');
   start.disabled=true;
   stopButton.hidden=!canLead;
-  for(const id of ['phrase-clap','phrase-reference','ensemble-demo'])$(id).disabled=true;
+  for(const id of ['phrase-clap','phrase-reference','phrase-model','ensemble-demo'])$(id).disabled=true;
   if(canLead&&ctx?.state==='running'){
     for(let step=0;step<beats+4;step++){
       const delay=firstAt+step*tempoMs-Date.now();
@@ -949,7 +927,7 @@ function showEnsembleGuide(firstAt){
     if(step>=beats+4){
       stop();pulse.textContent='四小節完成';return;
     }
-    pulse.textContent=step<0?'準備合奏':step<4?'預備　'+(4-step):beatName(step-4,beats);
+    pulse.textContent=step<0?'準備合奏':step<4?'預備　'+(step+1):beatName(step-4,beats);
     markBeat('phrase',step-4);
     timers.push(setTimeout(update,Math.max(16,firstAt+(step+1)*tempoMs-Date.now())));
   }
@@ -960,9 +938,8 @@ function resetEnsembleGuide(){
   sharedGuideStart=0;
   $('phrase-start').disabled=false;$('phrase-stop').hidden=true;
   $('phrase-pulse').textContent='';markBeat('phrase',-1);
-  for(const id of ['phrase-clap','phrase-reference','ensemble-demo'])$(id).disabled=false;
+  for(const id of ['phrase-clap','phrase-reference','phrase-model','ensemble-demo'])$(id).disabled=false;
 }
-$('phrase-reference').onclick=()=>listen([currentExercise('phrase').groups[0][0]],selected);
 document.addEventListener('keydown',e=>{
   if(e.altKey||e.metaKey||e.ctrlKey||e.target.tagName==='SELECT')return;
   const tab=!$('rhythm').hidden?'rhythm':!$('phrase').hidden?'phrase':null;
@@ -1220,11 +1197,13 @@ function writePitchAnswer(choice){
   $('pitch-feedback').textContent='已選「'+pitchTasks[pitchIndex].opts[choice]+'」。';
 }
 function basicGrid(groups){
-  if(groups.length>4){const score=document.createElement('div');score.className='beat-score';drawScore(score,groups);return score.outerHTML;}
-  return '<div class="beat-score">'+groups.map((g,i)=>'<div class="beat-cell"><small class="beat-label">第 '+(i+1)+' 拍</small><span class="beat-notes '+(g.length===2?'paired':'')+'">'+(g.length?g.map(notation).join(''):'−')+'</span></div>').join('')+'</div>';
+  const score=document.createElement('div');
+  score.className='beat-score';
+  drawScore(score,groups);
+  return score.outerHTML;
 }
-function exampleNotes(page){
-  return page.notes||eventsFor(page.example).map(e=>({...e.note,beats:e.length}));
+function pitchScore(notes){
+  return notes.map(note=>'<span class="ex-note"><span>'+notation(note)+'</span><small>'+soloName(note)+'</small></span>').join('');
 }
 function updateBook(index,nextPhase,rev,nextScene='lesson',spot=guideSpot(pages[index]?.stop??0)){
   if(!pages[index]||!Object.prototype.hasOwnProperty.call(phases,nextPhase)||rev<revision)return;
@@ -1249,7 +1228,7 @@ function updateBook(index,nextPhase,rev,nextScene='lesson',spot=guideSpot(pages[
   $('reading').hidden=history||phase!=='read';$('solution').hidden=history||phase!=='review';
   if(history){showHistory(page,phase,answer);$('connection').textContent='';return}
   $('reading-meter').textContent=page.example?'1 = C　4/4':'1 = C';
-  $('book-example').innerHTML=page.example?basicGrid(page.example):page.notes.map(note=>'<span class="ex-note"><span>'+notation(note)+'</span><small>'+soloName(note)+'</small></span>').join('');
+  $('book-example').innerHTML=page.example?basicGrid(page.example):pitchScore(page.notes);
   if(page.tab==='pitch'){
     pitchIndex=page.index;drawPitch();
     if(answer.choice!==undefined) {
@@ -1266,15 +1245,132 @@ function updateBook(index,nextPhase,rev,nextScene='lesson',spot=guideSpot(pages[
     page.tab==='room'?(answer.riff||[]).map(i=>i===7?'高音 1':String(i+1)).join('、'):answer.feedback;
   $('saved-answer').textContent=own?'我的作答　'+own:'這部裝置尚未留下這一頁的作答。';
   if(page.tab==='rhythm'||page.tab==='phrase')$('answer-score').innerHTML=basicGrid(currentExercise(page.tab).groups);
-  else $('answer-score').innerHTML=page.tab==='pitch'?'<div class="review-pitch">'+[pitchTasks[page.index].a,pitchTasks[page.index].b].map(notation).join('　')+'</div>':'';
+  else $('answer-score').innerHTML=page.tab==='pitch'?'<div class="review-pitch">'+pitchScore([pitchTasks[page.index].a,pitchTasks[page.index].b])+'</div>':'';
   $('connection').textContent='';
 }
-$('book-hear').onclick=()=>listen(exampleNotes(pages[pageIndex]),selected,Boolean(pages[pageIndex].example));
-$('answer-hear').onclick=()=>{
-  const p=pages[pageIndex];
-  const notes=p.tab==='pitch'?[pitchTasks[p.index].a,pitchTasks[p.index].b]:p.tab==='room'?(riff.length?riff:p.notes):eventsFor(currentExercise(p.tab).groups).map(e=>({...e.note,beats:e.length}));
-  listen(notes,selected,p.tab==='rhythm'||p.tab==='phrase');
+const exampleButtons={
+  'book-hear':'聽例子',
+  'answer-hear':'聽示範',
+  'pitch-reference':'聽起音',
+  'pitch-compare':'聽兩音',
+  'rhythm-model':'聽示範',
+  'phrase-reference':'聽起音',
+  'phrase-model':'聽示範',
+  'ensemble-demo':'聽四小節示範'
 };
+function exampleFor(kind){
+  const p=pages[pageIndex];
+  if(scene!=='lesson'||p?.tab==='history')return;
+  const pitch=p.tab==='pitch'&&pitchTasks[p.index];
+  const groups=['rhythm','phrase'].includes(p.tab)&&currentExercise(p.tab).groups;
+  const onePerBeat=notes=>notes.map(note=>[note]);
+
+  switch(kind){
+    case 'book-hear':
+      if(phase==='read')return {groups:p.example||onePerBeat(p.notes),score:'book-example',pulse:'book-count'};
+      break;
+    case 'answer-hear':
+      if(phase==='review')return {groups:groups||onePerBeat(pitch?[pitch.a,pitch.b]:p.notes),score:'answer-score',pulse:'answer-count'};
+      break;
+    case 'pitch-reference':
+    case 'pitch-compare':
+      if(phase==='work'&&pitch)return {groups:onePerBeat(kind==='pitch-reference'?[pitch.a]:[pitch.a,pitch.b]),score:'pitch-pair',pulse:'pitch-count'};
+      break;
+    case 'rhythm-model':
+      if(phase==='work'&&p.tab==='rhythm')return {groups,score:'rhythm-score',pulse:'rhythm-pulse'};
+      break;
+    case 'phrase-reference':
+    case 'phrase-model':
+    case 'ensemble-demo':
+      if(phase==='work'&&p.tab==='phrase')return {
+        groups:kind==='phrase-reference'?[[groups[0][0]]]:groups,score:'phrase-score',pulse:'phrase-pulse'
+      };
+  }
+}
+function clearExample(){
+  if(!activeExample)return;
+  const {kind,score,pulse,practiceControls}=activeExample;
+  score.querySelectorAll('.current,.current-note').forEach(el=>el.classList.remove('current','current-note'));
+  pulse.textContent='';
+  $(kind).textContent=exampleButtons[kind];
+  practiceControls.forEach(button=>{button.disabled=false});
+  activeExample=null;
+}
+function playExample(kind,at,sound){
+  const example=exampleFor(kind);
+  if(!example)return;
+  const tempoMs=beatSeconds*1000, count=example.groups.length;
+  if(Date.now()>=at+(4+count)*tempoMs)return;
+  stop();
+  const events=eventsFor(example.groups);
+  const score=$(example.score),pulse=$(example.pulse),button=$(kind);
+  const cells=Array.from(score.querySelectorAll('.beat-cell'));
+  const notesByBeat=cells.map(cell=>Array.from(cell.querySelectorAll('.score-note')));
+  const pitchNotes=score.querySelectorAll('.ex-note,.pitch-column');
+  const noteForEvent=events.map((event,i)=>{
+    const beat=Math.floor(event.pos);
+    const offset=events.slice(0,i).filter(previous=>Math.floor(previous.pos)===beat).length;
+    return cells.length?notesByBeat[beat]?.[offset]:pitchNotes[i];
+  });
+  const practiceControls=phase==='work'
+    ? $(pages[pageIndex].tab).querySelectorAll('#rhythm-start,#phrase-clap,#phrase-start')
+    : [];
+  practiceControls.forEach(button=>{button.disabled=true});
+  activeExample={kind,score,pulse,practiceControls};
+  button.textContent='停止示範';
+  if(sound){
+    const start=ctx.currentTime+(at-Date.now())/1000;
+    const firstNote=start+4*beatSeconds;
+    const withPulse=cells.length&&kind!=='phrase-reference';
+    for(let i=0;i<4+(withPulse?count:0);i++){
+      const time=start+i*beatSeconds;
+      if(time>=ctx.currentTime)tone(i%4===0?1050:790,time,.045,i<4?.19:.12);
+    }
+    for(const {note,pos,length} of events){
+      const time=firstNote+pos*beatSeconds;
+      if(note.degree&&time>=ctx.currentTime)voice(selected,frequency(note),time,length*beatSeconds*.97);
+    }
+  }
+  const steps=Array.from(new Set([
+    -4,-3,-2,-1,...example.groups.map((_,i)=>i),...events.map(event=>event.pos),count
+  ])).sort((a,b)=>a-b);
+  function update(){
+    const elapsed=(Date.now()-at)/tempoMs-4;
+    if(elapsed>=count){stop();return}
+    const beat=Math.floor(elapsed);
+    pulse.textContent=beat< -4?'準備示範':beat<0?'預備　'+(beat+5):beatName(beat,count);
+    cells.forEach((cell,i)=>cell.classList.toggle('current',i===beat));
+    const current=events.findIndex(e=>e.pos<=elapsed&&elapsed<e.pos+e.length);
+    noteForEvent.forEach((note,i)=>note?.classList.toggle('current-note',i===current));
+    const next=steps.find(step=>step>elapsed);
+    timers.push(setTimeout(update,Math.max(4,Math.ceil(at+(next+4)*tempoMs-Date.now()))));
+  }
+  update();
+}
+async function toggleExample(kind){
+  if(!exampleFor(kind))return;
+  const wasPlaying=activeExample?.kind===kind,version=playback;
+  if(canLead){
+    if(!wasPlaying){try{await ready()}catch{audioFailure()}}
+    if(version===playback)parent.postMessage({type:'jianpu-example',kind,playing:!wasPlaying,revision},location.origin);
+    return;
+  }
+
+  if(wasPlaying){stop();return}
+  try{
+    await ready();
+    if(version===playback)playExample(kind,Date.now()+75,true);
+  }catch{audioFailure()}
+}
+for(const kind of Object.keys(exampleButtons))$(kind).onclick=()=>toggleExample(kind);
+let sharedExampleKey='';
+function syncExample(example){
+  const key=example?example.kind+':'+example.at:'';
+  if(key===sharedExampleKey)return;
+  sharedExampleKey=key;
+  if(example)playExample(example.kind,example.at,canLead&&ctx?.state==='running');
+  else if(activeExample)stop();
+}
 function changeBook(page,phase,scene='lesson',spot=guideSpot(pages[page]?.stop??0)){
   if(!canLead||page<0||page>=pages.length)return;
   parent.postMessage({type:'jianpu-move',page,phase,scene,spot,revision},location.origin);
@@ -1287,11 +1383,12 @@ window.addEventListener('message',event=>{
   }
   document.querySelector('main').hidden=false;
   const samePage=pageIndex===state.page&&phase===state.phase&&scene===state.scene&&position===state.spot;
-  if(!samePage)sharedGuideLast=0;
+  if(!samePage){sharedGuideLast=0;sharedExampleKey='';}
   // Guide updates for the current ensemble should never reload the playable keys.
   if(!samePage)updateBook(state.page,state.phase,state.revision,state.scene,state.spot);
   else revision=Math.max(revision,state.revision);
   if(state.page===11&&state.phase==='work'&&state.scene==='lesson')showEnsembleGuide(state.ensembleAt??0);
+  if(view!=='student')syncExample(state.example);
 });
 pages.forEach((p,i)=>$('page-select').add(new Option((i+1)+'　'+p.title,i)));
 $('prev-page').onclick=()=>changeBook(pageIndex-1,'read');
