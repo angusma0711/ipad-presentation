@@ -9,7 +9,7 @@ import { appURL, assetURL } from '../utils/urls';
 import './jianpu.css';
 
 type Story = {page:number; phase:'read'|'work'|'review'; scene:'map'|'talk'|'lesson'|'end'; spot:number; turn?:0|1};
-type Room = Story & {owner:string; practicePage?:number; playing:boolean; ended:boolean; revision:number; updated:Timestamp; created:Timestamp};
+type Room = Story & {owner:string; practicePage?:number; ensembleAt?:number|null; playing:boolean; ended:boolean; revision:number; updated:Timestamp; created:Timestamp};
 const day = 86400000;
 const canPlay = (s:Story)=>s.scene==='lesson' && s.page>=9 && s.page<=11;
 const validStory = (s:Story)=>Number.isInteger(s.page)&&s.page>=0&&s.page<12&&Number.isInteger(s.spot)&&s.spot>=0&&s.spot<8&&['read','work','review'].includes(s.phase)&&['lesson','talk','end','map'].includes(s.scene)&&(s.turn===undefined||s.turn===0||(s.turn===1&&s.scene==='lesson'&&s.phase!=='work'));
@@ -67,7 +67,7 @@ function Classroom({room,view,ticket}:{room:string;view:string;ticket:string}){
   window.addEventListener('online',reset);window.addEventListener('offline',reset);document.addEventListener('visibilitychange',visibility);
   return()=>{closed=true;sequence++;detach();clearInterval(tick);window.removeEventListener('online',reset);window.removeEventListener('offline',reset);document.removeEventListener('visibilitychange',visibility)};
  },[room,valid,view,ticket]);
- const write=useCallback(async(patch:Partial<Story & {playing:boolean;ended:boolean;practicePage:number}>,revision:number)=>{
+ const write=useCallback(async(patch:Partial<Story & {playing:boolean;ended:boolean;practicePage:number;ensembleAt:number|null}>,revision:number)=>{
   if(!teacher||!confirmed||expired||inFlight.current)return;
   inFlight.current=true;setBusy(true);setError('');
   try{
@@ -87,12 +87,18 @@ function Classroom({room,view,ticket}:{room:string;view:string;ticket:string}){
   const story=view==='student'
    ? {page:state.practicePage??(canPlay(state)?state.page:11),phase:'work',spot:7,scene:'lesson'}
    : {page:state.page,phase:state.phase,spot:state.spot,scene:state.scene,turn:state.turn??0};
-  frame.current?.contentWindow?.postMessage({type:'jianpu-state',...story,revision:state.revision,playing:state.playing},location.origin);
+  frame.current?.contentWindow?.postMessage({type:'jianpu-state',...story,revision:state.revision,playing:state.playing,ensembleAt:state.ensembleAt??0},location.origin);
  },[view]);
  useEffect(()=>{
   function message(e:MessageEvent){
    if(e.origin!==location.origin||e.source!==frame.current?.contentWindow)return;
    const msg=e.data;if(msg?.type==='jianpu-ready'){send();return}
+   if(msg?.type==='jianpu-ensemble'&&teacher&&typeof msg.playing==='boolean'){
+    const state=latest.current;
+    if(state&&state.page===11&&state.phase==='work'&&state.scene==='lesson'&&!state.ended){
+     void write({ensembleAt:msg.playing?Date.now()+2000:null},msg.revision);
+    }
+   }
    if(msg?.type==='jianpu-move'&&validStory(msg)&&teacher&&!latest.current?.ended){
     void write({page:msg.page,spot:msg.spot,phase:msg.phase,scene:msg.scene,turn:msg.turn??0,...(canPlay(msg)?{practicePage:msg.page}:{})},msg.revision);
    }

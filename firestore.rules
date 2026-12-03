@@ -5,10 +5,11 @@ service cloud.firestore {
   match /jianpuRooms/{id} {
    function valid(d) {
     return d.keys().hasAll(['owner','page','phase','scene','spot','playing','ended','created','updated','revision'])
-     && d.keys().hasOnly(['turn','practicePage','owner','page','phase','scene','spot','playing','ended','created','updated','revision'])
+     && d.keys().hasOnly(['ensembleAt','turn','practicePage','owner','page','phase','scene','spot','playing','ended','created','updated','revision'])
      && d.page is int && d.page >= 0 && d.page <= 11 && d.spot is int && d.spot >= 0 && d.spot <= 7
      && d.phase in ['read','work','review'] && d.scene in ['map','talk','lesson','end']
      && d.playing is bool && d.ended is bool && d.revision is int
+     && (!('ensembleAt' in d) || d.ensembleAt == null || (d.ensembleAt is int && d.ensembleAt > 0))
      && (!('turn' in d) || (d.turn is int && (d.turn == 0 || (d.turn == 1 && d.scene == 'lesson' && d.phase != 'work'))))
      && (!('practicePage' in d) || (d.practicePage is int && d.practicePage >= 9 && d.practicePage <= 11));
    }

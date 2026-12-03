@@ -310,6 +310,45 @@ main[data-slide="true"] :is(#book-hear,#answer-hear){justify-self:start;min-heig
 .qin-facsimile img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:4px}
 .qin-note-box{position:absolute;left:27%;top:59%;width:9%;height:19%;border:2px solid #b8533d;border-radius:4px;pointer-events:none}
 @media(max-height:620px) and (orientation:landscape){.qin-facsimile{width:min(100%,65dvh)}}
+.hist-exhibit .gong-exhibit{max-width:1060px;margin:0 auto}
+.gong-score{position:relative;width:100%;margin:auto}
+.gong-score img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:4px}
+.gong-highlight{position:absolute;left:80.5%;top:48%;width:15%;height:38%;border:2px solid #b8533d;border-radius:4px;background:#ffce681f;pointer-events:none}
+.beat-score.four-bars{grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;background:#c4cfba}
+.ensemble-bar{min-width:0;background:#eef3e7;text-align:center}
+.ensemble-bar>strong{display:block;background:#365c4e;color:#fff;font-size:clamp(12px,2dvh,16px);padding:2px}
+.ensemble-bar>div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+main .beat-score.four-bars .beat-notes{font-size:clamp(18px,3.7dvh,39px);min-height:1.25em;gap:.18em}
+main .beat-score.four-bars .beat-cell{padding:1px 0}
+.four-bars .beat-label{font-size:clamp(10px,1.8dvh,13px)}
+@media(min-width:1000px) and (max-height:820px){
+ .beat-score.four-bars{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(min-width:720px) and (max-height:520px) and (orientation:landscape){
+ main[data-performing="true"] #phrase:has(.four-bars) .phrase-practice{grid-template-columns:minmax(0,1.2fr) minmax(0,1.8fr)}
+ main .beat-score.four-bars .beat-notes{font-size:clamp(14px,2.25vw,20px)}
+}
+.journey-success{
+ min-height:100dvh;display:grid;place-items:center;text-align:center;padding:20px;
+ background:linear-gradient(#19362b95,#19362bd8),var(--map-art) center/cover;
+}
+.journey-success>div{background:#fff9e8;border:2px solid #d1b378;border-radius:14px;padding:clamp(24px,6vw,70px);box-shadow:0 8px 30px #19362b80}
+.journey-mark{display:grid;place-items:center;margin:0 auto 12px;border-radius:50%;width:74px;height:74px;background:#2d5b4e;color:white;font-size:48px}
+.journey-success h1{color:var(--ink);font-family:var(--song);line-height:1.2}
+.journey-success p{margin:12px 0;font-size:clamp(16px,2.5vw,25px)}
+@media(max-height:450px) and (orientation:landscape){
+ main[data-performing="true"]:has(.four-bars){--lesson-gap:4px}
+ main[data-performing="true"] #phrase:has(.four-bars){padding:6px 10px}
+ main[data-performing="true"] #phrase:has(.four-bars) .pattern-title h3{margin:2px 0;font-size:18px}
+ main .beat-score.four-bars .beat-label{display:none}
+ main[data-performing="true"] #phrase:has(.four-bars) .controls button{min-height:38px;font-size:14px;padding-inline:7px}
+}
+@media(max-width:540px){
+ main[data-performing="true"]:has(.four-bars){--lesson-gap:5px}
+ main[data-performing="true"] #phrase:has(.four-bars) .pattern-title h3{font-size:18px;margin:3px 0}
+ main[data-performing="true"] #phrase:has(.four-bars) .controls button{font-size:14px;padding-inline:7px}
+ main[data-performing="true"] #phrase:has(.four-bars) .pad{height:58px}
+}
 </style>
 <main>
 <header class="mast"><span class="brand"><b aria-hidden="true">樂</b> 小五音樂</span><div class="mast-end"><span id="role-label">數字簡譜</span><button type="button" data-sources>資料來源</button></div></header>
@@ -328,6 +367,11 @@ main[data-slide="true"] :is(#book-hear,#answer-hear){justify-self:start;min-heig
       <button id="map-talk" class="primary">對話</button><button id="map-enter" class="primary" hidden>進入任務</button><button id="map-back" hidden>返回地圖</button>
     </div>
   </div>
+</section>
+<section id="journey-success" class="journey-success" hidden aria-labelledby="journey-title">
+  <div><span class="journey-mark" aria-hidden="true">✓</span><h1 id="journey-title">旅程成功！</h1>
+  <p>古譜尋聲全班合奏完成。</p>
+  <button id="journey-return" hidden>返回地圖</button></div>
 </section>
 <p class="activity-tip" id="activity-tip" hidden></p>
 <section id="book-controls" class="book-controls" hidden aria-label="教材控制">
@@ -351,7 +395,10 @@ main[data-slide="true"] :is(#book-hear,#answer-hear){justify-self:start;min-heig
         <div class="qin-facsimile"><img src="guan-shan-yue.webp" alt="清代《龍吟館琴譜》《關山月》開首。右側為曲名，紅框標示勾四的譜字。"><span class="qin-note-box" aria-hidden="true"></span></div>
         <figcaption>《龍吟館琴譜》清代抄本 · <a href="https://www.silkqin.com/02qnpu/other/images/083lygqp.pdf#page=65" target="_blank" rel="noopener">查看《關山月》原譜</a></figcaption>
       </figure>
-      <figure id="exhibit-gong" class="gong-exhibit" hidden><div class="gong-type" aria-label="上、尺、工、尺"><span>上</span><span>尺</span><span>工</span><span>尺</span></div><figcaption>工尺譜字練習例句</figcaption></figure>
+      <figure id="exhibit-gong" class="gong-exhibit" hidden>
+        <div class="gong-score"><img src="gongche-mm3015.webp" alt="香港微音樂 3015 的工尺譜橫排摘錄，紅框圈出上、尺、工。"><span class="gong-highlight" aria-hidden="true"></span></div>
+        <figcaption><a href="https://hkmusicminiatures.com/2025/03/22/mm3015/" target="_blank" rel="noopener">香港微音樂 3015</a> · 工尺譜節錄</figcaption>
+      </figure>
     </div>
     <div class="hist-copy"><p id="history-text"></p><div class="options" id="history-choices"></div><p id="history-feedback" role="status"></p></div>
   </div>
@@ -413,7 +460,7 @@ main[data-slide="true"] :is(#book-hear,#answer-hear){justify-self:start;min-heig
 <div class="phrase-practice"><div class="phrase-sheet"><div class="pattern-title"><h3 id="phrase-name"></h3><button id="phrase-change">換一句</button></div>
 <div id="phrase-score" class="beat-score"></div></div>
 <div class="phrase-player">
-<div class="controls"><button id="phrase-clap">先試拍</button><button id="phrase-start" class="primary">開始試奏</button><button id="phrase-reference">聽起音</button><button id="phrase-model" disabled>聽示範</button><button id="phrase-stop" hidden>停止</button></div>
+<div class="controls"><button id="ensemble-demo" hidden>聽四小節示範</button><button id="phrase-clap">先試拍</button><button id="phrase-start" class="primary">開始試奏</button><button id="phrase-reference">聽起音</button><button id="phrase-model" disabled>聽示範</button><button id="phrase-stop" hidden>停止</button></div>
 <p class="pulse" id="phrase-pulse"></p>
 <button class="tap-surface" id="phrase-tap" hidden>拍一下 <small>也可按空白鍵</small></button>
 <div id="phrase-pads" class="performance-keys" role="group" aria-label="短句音鍵"></div>
@@ -451,6 +498,7 @@ function stop() {
   sounds.clear(); timers=[];
   document.querySelectorAll('.active').forEach(el=>el.classList.remove('active'));
   leaveRun();
+  resetEnsembleGuide();
 }
 function tone(freq,time,duration,volume,shape='sine'){
   const osc=ctx.createOscillator(), gain=ctx.createGain();
@@ -678,7 +726,13 @@ const exercises={
     {name:'山雀',groups:[[n(3)],[half(5),half(6)],[n(0)],[highDo]]},
     {name:'溪流',groups:[[n(5)],[],[half(3),half(2)],[n(1)]]},
     {name:'回聲',groups:[[highDo],[n(0)],[half(6),half(5)],[n(3)]]},
-    {name:'遠山',groups:[[n(2)],[half(3),half(5)],[highDo],[]]}
+    {name:'遠山',groups:[[n(2)],[half(3),half(5)],[highDo],[]]},
+    {name:'四小節合奏',groups:[
+      [n(3)],[half(5),half(6)],[n(0)],[highDo],
+      [n(2)],[half(3),half(5)],[highDo],[],
+      [n(6)],[n(0)],[half(5),half(3)],[n(2)],
+      [n(3)],[half(2),half(3)],[n(1)],[]
+    ]}
   ]
 };
 const indexByTab={rhythm:0,phrase:0};
@@ -697,15 +751,30 @@ function eventsFor(groups){
 }
 function drawExercise(tab){
   const ex=currentExercise(tab);
+  if(tab==='phrase'){
+    const ensemble=ex.groups.length>4;
+    $('ensemble-demo').hidden=!ensemble;
+    $('phrase-start').textContent=ensemble&&canLead?'開始合奏':'開始試奏';
+  }
   $(tab+'-name').textContent=ex.name;
-  $(tab+'-score').innerHTML=ex.groups.map((group,beat)=>{
-    const accessible=group.length?group.map(note=>note.degree?(note.octave?'高音 ':'')+note.degree+(note.lines?' 半拍':' 一拍'):'休止').join('，'):'延長一拍';
-    return '<div class="beat-cell" aria-label="第 '+(beat+1)+' 拍，'+accessible+'"><small class="beat-label">第 '+(beat+1)+' 拍</small><span class="beat-notes '+(group.length===2?'paired':'')+'">'+(group.length?group.map(notation).join(''):'−')+'</span></div>';
-  }).join('');
+  drawScore($(tab+'-score'),ex.groups);
   $(tab+'-model').disabled=!attempted[tab];
 }
+function drawScore(element,groups){
+  const cells=groups.map((group,beat)=>{
+    const accessible=group.length?group.map(note=>note.degree?(note.octave?'高音 ':'')+note.degree+(note.lines?' 半拍':' 一拍'):'休止').join('，'):'延長一拍';
+    return '<div class="beat-cell" aria-label="'+beatName(beat,groups.length)+'，'+accessible+'"><small class="beat-label">第 '+(beat%4+1)+' 拍</small><span class="beat-notes '+(group.length===2?'paired':'')+'">'+(group.length?group.map(notation).join(''):'−')+'</span></div>';
+  });
+  element.classList.toggle('four-bars',groups.length>4);
+  element.innerHTML=groups.length>4
+    ? Array.from({length:groups.length/4},(_,bar)=>'<div class="ensemble-bar"><strong>第 '+(bar+1)+' 小節</strong><div>'+cells.slice(bar*4,bar*4+4).join('')+'</div></div>').join('')
+    : cells.join('');
+}
+function beatName(i,count){
+  return (count>4?'第 '+(Math.floor(i/4)+1)+' 小節，':'')+'第 '+(i%4+1)+' 拍';
+}
 function markBeat(tab,index){
-  [...$(tab+'-score').children].forEach((el,i)=>el.classList.toggle('current',i===index));
+  [...$(tab+'-score').querySelectorAll('.beat-cell')].forEach((el,i)=>el.classList.toggle('current',i===index));
 }
 let run=null;
 const downInputs=new Map();
@@ -720,43 +789,43 @@ function leaveRun(){
   if(tab==='rhythm')$('rhythm-tap').disabled=true;
   else{
     $('phrase-tap').hidden=true;$('phrase-pads').hidden=false;
-    $('phrase-clap').disabled=false;$('phrase-reference').disabled=false;
+    $('phrase-clap').disabled=false;$('phrase-reference').disabled=false;$('ensemble-demo').disabled=false;
 
 
   }
 }
 // Compare in beats, allowing a little under a quarter beat either side of the pulse.
-function evaluateTake(events,take,melodic){
+function evaluateTake(events,take,melodic,beats){
   const targets=events.filter(e=>e.note.degree);
   const tolerance=.24;
   let hit=0;
   for(const target of targets){
-    const loc='第 '+(Math.floor(target.pos)+1)+' 拍';
+    const loc=beatName(Math.floor(target.pos),beats);
     const entry=take[hit];
     if(!entry||entry.at>target.pos+tolerance){
       return loc+(target.note.lines?'有兩個半拍，兩個音都要準時落下。':'有一個音要準時進入。');
     }
     if(entry.at<target.pos-tolerance){
       const rest=events.find(e=>!e.note.degree && entry.at>=e.pos-tolerance && entry.at<e.pos+e.length-tolerance);
-      return rest?'第 '+(rest.pos+1)+' 拍是 0，這一拍保持安靜。':loc+'再聽穩拍，看看有沒有提早或多按了一次。';
+      return rest?beatName(rest.pos,beats)+' 是 0，這一拍保持安靜。':loc+'再聽穩拍，看看有沒有提早或多按了一次。';
     }
     if(melodic && entry.key!==degreeIndex(target.note))return loc+'要奏 '+(target.note.octave?'上方有點的 1':String(target.note.degree))+'（'+soloName(target.note)+'）。';
     if(target.length>1 && entry.duration<target.length-.32)return loc+'後面的橫線要延音，試把音鍵按足兩拍。';
     const nextRest=events.find(e=>!e.note.degree && Math.abs(e.pos-target.pos-target.length)<.001);
-    if(nextRest && entry.at+entry.duration>nextRest.pos+tolerance)return '第 '+(nextRest.pos+1)+' 拍是休止，進入這一拍時要放手。';
+    if(nextRest && entry.at+entry.duration>nextRest.pos+tolerance)return beatName(nextRest.pos,beats)+' 是休止，進入這一拍時要放手。';
     hit++;
   }
-  if(hit<take.length)return '這個小節多了一次按鍵。跟着四拍再試。';
+  if(hit<take.length)return '多按了一次。跟着拍子再試一次。';
   return melodic?'音序和落拍都對了。':'落拍正確。'+(targets.some(x=>x.length>1)?'延音也保持到位。':'');
 }
 function finishRun(){
   if(!run)return;
-  const {tab,mode,events,take}=run;
+  const {tab,mode,events,take,beats}=run;
   if(mode!=='model'){
-    for(const input of downInputs.values())if(input.entry)input.entry.duration=Math.max(0,4-input.entry.at);
+    for(const input of downInputs.values())if(input.entry)input.entry.duration=Math.max(0,beats-input.entry.at);
     if(take.length){
       if(tab==='rhythm'||mode==='play')attempted[tab]=true;
-      $(tab+'-result').textContent=evaluateTake(events,take,mode==='play')+(tab==='phrase'&&mode==='clap'?' 接着按「開始試奏」。':'');
+      $(tab+'-result').textContent=evaluateTake(events,take,mode==='play',beats)+(tab==='phrase'&&mode==='clap'?' 接着按「開始試奏」。':'');
       remember({feedback:$(tab+'-result').textContent});
     }else $(tab+'-result').textContent='未收到按鍵。聽完四下預備拍，再跟着第 1 拍開始。';
   }
@@ -765,9 +834,11 @@ function finishRun(){
 async function begin(tab,mode){
   stop();
   const version=playback;
-  const state={tab,mode,events:eventsFor(currentExercise(tab).groups),take:[],start:Infinity};
+  const {groups}=currentExercise(tab);
+  const state={tab,mode,events:eventsFor(groups),beats:groups.length,take:[],start:Infinity};
   run=state;$(tab+'-result').textContent='';$(tab+'-pulse').textContent='準備';$(tab+'-stop').hidden=false;
   $(tab+'-start').disabled=true;$(tab+'-model').disabled=true;
+  if(tab==='phrase')$('ensemble-demo').disabled=true;
   if(tab==='rhythm')$('rhythm-tap').disabled=mode==='model';
   else {
 
@@ -785,16 +856,16 @@ async function begin(tab,mode){
         schedule(at,()=>{$(tab+'-pulse').textContent='預備　'+(4-i)});
       }
     }
-    for(let i=0;i<4;i++){
+    for(let i=0;i<state.beats;i++){
       const at=state.start+i*beatSeconds;
-      tone(i===0?1050:790,at,.045,.16);
-      schedule(at,()=>{markBeat(tab,i);$(tab+'-pulse').textContent=(mode==='model'?'示範':'第')+' '+(i+1)+' 拍'});
+      tone(i%4===0?1050:790,at,.045,.16);
+      schedule(at,()=>{markBeat(tab,i);$(tab+'-pulse').textContent=beatName(i,state.beats)});
     }
     if(mode==='model'){
       const instrument=selected;
       for(const e of state.events)if(e.note.degree)voice(instrument,frequency(e.note),state.start+e.pos*beatSeconds,e.length*beatSeconds*.97);
     }
-    schedule(state.start+4*beatSeconds,finishRun);
+    schedule(state.start+state.beats*beatSeconds,finishRun);
   }catch{if(version===playback){stop();audioFailure()}}
 }
 function inputDown(tab,key,token,element){
@@ -806,7 +877,7 @@ function inputDown(tab,key,token,element){
   const state={element,release:null,entry:null,up:false};
   downInputs.set(token,state);element.classList.add('lit');
   const at=ctx?(ctx.currentTime-(run?.start??Infinity))/beatSeconds:-Infinity;
-  if(run && at>=-.24 && at<4){
+  if(run && at>=-.24 && at<run.beats){
     state.entry={at,key,duration:0};run.take.push(state.entry);
   }
   ready().then(()=>{
@@ -839,6 +910,58 @@ for(const tab of ['rhythm','phrase']){
   drawExercise(tab);
 }
 $('phrase-clap').onclick=()=>begin('phrase','clap');
+$('ensemble-demo').onclick=()=>begin('phrase','model');
+const startPhrase=$('phrase-start').onclick;
+$('phrase-start').onclick=()=>{
+  if(!canLead||currentExercise('phrase').groups.length===4){startPhrase();return}
+  void ready().catch(audioFailure);
+  parent.postMessage({type:'jianpu-ensemble',playing:true,revision},location.origin);
+};
+const stopPhrase=$('phrase-stop').onclick;
+$('phrase-stop').onclick=()=>{
+  if(canLead&&sharedGuideStart!==0){
+    parent.postMessage({type:'jianpu-ensemble',playing:false,revision},location.origin);
+  }else stopPhrase();
+};
+let sharedGuideStart=0,sharedGuideLast=0;
+function showEnsembleGuide(firstAt){
+  if(firstAt===sharedGuideLast)return;
+  sharedGuideLast=firstAt;
+  stop();
+  if(!firstAt||$('phrase').hidden)return;
+  const tempoMs=beatSeconds*1000;
+  const beats=currentExercise('phrase').groups.length;
+  const finishAt=firstAt+(beats+4)*tempoMs;
+  if(Date.now()>=finishAt)return;
+  sharedGuideStart=firstAt;
+  const start=$('phrase-start'),pulse=$('phrase-pulse'),stopButton=$('phrase-stop');
+  start.disabled=true;
+  stopButton.hidden=!canLead;
+  for(const id of ['phrase-clap','phrase-reference','ensemble-demo'])$(id).disabled=true;
+  if(canLead&&ctx?.state==='running'){
+    for(let step=0;step<beats+4;step++){
+      const delay=firstAt+step*tempoMs-Date.now();
+      if(delay>=0)tone(step%4===0?1050:790,ctx.currentTime+delay/1000,.045,.17);
+    }
+  }
+  function update(){
+    const step=Math.floor((Date.now()-firstAt)/tempoMs);
+    if(step>=beats+4){
+      stop();pulse.textContent='四小節完成';return;
+    }
+    pulse.textContent=step<0?'準備合奏':step<4?'預備　'+(4-step):beatName(step-4,beats);
+    markBeat('phrase',step-4);
+    timers.push(setTimeout(update,Math.max(16,firstAt+(step+1)*tempoMs-Date.now())));
+  }
+  update();
+}
+function resetEnsembleGuide(){
+  if(!sharedGuideStart)return;
+  sharedGuideStart=0;
+  $('phrase-start').disabled=false;$('phrase-stop').hidden=true;
+  $('phrase-pulse').textContent='';markBeat('phrase',-1);
+  for(const id of ['phrase-clap','phrase-reference','ensemble-demo'])$(id).disabled=false;
+}
 $('phrase-reference').onclick=()=>listen([currentExercise('phrase').groups[0][0]],selected);
 document.addEventListener('keydown',e=>{
   if(e.altKey||e.metaKey||e.ctrlKey||e.target.tagName==='SELECT')return;
@@ -906,7 +1029,7 @@ const pages=[
  {title:'橫線讓聲音延長',tab:'rhythm',index:2,text:'數字右方每一條橫線，把前一個音延長一拍。看到 3 −，就把 mi 唱足兩拍。',action:'聽最後兩拍的 mi。手按下後，甚麼時候才放開？',example:[[n(3)],[n(0)],[n(3)],[]],answer:'練習從第一拍按住，到第三拍開始時放手。第三拍休止，第四拍再按。'},
  {title:'讀奏《山雀》',practiceTip:'第三拍休止，留意最後一拍的音高。',tab:'phrase',index:0,text:'讀一句新譜，先找每一拍的位置，拍出節奏，再唱出數字代表的唱名。',action:'先試下面的例子。到練習頁，再用這個方法讀《山雀》。',example:[[n(1)],[half(2),half(3)],[n(5)],[n(0)]],answer:'第一拍 mi，第二拍 sol、la，第三拍休止，第四拍奏高音 do。'},
  {title:'自己讀《遠山》',practiceTip:'最後一個音要持續到第四拍結束。',tab:'phrase',index:3,text:'先找半拍和需要延長的音，再用箏試奏。',action:'聽例子，留意長音是從第幾拍開始。然後獨立讀下一句。',example:[[n(1)],[],[n(3)],[n(5)]],answer:'第一拍 re，第二拍 mi、sol，第三拍奏高音 do，延到第四拍結束。'},
- {title:'用箏把音連起來',practiceTip:'用三至五個音編一句短句，再請同桌連着奏一次。',tab:'room',text:'先分開彈 1、2、3，再用一隻手指從 1 滑到 2、3，聽兩次的分別。',action:'自己選三至五個音。先按住第一音，再連着滑奏，把短句傳給同桌。',notes:[n(1),n(2),n(3)],answer:'按住同一鍵會延長一個音。連奏時，前一音接到下一音，中間聽不到空隙。'}
+ {title:'全班箏合奏',tab:'phrase',index:4,practiceTip:'跟着四拍預備一起起奏。看到 0 要休止，看到 − 要保持上一個音。',text:'把《山雀》和《遠山》的節奏接成四小節。每小節四拍。',action:'先聽示範，再全班合奏。留意第 1、3 小節的休止，以及第 2、4 小節的兩拍長音。',example:exercises.phrase[4].groups,answer:'第 1 小節第 3 拍和第 3 小節第 2 拍休止。第 2、4 小節的最後一個音都從第 3 拍按到第 4 拍結束。'}
 ];
 const stops=[
   {name:'藏譜閣'},
@@ -925,8 +1048,8 @@ const historyPages=[
    options:['連拍四下','勾第四弦','休息四拍'],correct:1,answer:'用右手中指勾第四弦。「四」在這個指示裏說的是弦的位置。'},
   {id:11,tab:'history',exhibit:'gong',title:'用漢字把旋律留下來',
    text:'廣東音樂等傳統樂種也用工尺譜。樂師用「上、尺、工」等字記音高。近代，數字簡譜經日本傳入中國，學校也開始用數字記旋律。',
-   action:'從左到右讀這四個譜字，找出回來了的那個音。',question:'例句中，哪個譜字出現兩次？',
-   options:['上','尺','工'],correct:1,answer:'第二個和第四個都是「尺」。沿着同一個調讀，兩處是同一個音。下一站，我們試用數字留下音高。'}
+   action:'這份橫排譜從左到右讀。跟着紅框讀「上、尺、工」，相當於 do、re、mi。',question:'紅框中，從左至右的譜字次序是甚麼？',
+   options:['工、尺、上','上、尺、工','尺、上、工'],correct:1,answer:'紅框內從左到右是「上、尺、工」，唱 do、re、mi。用簡譜可寫成 1、2、3。'}
 ];
 pages.forEach((page,id)=>{page.id=id;page.stop=page.tab==='pitch'?1:page.tab==='rhythm'?2:3});
 historyPages.forEach(page=>{page.stop=0});
@@ -982,7 +1105,9 @@ function showAdventure(page,previousPosition){
   const join=$('join-box'),joinParent=lesson?$('book-controls'):$('map-meta');
   if(join.parentElement!==joinParent){join.open=false;joinParent.append(join)}
   main.dataset.performing=String(lesson&&phase==='work'&&['phrase','room'].includes(page.tab));
-  $('adventure').hidden=lesson;
+  $('adventure').hidden=lesson||ended;
+  $('journey-success').hidden=!ended;
+  $('journey-return').hidden=!canLead;
   const showSlide=lesson&&phase!=='work';
   const showTip=lesson&&phase==='work'&&Boolean(page.practiceTip);
   main.dataset.slide=String(showSlide);
@@ -1028,10 +1153,11 @@ function showAdventure(page,previousPosition){
     $('phase-buttons').querySelector('[data-phase=work]').textContent='課堂練習';
     return;
   }
-  $('map-face').src=(talk||ended)?cast[ended?4:area+1]:cast[0];
-  $('map-location').textContent=ended?'旅程完成':guide?stops[area].name:position===0?'河畔入口':'山間小徑';
-  $('map-speaker').textContent=talk?guide.name:ended?'沈樂師':'小樂師 · 阿音';
-  $('map-line').textContent=talk?guide.hello:ended?'你已經把旋律留在譜上了。把它交給下一位小樂師，聽聽他怎樣把相鄰的音連起來。':guide?
+  if(ended)return;
+  $('map-face').src=talk?cast[area+1]:cast[0];
+  $('map-location').textContent=guide?stops[area].name:position===0?'河畔入口':'山間小徑';
+  $('map-speaker').textContent=talk?guide.name:'小樂師 · 阿音';
+  $('map-line').textContent=talk?guide.hello:guide?
     (canLead?'我來到'+stops[area].name+'了。和'+guide.name+'談談吧。':'我們來到'+stops[area].name+'，準備聽'+guide.name+'的任務。'):
     (canLead?'點地名帶我前往，或用左右鍵逐步走近樂師。':'跟着老師的小樂師，沿河尋訪四位樂師。');
 }
@@ -1053,7 +1179,8 @@ function nextMissionPage(){
   if(pages[pageIndex+1])changeBook(pageIndex+1,'read');
   else changeBook(pageIndex,'review','end',guideSpot(pages[pageIndex].stop));
 }
-$('adventure').style.setProperty('--map-art','url("'+$('map-art').src+'")');
+document.querySelector('main').style.setProperty('--map-art','url("'+$('map-art').src+'")');
+$('journey-return').onclick=returnToMap;
 document.querySelectorAll('[data-sources]').forEach(button=>{
   button.onclick=()=>$('sources').showModal();
 });
@@ -1093,6 +1220,7 @@ function writePitchAnswer(choice){
   $('pitch-feedback').textContent='已選「'+pitchTasks[pitchIndex].opts[choice]+'」。';
 }
 function basicGrid(groups){
+  if(groups.length>4){const score=document.createElement('div');score.className='beat-score';drawScore(score,groups);return score.outerHTML;}
   return '<div class="beat-score">'+groups.map((g,i)=>'<div class="beat-cell"><small class="beat-label">第 '+(i+1)+' 拍</small><span class="beat-notes '+(g.length===2?'paired':'')+'">'+(g.length?g.map(notation).join(''):'−')+'</span></div>').join('')+'</div>';
 }
 function exampleNotes(page){
@@ -1158,8 +1286,12 @@ window.addEventListener('message',event=>{
     stopRoom();document.querySelector('main').hidden=true;return;
   }
   document.querySelector('main').hidden=false;
-  if(view==='student'&&pageIndex===state.page&&phase===state.phase&&scene===state.scene)return;
-  updateBook(state.page,state.phase,state.revision,state.scene,state.spot);
+  const samePage=pageIndex===state.page&&phase===state.phase&&scene===state.scene&&position===state.spot;
+  if(!samePage)sharedGuideLast=0;
+  // Guide updates for the current ensemble should never reload the playable keys.
+  if(!samePage)updateBook(state.page,state.phase,state.revision,state.scene,state.spot);
+  else revision=Math.max(revision,state.revision);
+  if(state.page===11&&state.phase==='work'&&state.scene==='lesson')showEnsembleGuide(state.ensembleAt??0);
 });
 pages.forEach((p,i)=>$('page-select').add(new Option((i+1)+'　'+p.title,i)));
 $('prev-page').onclick=()=>changeBook(pageIndex-1,'read');
