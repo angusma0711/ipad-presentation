@@ -275,50 +275,41 @@ main[data-performing="true"] :is(.phrase-practice,.phrase-player){display:grid;a
   main[data-scene="lesson"] #book-example .beat-notes,
   main[data-scene="lesson"] #answer-score .beat-notes{font-size:clamp(26px,5dvh,42px)}
 }
-/* The read and review phases play as a dialogue scene. */
+/* The lesson takes the main stage, with dialogue alongside. */
 main[data-dialogue="true"]{
-  --dialogue-gap:clamp(6px,1.4dvh,16px);
-  position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr);
-  grid-template-rows:auto minmax(min-content,1fr) auto auto;
-  gap:var(--dialogue-gap);color:#fff5df;background:#294238;
+  --dialogue-gap:clamp(8px,1.4dvh,18px);
+  position:relative;isolation:isolate;display:grid;
+  grid-template-columns:minmax(0,1fr) clamp(208px,26vw,360px);
+  grid-template-rows:auto minmax(min-content,1fr) auto;
+  gap:var(--dialogue-gap);color:var(--ink);background:#f2eddf;
 }
-main[data-dialogue="true"]>.mast{grid-column:1;grid-row:1;z-index:2;background:linear-gradient(#102820e8,#10282066)}
-.story-heading{line-height:1.2;min-width:0}
-.story-heading strong{font:700 clamp(19px,3.1dvh,35px)/1.2 var(--song);letter-spacing:.04em}
-.story-heading small{display:block;color:#eedab2;letter-spacing:.08em;margin-bottom:3px}
+main[data-dialogue="true"]>.mast{grid-column:1/-1;grid-row:1}
 main[data-dialogue="true"] .mast-end{flex:none}
 main[data-dialogue="true"] #world-banner{
-  position:absolute;inset:0;margin:0;display:block;z-index:-2;border-radius:0;background:#294238;
+  position:absolute;inset:0;z-index:-1;border:0;border-radius:0;background:transparent;
 }
 main[data-dialogue="true"] .world-heading{display:none}
 main[data-dialogue="true"] .world-view{position:absolute;inset:0}
-main[data-dialogue="true"] .world-view::after{
-  content:"";position:absolute;inset:0;
-  background:linear-gradient(180deg,#17352d6e 0%,#17352d24 28%,#19362b0a 62%,#102821db 100%);
+main[data-dialogue="true"] .world-view img{
+  width:100%;left:0;right:0;object-fit:cover;object-position:center;
+  filter:grayscale(1);opacity:.09;
 }
-main[data-dialogue="true"] .world-view img{width:100%;left:0;right:0;object-position:var(--scene-position,10%) center}
-main[data-dialogue="true"][data-stop="1"]{--scene-position:32%}
-main[data-dialogue="true"][data-stop="2"]{--scene-position:62%}
-main[data-dialogue="true"][data-stop="3"]{--scene-position:95%}
 main[data-dialogue="true"] :is(#world-route,.page-line){display:none}
-.story-cast{
-  grid-area:2 / 1 / 4 / 2;position:relative;z-index:-1;pointer-events:none;
-}
-.story-cast img{
-  position:absolute;bottom:clamp(65px,15dvh,136px);
-  width:clamp(95px,23vw,360px);height:min(93%,61dvh);object-fit:contain;object-position:bottom;
-  filter:drop-shadow(0 8px 11px #10251fa0);
-}
-.story-hero{left:0}
-.story-guide{right:0}
 main[data-dialogue="true"] #book-page{
-  grid-area:2 / 1;align-self:center;justify-self:center;width:min(55%,810px);min-width:0;
+  grid-area:2 / 1;min-width:0;display:flex;flex-direction:column;gap:var(--dialogue-gap);
+  padding:clamp(12px,2.5dvh,28px) clamp(14px,2.8vw,36px);
+  background:#fffdf7;border:1px solid #d0c6af;border-radius:10px;
 }
-main[data-dialogue="true"][data-speaker="hero"] #book-page{visibility:hidden}
-main[data-dialogue="true"] .world-view img{object-fit:cover}
+.story-heading{line-height:1.35}
+.story-heading small{display:block;color:#5c725f;letter-spacing:.08em}
+.story-heading h1{font:750 clamp(24px,4.8dvh,56px)/1.18 var(--song);letter-spacing:.035em;margin:4px 0 10px}
+.story-heading p{font-size:clamp(16px,2.75dvh,28px);max-width:46em;line-height:1.5;margin:0}
+.story-heading .lesson-task{font-size:clamp(14px,2.3dvh,23px);color:#754832;margin-top:5px}
+.lesson-task:empty{display:none}
 main[data-dialogue="true"] #book-page article{
-  background:#fff9eaf7;border:1px solid #bfae84;border-radius:11px;padding:clamp(7px,1.6dvh,19px);
-  color:var(--ink);margin:0;box-shadow:0 8px 24px #0e292c50;
+  flex:1;display:grid;align-content:center;min-width:0;
+  background:transparent;border:0;border-top:1px solid #d7d0bb;border-radius:0;
+  padding:var(--dialogue-gap) 0 0;color:var(--ink);margin:0;box-shadow:none;
 }
 main[data-dialogue="true"] #history .lesson-head,
 main[data-dialogue="true"] #reading .lesson-head h2,
@@ -327,64 +318,66 @@ main[data-dialogue="true"] .reading-copy,
 main[data-dialogue="true"] .hist-action{display:none}
 main[data-dialogue="true"] #reading .lesson-head{justify-content:center;margin:0 0 6px;padding-bottom:3px}
 main[data-dialogue="true"] .reading-layout,
-main[data-dialogue="true"] .history-grid{grid-template-columns:1fr;gap:5px;text-align:center}
+main[data-dialogue="true"] .history-grid{grid-template-columns:minmax(0,1fr);gap:5px;text-align:center}
 main[data-dialogue="true"] .hist-copy:has(>button[hidden]):not(:has(#history-feedback:not(:empty))){display:none}
 main[data-dialogue="true"] .worked-example{border:0;background:transparent;padding:0}
 main[data-dialogue="true"] #book-example .beat-score{margin:0}
 main[data-dialogue="true"] #book-example .beat-notes,
-main[data-dialogue="true"] #answer-score .beat-notes{font-size:clamp(23px,6dvh,48px)}
-main[data-dialogue="true"] #history:has(#exhibit-oral:not([hidden])){
-  padding:0;background:transparent;box-shadow:none;border:0;
-}
+main[data-dialogue="true"] #answer-score .beat-notes{font-size:clamp(22px,6.7dvh,62px)}
 main[data-dialogue="true"] #history .qin-scene{
-  max-height:min(36dvh,390px);object-fit:contain;border-radius:0;
+  max-height:min(40dvh,510px);object-fit:contain;margin:auto;
 }
-main[data-dialogue="true"] #exhibit-oral figcaption{
-  width:fit-content;margin:3px auto 0;padding:2px 7px;background:#183029eb;color:#fff5df;border-radius:4px;
+main[data-dialogue="true"] :is(#book-hear,#history-listen,#answer-hear){justify-self:start;min-height:44px;padding:4px 14px;margin-top:4px}
+.story-side{
+  grid-area:2 / 2;min-width:0;display:flex;flex-direction:column;align-items:stretch;
+  padding:clamp(8px,1.5vw,18px);background:#e8ecdf;
+  border:1px solid #c6cfbc;border-radius:10px;gap:12px;
 }
-main[data-dialogue="true"] :is(#book-hear,#history-listen,#answer-hear){min-height:41px;padding:4px 12px;margin-top:4px}
-.story-dialogue{
-  grid-area:3 / 1;display:flex;align-items:end;z-index:1;
+.story-cast{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.story-cast img{
+  width:100%;height:clamp(85px,21dvh,210px);object-fit:contain;object-position:bottom;
 }
-main[data-speaker="guide"] .story-dialogue{justify-content:flex-end}
 main[data-speaker="guide"] .story-hero,
-main[data-speaker="hero"] .story-guide{opacity:.78}
-.story-bubble{width:min(100%,900px)}
-#story-hero-line{width:min(100%,620px)}
+main[data-speaker="hero"] .story-guide{opacity:.62}
+.story-dialogue{min-width:0}
 .story-bubble{
-  --tail-pos:22%;--bubble:#faf0d9;--rim:#b28b5a;
-  position:relative;min-width:0;padding:clamp(9px,1.7dvh,18px) clamp(10px,2vw,24px);
-  background:var(--bubble);border:1px solid var(--rim);border-radius:16px;color:#223b31;box-shadow:0 5px 18px #10281f45;
+  --tail-pos:25%;--bubble:#fff9eb;--rim:#b08d67;
+  position:relative;min-width:0;padding:10px clamp(9px,1.4vw,16px);
+  background:var(--bubble);border:1px solid var(--rim);border-radius:12px;color:#243c33;
 }
 .story-bubble::before{
-  content:"";position:absolute;left:var(--tail-pos);top:-9px;width:16px;height:16px;
+  content:"";position:absolute;left:var(--tail-pos);top:-8px;width:14px;height:14px;
   background:var(--bubble);border:solid var(--rim);border-width:1px 0 0 1px;transform:rotate(45deg);
 }
-.story-bubble:last-child{--tail-pos:80%;--bubble:#fffaf0;--rim:#9fb29e}
-.story-bubble strong{font:750 clamp(17px,2.9dvh,27px)/1.25 var(--song);color:#315847}
+.story-bubble:last-child{--tail-pos:73%;--bubble:#fffef9;--rim:#8b9f89}
+.story-bubble strong{font:750 clamp(17px,2.7dvh,25px)/1.25 var(--song);color:#315847}
 .story-bubble:first-child strong{color:#834a33}
-.story-bubble p{margin:3px 0 0;font-size:clamp(15px,2.6dvh,25px);line-height:1.42;overflow-wrap:anywhere}
-.story-bubble .story-task{font-size:clamp(13px,2.05dvh,20px);color:#805037}
-.story-task:empty{display:none}
-main[data-dialogue="true"] #book-controls{grid-area:4 / 1;z-index:2}
-main[data-dialogue="true"] .book-tools label{color:#fff5df}
-main[data-dialogue="true"] .book-controls summary,
-main[data-dialogue="true"] .book-controls details a,
-main[data-dialogue="true"] #connection{color:#fff5df}
-@media(max-width:560px){
-  main[data-dialogue="true"] .mast-end>#role-label{display:none}
-  main[data-dialogue="true"] #book-page{width:min(71%,390px)}
-  main[data-dialogue="true"] .story-cast img{width:26vw;height:min(81%,40dvh);bottom:26dvh}
-  .story-bubble p{font-size:15px}
+.story-bubble p{margin:4px 0 0;font-size:clamp(15px,2.35dvh,22px);line-height:1.5;overflow-wrap:anywhere}
+main[data-dialogue="true"] #book-controls{grid-area:3 / 1 / 4 / -1}
+@media(max-height:680px) and (orientation:landscape){
+  main[data-dialogue="true"] #history .qin-scene{max-height:32dvh}
+  main[data-dialogue="true"] .story-cast img{height:clamp(66px,23dvh,145px)}
+  .story-heading h1{margin-bottom:6px}
 }
-@media(max-height:550px) and (orientation:landscape){
-  main[data-dialogue="true"] .story-bubble p{font-size:clamp(13px,3dvh,17px)}
-  main[data-dialogue="true"] #history .qin-scene{max-height:28dvh}
-  main[data-dialogue="true"] .story-bubble{padding-block:6px}
+@media(max-height:500px) and (orientation:landscape){
+  main[data-dialogue="true"]{--dialogue-gap:6px}
+  main[data-dialogue="true"] #book-page{padding:9px 14px}
+  .story-heading h1{font-size:22px;margin-bottom:4px}
+  .story-heading p,.story-heading .lesson-task{font-size:14px;line-height:1.35}
+  main[data-dialogue="true"] #history .qin-scene{max-height:24dvh}
+  main[data-dialogue="true"] #book-page .qin-strings{margin:4px 0;padding-block:14px;gap:6px}
+  main[data-dialogue="true"] :is(#book-example,#answer-score) .beat-notes{font-size:25px}
+}
+@media(max-width:595px) and (orientation:portrait){
+  main[data-dialogue="true"]{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto auto}
+  main[data-dialogue="true"] .story-side{grid-area:3 / 1;display:grid;grid-template-columns:116px minmax(0,1fr);align-items:center}
+  main[data-dialogue="true"] .story-cast img{height:82px}
+  .story-bubble::before{display:none}
+  main[data-dialogue="true"] #book-controls{grid-area:4 / 1}
 }
 </style>
 <main>
-<header class="mast"><span class="brand"><b aria-hidden="true">樂</b> 小五音樂</span><div class="story-heading" id="story-heading" hidden><small id="story-chapter"></small><strong id="story-title"></strong></div><div class="mast-end"><span id="role-label">數字簡譜</span><button type="button" data-sources>資料來源</button></div></header>
+<header class="mast"><span class="brand"><b aria-hidden="true">樂</b> 小五音樂</span><div class="mast-end"><span id="role-label">數字簡譜</span><button type="button" data-sources>資料來源</button></div></header>
 <div class="landscape" id="world-banner" hidden>
   <div class="world-heading"><p class="world-location" id="world-location">藏譜閣</p><h1 id="world-heading">古譜尋聲</h1><p class="intro" id="world-intro">如果沒有錄音，怎樣把一句音樂傳給遠方的人？</p></div>
   <div class="world-view"><img src="river.webp" alt="山水圖卷中的藏譜閣、山谷、石橋和樂亭"></div>
@@ -407,14 +400,16 @@ main[data-dialogue="true"] #connection{color:#fff5df}
     </div>
   </div>
 </section>
-<div class="story-cast" id="story-cast" hidden aria-hidden="true">
+<aside id="story-side" class="story-side" aria-label="角色與對話" hidden>
+<div class="story-cast" id="story-cast" aria-hidden="true">
   <img class="story-hero" id="story-hero" alt="" draggable="false">
   <img class="story-guide" id="story-guide" alt="" draggable="false">
 </div>
-<section class="story-dialogue" id="story-dialogue" aria-label="任務對話" aria-live="polite" hidden>
+<section class="story-dialogue" id="story-dialogue" aria-label="任務對話" aria-live="polite">
   <div class="story-bubble" id="story-hero-line"><strong>阿音</strong><p id="story-question"></p></div>
-  <div class="story-bubble" id="story-guide-line"><strong id="story-npc"></strong><p id="story-reply"></p><p id="story-task" class="story-task"></p></div>
+  <div class="story-bubble" id="story-guide-line"><strong id="story-npc"></strong><p id="story-reply"></p></div>
 </section>
+</aside>
 <div id="mission-voice" class="mission-voice" hidden>
   <div class="speaker-icon"><img id="mission-face" alt=""></div>
   <div><span id="mission-place"></span><strong id="mission-npc"></strong><p id="mission-line"></p></div>
@@ -426,6 +421,10 @@ main[data-dialogue="true"] #connection{color:#fff5df}
 </section>
 <p id="connection" role="status"></p>
 <section id="book-page" hidden>
+<div class="story-heading" id="story-heading" hidden>
+  <small id="story-chapter"></small><h1 id="story-title"></h1>
+  <p id="story-main-copy"></p><p class="lesson-task" id="story-task"></p>
+</div>
 <div class="page-line"><span id="page-mark"></span><span id="phase-mark"></span></div>
 <article id="history" class="card history" hidden>
   <div class="lesson-head"><h2 id="history-title"></h2></div>
@@ -980,15 +979,15 @@ wirePitchKeyboard($('pads'),press,release);
 wirePitchKeyboard($('phrase-pads'),(i,token,pad)=>inputDown('phrase',i,token,pad),inputUp);
 // Page order is shared with the classroom server. Each page has a worked example and a different task.
 const pages=[
- {title:'數字變成唱名',prompt:'這行數字要怎樣唱？',tab:'pitch',index:0,text:'簡譜用 1 至 7 記下 do、re、mi、fa、sol、la、ti。本課用 C 作 do。',action:'從左到右指着數字，一邊聽，一邊唱。',notes:[1,2,3,4,5,6,7].map(d=>n(d)),answer:'右邊的 3 唱 mi。從 do 唱到 mi，中間經過 re。'},
- {title:'圓點在上方',prompt:'兩個都是 5，為甚麼右邊那個聽起來更高？',tab:'pitch',index:1,text:'數字上方有一點，就把同一唱名提高一個八度。兩個 5 都唱 sol。',action:'先唱普通的 sol，再聽高八度的 sol。',notes:[n(5),n(5,{octave:1})],answer:'兩個 1 都唱 do。上方有點的 do 比起音高八度。'},
- {title:'圓點在下方',prompt:'這次圓點跑到數字下面了。聲音會怎樣變？',tab:'pitch',index:2,text:'數字下方有一點，音就低一個八度。留意圓點在數字的哪一邊。',action:'聽聽兩個 mi。第二個音向上走，還是向下走？',notes:[n(3),n(3,{octave:-1})],answer:'下方有點的 1 是低音 do，比起音低八度。'},
- {title:'一拍裏有幾個音？',prompt:'踏一步的時間，可以彈兩個音嗎？',tab:'rhythm',index:0,text:'以四分音符為一拍。一個沒有下線的數字佔一拍。兩個數字共用一條下線，各佔半拍。',action:'一手拍膝維持四拍，另一手跟着每個音輕點。',example:[[half(3),half(3)],[n(3)],[n(3)],[n(3)]],answer:'練習的第二拍有兩個半拍。數「一、二及、三、四」，在「二」和「及」各輕點一次。'},
- {title:'休止也要數拍',prompt:'遇到 0，我還要繼續數拍嗎？',tab:'rhythm',index:1,text:'0 表示休止。這裏一個 0 佔一拍。樂音停下來，心裏的拍子繼續。',action:'例子的第三拍只有拍子聲。試在第四拍準時接回樂音。',example:[[n(3)],[n(3)],[n(0)],[n(3)]],answer:'練習在第二拍休止，第三拍重新進入並奏兩個半拍。'},
- {title:'橫線讓聲音延長',prompt:'數字右邊多了一條橫線，要按多久？',tab:'rhythm',index:2,text:'數字右方每一條橫線，把前一個音延長一拍。看到 3 −，就把 mi 唱足兩拍。',action:'聽最後兩拍的 mi。手按下後，甚麼時候才放開？',example:[[n(3)],[n(0)],[n(3)],[]],answer:'練習從第一拍按住，到第三拍開始時放手。第三拍休止，第四拍再按。'},
- {title:'讀奏《山雀》',prompt:'看到一段新譜，第一步應該做甚麼？',tab:'phrase',index:0,text:'讀一句新譜，先找每一拍的位置，拍出節奏，再唱出數字代表的唱名。',action:'先試下面的例子。到練習頁，再用這個方法讀《山雀》。',example:[[n(1)],[half(2),half(3)],[n(5)],[n(0)]],answer:'第一拍 mi，第二拍 sol、la，第三拍休止，第四拍奏高音 do。'},
- {title:'自己讀《遠山》',prompt:'我想自己試奏《遠山》，要留意哪些拍子？',tab:'phrase',index:3,text:'先找半拍和需要延長的音，再用箏試奏。',action:'聽例子，留意長音是從第幾拍開始。然後獨立讀下一句。',example:[[n(1)],[],[n(3)],[n(5)]],answer:'第一拍 re，第二拍 mi、sol，第三拍奏高音 do，延到第四拍結束。'},
- {title:'用箏把音連起來',prompt:'我可以把幾個音連起來，彈出自己的短句嗎？',tab:'room',text:'先分開彈 1、2、3，再用一隻手指從 1 滑到 2、3，聽兩次的分別。',action:'自己選三至五個音。先按住第一音，再連着滑奏，把短句傳給同桌。',notes:[n(1),n(2),n(3)],answer:'按住同一鍵會延長一個音。連奏時，前一音接到下一音，中間聽不到空隙。'}
+ {title:'數字變成唱名',prompt:'這行數字要怎樣唱？',reply:'從 1 開始唱 do，讓手指跟着譜上的數字走。',tab:'pitch',index:0,text:'簡譜用 1 至 7 記下 do、re、mi、fa、sol、la、ti。本課用 C 作 do。',action:'從左到右指着數字，一邊聽，一邊唱。',notes:[1,2,3,4,5,6,7].map(d=>n(d)),answer:'右邊的 3 唱 mi。從 do 唱到 mi，中間經過 re。'},
+ {title:'圓點在上方',prompt:'兩個都是 5，為甚麼右邊那個聽起來更高？',reply:'先唱普通的 sol，再試唱高一個八度的 sol。',tab:'pitch',index:1,text:'數字上方有一點，就把同一唱名提高一個八度。兩個 5 都唱 sol。',action:'先唱普通的 sol，再聽高八度的 sol。',notes:[n(5),n(5,{octave:1})],answer:'兩個 1 都唱 do。上方有點的 do 比起音高八度。'},
+ {title:'圓點在下方',prompt:'這次圓點跑到數字下面了。聲音會怎樣變？',reply:'唱名一樣。把第二個音唱低一個八度試試。',tab:'pitch',index:2,text:'數字下方有一點，音就低一個八度。留意圓點在數字的哪一邊。',action:'聽聽兩個 mi。第二個音向上走，還是向下走？',notes:[n(3),n(3,{octave:-1})],answer:'下方有點的 1 是低音 do，比起音低八度。'},
+ {title:'一拍裏有幾個音？',prompt:'踏一步的時間，可以彈兩個音嗎？',reply:'腳步保持一樣快，手可以在一步裏輕點兩次。',tab:'rhythm',index:0,text:'以四分音符為一拍。一個沒有下線的數字佔一拍。兩個數字共用一條下線，各佔半拍。',action:'一手拍膝維持四拍，另一手跟着每個音輕點。',example:[[half(3),half(3)],[n(3)],[n(3)],[n(3)]],answer:'練習的第二拍有兩個半拍。數「一、二及、三、四」，在「二」和「及」各輕點一次。'},
+ {title:'休止也要數拍',prompt:'遇到 0，我還要繼續數拍嗎？',reply:'把聲音停下來，心裏仍要數拍。',tab:'rhythm',index:1,text:'0 表示休止。這裏一個 0 佔一拍。樂音停下來，心裏的拍子繼續。',action:'例子的第三拍只有拍子聲。試在第四拍準時接回樂音。',example:[[n(3)],[n(3)],[n(0)],[n(3)]],answer:'練習在第二拍休止，第三拍重新進入並奏兩個半拍。'},
+ {title:'橫線讓聲音延長',prompt:'數字右邊多了一條橫線，要按多久？',reply:'看右邊有幾條橫線，每條多留一拍。',tab:'rhythm',index:2,text:'數字右方每一條橫線，把前一個音延長一拍。看到 3 −，就把 mi 唱足兩拍。',action:'聽最後兩拍的 mi。手按下後，甚麼時候才放開？',example:[[n(3)],[n(0)],[n(3)],[]],answer:'練習從第一拍按住，到第三拍開始時放手。第三拍休止，第四拍再按。'},
+ {title:'讀奏《山雀》',prompt:'看到一段新譜，第一步應該做甚麼？',reply:'先拍節奏，再把數字唱出來，最後用箏試奏。',tab:'phrase',index:0,text:'讀一句新譜，先找每一拍的位置，拍出節奏，再唱出數字代表的唱名。',action:'先試下面的例子。到練習頁，再用這個方法讀《山雀》。',example:[[n(1)],[half(2),half(3)],[n(5)],[n(0)]],answer:'第一拍 mi，第二拍 sol、la，第三拍休止，第四拍奏高音 do。'},
+ {title:'自己讀《遠山》',prompt:'我想自己試奏《遠山》，要留意哪些拍子？',reply:'找出那個要按住的音，數到指定拍子才放手。',tab:'phrase',index:3,text:'先找半拍和需要延長的音，再用箏試奏。',action:'聽例子，留意長音是從第幾拍開始。然後獨立讀下一句。',example:[[n(1)],[],[n(3)],[n(5)]],answer:'第一拍 re，第二拍 mi、sol，第三拍奏高音 do，延到第四拍結束。'},
+ {title:'用箏把音連起來',prompt:'我可以把幾個音連起來，彈出自己的短句嗎？',reply:'先聽分開彈，再滑過同一組音，比較聲音怎樣接起來。',tab:'room',text:'先分開彈 1、2、3，再用一隻手指從 1 滑到 2、3，聽兩次的分別。',action:'自己選三至五個音。先按住第一音，再連着滑奏，把短句傳給同桌。',notes:[n(1),n(2),n(3)],answer:'按住同一鍵會延長一個音。連奏時，前一音接到下一音，中間聽不到空隙。'}
 ];
 const stops=[
   {name:'藏譜閣',heading:'古譜尋聲',intro:'如果沒有錄音，怎樣把一句音樂傳給遠方的人？'},
@@ -997,15 +996,15 @@ const stops=[
   {name:'合奏亭',heading:'把旋律傳下去',intro:'在河邊的樂亭留下樂譜，讓下一位樂師也能奏出你的旋律。'}
 ];
 const historyPages=[
-  {id:9,tab:'history',exhibit:'oral',title:'沒有錄音，怎樣傳一首曲？',prompt:'沒有錄音，我怎樣把這首曲教給別人？',
+  {id:9,tab:'history',exhibit:'oral',title:'沒有錄音，怎樣傳一首曲？',prompt:'沒有錄音，我怎樣把這首曲教給別人？',reply:'先把旋律唱給同桌聽，再請同桌照着唱回來。',
    text:'老師唱一句，徒弟聽清楚，再唱回去。老師也會示範手勢，讓徒弟跟着做。這種傳授音樂的方法叫「口傳心授」。',
    action:'聽箏彈四個音，然後用「啦」唱給同桌聽。',question:'再聽一次。最後一個音比前一個音怎樣？',
    options:['較高','較低','一樣高'],correct:1,answer:'最後從 sol 回到 mi，音降低了。聽的人也能把這一句接下去。',notes:[n(1),n(3),n(5),n(3)]},
-  {id:10,tab:'history',exhibit:'qin',title:'把手勢寫進古琴譜',prompt:'如果忘了哪隻手指要動，古琴譜能提醒我嗎？',
+  {id:10,tab:'history',exhibit:'qin',title:'把手勢寫進古琴譜',prompt:'如果忘了哪隻手指要動，古琴譜能提醒我嗎？',reply:'看第四條弦。譜能告訴另一位琴人該用哪隻手指。',
    text:'明代《神奇秘譜》（1425 年）用減字譜保存琴曲。琴人把指法、按弦位置和弦序合在一個譜字裏，讓後人知道雙手怎樣彈。',
    action:'看七條弦。這個《關山月》的譜字提示右手用中指勾第四弦。',question:'另一位琴人看見這個指示，該做哪個動作？',
    options:['連拍四下','勾第四弦','休息四拍'],correct:1,answer:'用右手中指勾第四弦。「四」在這個指示裏說的是弦的位置。'},
-  {id:11,tab:'history',exhibit:'gong',title:'用漢字把旋律留下來',prompt:'這幾個漢字，原來也可以唱出來？',
+  {id:11,tab:'history',exhibit:'gong',title:'用漢字把旋律留下來',prompt:'這幾個漢字，原來也可以唱出來？',reply:'順着讀一次，聽聽哪個音回來了。',
    text:'廣東音樂等傳統樂種也用工尺譜。樂師用「上、尺、工」等字記音高。近代，數字簡譜經日本傳入中國，學校也開始用數字記旋律。',
    action:'從左到右讀這四個譜字，找出回來了的那個音。',question:'例句中，哪個譜字出現兩次？',
    options:['上','尺','工'],correct:1,answer:'第二個和第四個都是「尺」。沿着同一個調讀，兩處是同一個音。下一站，我們試用數字留下音高。'}
@@ -1083,8 +1082,7 @@ function showAdventure(page,previousPosition){
   main.dataset.speaker=dialogue&&dialogueTurn===0?'hero':dialogue?'guide':'';
   $('mission-voice').hidden=!lesson||dialogue;
   $('story-heading').hidden=!dialogue;
-  $('story-cast').hidden=!dialogue;
-  $('story-dialogue').hidden=!dialogue;
+  $('story-side').hidden=!dialogue;
   $('book-controls').hidden=!canLead;
   $('book-controls').querySelector('.book-tools').hidden=!lesson;
   $('phase-buttons').hidden=!lesson;
@@ -1122,7 +1120,8 @@ function showAdventure(page,previousPosition){
       $('story-title').textContent=page.title;
       $('story-question').textContent=phase==='review'?'我想核對剛才的答案。':page.prompt;
       $('story-npc').textContent=guide.name;
-      $('story-reply').textContent=phase==='review'?page.answer:page.text;
+      $('story-main-copy').textContent=phase==='review'?page.answer:page.text;
+      $('story-reply').textContent=phase==='review'?'看看這一頁的答案，再說說你是怎樣找出來的。':page.reply;
       $('story-task').textContent=phase==='read'?page.action:'';
     }
     $('mission-face').src=cast[page.stop+1];$('mission-place').textContent=stops[page.stop].name;
