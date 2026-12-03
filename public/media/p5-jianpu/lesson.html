@@ -10,18 +10,18 @@
 :root{--ink:#223d38;--jade:#285a50;--rust:#9d4330;--green:#285a50;--muted:#52645c;--paper:#fcf9ee;--line:#c9cfbd;--song:"Songti TC","Noto Serif CJK TC","PMingLiU",serif}
 body{background:#eeeee5;color:var(--ink);font-family:"PingFang TC","Heiti TC",system-ui,sans-serif}
 main{max-width:1140px;margin:auto;padding:0 clamp(12px,4vw,46px) 24px}.mast{margin:0;padding:12px 3px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;letter-spacing:.12em;color:#5a675d}.brand{display:flex;align-items:center;gap:10px;font-weight:700}.brand b{display:grid;place-items:center;width:31px;height:32px;background:var(--rust);color:#fff9e9;font:700 22px/1 var(--song);border:3px double #fff4da;transform:rotate(-3deg)}
-.landscape{position:relative;overflow:hidden;border:1px solid #bbbca6;border-radius:3px;background:#eee4cb;min-height:clamp(154px,16vw,207px);display:flex;align-items:center;isolation:isolate}
-.landscape:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#f6f0dd 3%,#f4efdcfa 20%,#f4ecd8e3 35%,#f6f0de57 52%,transparent 68%)}.landscape>div{padding:16px clamp(20px,4vw,48px)}.landscape p{font-size:13px;letter-spacing:.14em;color:#545b49;margin:0}.landscape h1{font:800 clamp(42px,6vw,73px)/1.15 var(--song);letter-spacing:.12em;margin:4px 0;color:#1c3933}.landscape p.intro{font-size:clamp(14px,2vw,18px);color:#374e42;letter-spacing:.03em}
+
+
 nav{gap:0;border-bottom:1px solid #b2b9a7;margin:7px 0 15px}nav button{border:0;background:transparent;border-radius:0;min-height:46px;color:#58635a;padding:8px clamp(10px,2.7vw,32px);font-size:clamp(13px,2vw,16px)}nav button[aria-pressed=true]{color:#213f35;background:transparent;box-shadow:inset 0 -3px var(--rust)}.card{border:1px solid #c5c9b6;background:var(--paper);border-radius:6px;padding:clamp(16px,2.8vw,30px);box-shadow:0 5px 14px #2b3b2b08}h2,h3{font-family:var(--song);color:#253e32}button{border-radius:5px;touch-action:manipulation}button:disabled{opacity:.46;cursor:default}
 .room-top{display:flex;align-items:center;gap:clamp(14px,3vw,34px);flex-wrap:wrap;padding-bottom:16px;border-bottom:1px solid #d5d4be}.room-top h2,.keyboard h3{font-family:var(--song);font-size:clamp(21px,3vw,27px);margin:0}.selectors{display:flex;flex-wrap:wrap;gap:7px}.selectors button{border-color:#c6c8b7;background:#f7f6ea;min-height:44px;padding:6px clamp(12px,2vw,19px);font-size:16px}.selectors button[aria-pressed=true]{background:var(--jade);color:white;border-color:var(--jade)}
 .console{display:grid;grid-template-columns:clamp(124px,16vw,165px) 1fr;gap:clamp(16px,2.7vw,34px);padding:20px 0;align-items:center}.portrait{min-width:0;display:grid;justify-items:center;align-content:center;gap:7px}.portrait img{width:100%;height:114px;object-fit:contain;mix-blend-mode:multiply}.caption{display:flex;align-items:center;justify-content:center;gap:8px}.caption span{font-size:12px;color:#556859}.caption strong{font:700 22px var(--song);letter-spacing:.1em}.keyboard-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;gap:8px}.keyboard-head>span{font:600 15px Georgia,serif;letter-spacing:.05em}.keyboard{min-width:0}#pads{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:clamp(3px,.7vw,8px)}
 .pad{min-width:0;height:clamp(78px,9vw,108px);padding:2px;border:1px solid #b4bea9;border-bottom:4px solid #8a9c85;background:linear-gradient(170deg,#fffdf4,#f1f0df);color:#264438;display:flex;align-items:center;justify-content:center;flex-direction:column;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none}.pad .note{font:600 clamp(27px,4vw,44px)/1 Georgia,serif;height:1.32em;min-width:.9em}.pad small{font:italic 15px Georgia,serif;color:#5e7060}.pad.lit,.pad:active{background:#335f51;color:white;border-color:#264639;transform:translateY(2px)}.pad.lit small,.pad:active small{color:white}.key-help{font-size:13px;color:var(--muted);margin:9px 0 0}.ribbon,.prompt-line{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap}.ribbon{background:#eaf0e5;border-left:3px solid #456e5c;padding:12px 16px}.phrase-line{display:flex;align-items:center;gap:16px;flex-wrap:wrap}.small-label,.prompt-line strong{font-weight:700;white-space:nowrap}.small-label{font-family:var(--song);font-size:19px}.listen-buttons{display:flex;gap:6px}.listen-buttons button{font-size:14px;min-height:44px;padding:6px 12px;background:#fffdf4}.listen-buttons button#replay:not(:disabled){background:var(--jade);color:white}.prompt-line{margin-top:14px;padding:0 2px}.prompt-line>div:first-child{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.prompt-line strong{font-size:15px;color:#82422d}.mini-score,#trail{display:flex;align-items:center;gap:4px}.mini-score{font-size:21px}.mini-score .beat-group{display:inline-flex;gap:.03em;margin-right:.13em}.mini-score .beat-group:has(.with-lines){position:relative}.mini-score .beat-group:has(.with-lines):after{content:'';position:absolute;background:currentColor;bottom:.11em;height:.05em;left:3%;right:3%}.mini-score .lines{display:none}#trail{font-size:14px;color:var(--muted)}#trail .note{font-size:22px;color:var(--ink)}.room-status{min-height:1.4em;font-size:13px;color:#556456;margin:8px 0 -7px}.foot{margin:12px 0;font-size:13px}.foot summary{cursor:pointer;width:fit-content;padding:8px 0}.foot a{color:var(--jade)}.foot p{margin:4px 0 9px;max-width:90ch}.key-help{line-height:1.5}noscript{color:#943e2c}button:focus-visible,summary:focus-visible{outline:3px solid #a64c28;outline-offset:3px}
-@media(max-width:670px){.room-top{gap:10px}.room-top h2{font-size:20px}.console{grid-template-columns:1fr;gap:12px;padding:13px 0}.portrait{display:flex;justify-content:start;gap:12px}.portrait img{width:76px;height:60px}.caption{flex-direction:column;align-items:start;gap:0}.caption strong{font-size:19px}.selectors button{padding:5px 10px;font-size:15px}.room-top{display:block}.selectors{margin-top:7px}.ribbon{padding:10px}.phrase-line{gap:8px}.mast{font-size:11px}.landscape:before{background:linear-gradient(90deg,#f4efdbf5,#f4eddcdd 39%,#f4eddc30 79%)}.prompt-line{align-items:start}.room-status{font-size:12px}#pads{gap:4px}.pad{height:78px}.pad small{font-size:12px}.landscape>div{padding-left:16px}nav{display:grid;grid-template-columns:repeat(4,1fr)}nav button{padding:4px}.keyboard-head h3{font-size:20px}}
+@media(max-width:670px){.room-top{gap:10px}.room-top h2{font-size:20px}.console{grid-template-columns:1fr;gap:12px;padding:13px 0}.portrait{display:flex;justify-content:start;gap:12px}.portrait img{width:76px;height:60px}.caption{flex-direction:column;align-items:start;gap:0}.caption strong{font-size:19px}.selectors button{padding:5px 10px;font-size:15px}.room-top{display:block}.selectors{margin-top:7px}.ribbon{padding:10px}.phrase-line{gap:8px}.mast{font-size:11px}.prompt-line{align-items:start}.room-status{font-size:12px}#pads{gap:4px}.pad{height:78px}.pad small{font-size:12px}nav{display:grid;grid-template-columns:repeat(4,1fr)}nav button{padding:4px}.keyboard-head h3{font-size:20px}}
 @media(max-width:400px){.card{padding:12px}.pad .note{font-size:25px}.selectors{gap:4px}.selectors button{min-width:44px;padding:4px 7px}.ribbon{align-items:start}}
 
 @media(max-width:520px){#pads{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.pad{height:68px}.pad .note{font-size:29px}.key-help{margin-top:10px}}
 body{background:#e8ece3}
-.mast{font-size:14px}.landscape{min-height:clamp(130px,15vw,177px)}
+.mast{font-size:14px}
 nav button{flex:1}nav button:last-child{flex:0 1 auto;margin-left:auto}
 .lesson-head,.pattern-title,.lesson-end{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .lesson-head{border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:16px}.lesson-head h2{font:700 clamp(26px,4vw,36px)/1.25 var(--song);margin:0}
@@ -38,37 +38,29 @@ nav button{flex:1}nav button:last-child{flex:0 1 auto;margin-left:auto}
 .pulse{font-weight:700;color:#7b3c29;min-height:1.45em;margin:12px 0 5px}.tap-surface{width:100%;padding:13px 8px;color:var(--jade);background:#e6ecdd;border:1px solid #9eac97;touch-action:none;user-select:none;-webkit-touch-callout:none;font-size:22px}.tap-surface small{font-size:14px;margin-left:8px;font-weight:500}
 .tap-surface.lit,.performance-keys .lit{background:var(--jade);color:white}.performance-keys{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}.performance-keys .pad{height:75px}.performance-keys .pad .note{font-size:32px}.instrument-picker{font-size:15px}.instrument-picker select{font:inherit;color:var(--ink);background:var(--paper);border:1px solid #a8b9ae;border-radius:4px;padding:8px;min-height:44px}
 .lesson-end{justify-content:flex-end;margin-top:12px}.pattern-title button{font-size:15px}.notes button{font-size:18px}.notes button small{font-size:14px}
-@media(max-width:670px){.pitch-layout{grid-template-columns:1fr;gap:12px}.pitch-paper{display:flex;align-items:center;justify-content:space-evenly}.pitch-paper>button{margin:0}.pitch-task h3{margin:.3em 0 .5em}.controls{gap:6px}.controls button{padding:8px 11px}nav button:last-child{margin-left:0}.landscape{min-height:110px}}
+@media(max-width:670px){.pitch-layout{grid-template-columns:1fr;gap:12px}.pitch-paper{display:flex;align-items:center;justify-content:space-evenly}.pitch-paper>button{margin:0}.pitch-task h3{margin:.3em 0 .5em}.controls{gap:6px}.controls button{padding:8px 11px}nav button:last-child{margin-left:0}}
 @media(max-width:520px){.performance-keys{grid-template-columns:repeat(4,minmax(0,1fr))}.performance-keys .pad{height:62px}.mast{font-size:12px}.lesson-head{margin-bottom:10px}.beat-cell{padding:5px 1px}}
 .book-controls{padding:14px clamp(12px,2vw,22px);margin:12px 0;background:#f8f8ef;border:1px solid #c3cbb8;border-radius:5px}
 .book-tools,.turn,.phase-buttons,.page-line{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .book-tools{justify-content:space-between}.book-tools label{font-weight:700;font-size:15px}.book-tools select{font:inherit;color:var(--ink);max-width:100%;padding:7px 9px;border:1px solid #a9b8a5;border-radius:4px;background:#fffdf7;min-height:44px}
 .book-controls button{font-size:15px;min-height:44px}.phase-buttons{margin-top:8px}.book-controls summary{cursor:pointer;color:var(--jade);padding-top:10px;width:fit-content}.book-controls details p{margin:.5em 0 .1em}.book-controls details a{overflow-wrap:anywhere;color:var(--jade)}
 #connection{font-size:14px;color:var(--rust);margin:10px 0}#connection:empty{display:none}.page-line{justify-content:space-between;font-size:14px;font-weight:650;letter-spacing:.04em;color:#4d6253;margin:12px 0 6px}
-.reading-layout{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(16px,3vw,36px);align-items:center}.reading-copy>p{font-size:clamp(17px,2.3vw,22px);line-height:1.65}.reading-copy .book-action{color:#7e452d;font-size:17px;margin-bottom:0}.worked-example{padding:16px 12px;background:#eaf0e2;border:1px solid #c7d2bc;text-align:center}.worked-example>button{margin-top:14px}
+.worked-example{padding:16px 12px;background:#eaf0e2;border:1px solid #c7d2bc;text-align:center}.worked-example>button{margin-top:14px}
 #book-example{display:flex;justify-content:center;gap:clamp(5px,1.2vw,14px);flex-wrap:wrap}
 .ex-note{min-width:26px;display:inline-flex;flex-direction:column;align-items:center}.ex-note>span{font:600 clamp(28px,4vw,45px) Georgia,serif}.ex-note small{font:16px Georgia,serif;color:#456450}.lesson .beat-score.readback{margin-bottom:10px}
 .solution{border-left:4px solid var(--jade);padding:15px 20px;background:#e5eddf;margin:10px 0}.solution h2{font-size:23px}.solution p{margin:5px 0}.solution button{margin-top:8px}.foot .source-details{margin-top:10px}
 nav[aria-label="活動"],#pitch-next,#pitch-compare,#rhythm-change,#phrase-change,.lesson-end,#rhythm-model,#phrase-model,.lesson .reference{display:none}
-.feedback:empty{display:none}#book-example>.beat-score{width:100%;margin:0}.book-action{font-weight:650}.performance-keys[hidden]{display:none!important}
-@media(max-width:670px){.reading-layout{grid-template-columns:1fr}.book-tools{gap:6px}.book-controls{padding:12px}.reading-copy>p{margin-top:0}.phase-buttons button,.turn button{padding:6px 10px}}
+.feedback:empty{display:none}#book-example>.beat-score{width:100%;margin:0}.performance-keys[hidden]{display:none!important}
+@media(max-width:670px){.book-tools{gap:6px}.book-controls{padding:12px}.phase-buttons button,.turn button{padding:6px 10px}}
 .review-pitch{font-size:32px}.solution button{min-height:44px}
-/* The four landmarks on a single handscroll follow the current lesson. */
-.landscape{position:relative;display:grid;grid-template-columns:43% 57%;align-items:stretch;min-height:0;overflow:hidden;border:1px solid #b9b396;background:#faf1d8;isolation:isolate}
-.landscape:before{display:none}.landscape>div{padding:0}.landscape .world-heading{padding:17px clamp(15px,3vw,34px);align-self:center}.landscape h1{font-size:clamp(32px,3.3vw,51px);margin:.13em 0;letter-spacing:.075em}.landscape .world-location{font-size:13px;font-weight:750;color:#865032}
-.landscape .intro{max-width:26em;line-height:1.55}.world-view{position:relative;min-height:138px;overflow:hidden}.world-view img{display:block;position:absolute;width:100%;height:100%;object-fit:cover;object-position:50% 58%}
-[data-stop="1"] .world-view img,[data-stop="2"] .world-view img,[data-stop="3"] .world-view img{width:172%;max-width:none}
-[data-stop="1"] .world-view img{left:-8%}[data-stop="2"] .world-view img{left:-46%}[data-stop="3"] .world-view img{right:0}
-.world-route{margin:0 0 10px;padding:0;display:grid;grid-template-columns:repeat(4,1fr);list-style:none;border:1px solid #c3c7b6;border-top:0;background:#f8f6eb;color:#627068}
-.world-route li{text-align:center;padding:6px 2px;letter-spacing:.10em;font-size:14px}.world-route [aria-current="step"]{background:#214c42;color:white;font-weight:700;box-shadow:inset 0 -3px #b56b40}
+
 .history-grid{display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:clamp(16px,2.7vw,34px)}.hist-exhibit{min-width:0}.hist-exhibit figure{margin:0}.qin-scene{width:100%;display:block;border-radius:3px}.hist-exhibit figcaption{margin:5px 0 0;color:#51625a;font-size:13px;line-height:1.5}
-.hist-copy>p:first-child{font-size:clamp(18px,2vw,24px);margin:0 0 12px;line-height:1.65}.hist-action{color:#813f2b;font-weight:650;margin:11px 0}.hist-copy .options button{min-height:44px}.hist-copy button[aria-pressed="true"]{color:#fff;background:#255648}
-#history-feedback{color:#355646;margin:8px 0 0}#history-feedback:empty,#history-choices:empty,.hist-action:empty{display:none}
+.hist-copy>p:first-child{font-size:clamp(18px,2vw,24px);margin:0 0 12px;line-height:1.65}.hist-copy .options button{min-height:44px}.hist-copy button[aria-pressed="true"]{color:#fff;background:#255648}
+#history-feedback{color:#355646;margin:8px 0 0}#history-feedback:empty,#history-choices:empty{display:none}
 .qin-strings{position:relative;display:grid;gap:9px;padding:28px 10%;border-radius:33% 17% 24% 13%/15% 30% 18% 20%;background:linear-gradient(102deg,#694333,#402d28 60%,#754e39);border-bottom:7px solid #38261f;margin:15px 0}
 .qin-strings i{height:2px;background:#d4bfa1}.qin-strings .plucked{background:#ff9d61;height:4px;position:relative}.qin-strings b{position:absolute;right:7%;bottom:-11px;background:#71331c;color:white;font:600 14px system-ui;padding:2px 8px;border-radius:3px}
 .gong-type{display:grid;grid-template-columns:repeat(4,1fr);background:#f2e6c8;border:1px solid #c3ae81;padding:15px 8px}.gong-type span{text-align:center;font:600 clamp(35px,5.6vw,68px)/1.5 var(--song);color:#342e26;border-right:1px solid #cbb789}.gong-type span:last-child{border:0}
 .history #history-listen{background:var(--jade);color:white}
-@media(max-width:650px){.landscape{grid-template-columns:53% 47%}.world-view{min-height:120px}.landscape .world-heading{padding:13px}.landscape p.intro{font-size:14px}.history-grid{grid-template-columns:1fr}.history-grid .qin-scene{max-height:220px;object-fit:cover}.world-route li{font-size:13px}.history .lesson-head{margin-bottom:12px}}
 body{background:#efeada;color:#233c33}.mast{padding:14px 2px;color:#344c42}.brand{letter-spacing:.1em}.brand b{background:#973c2d}.adventure{background:#fbf5e6;border:1px solid #b9ad90;box-shadow:0 7px 26px #60492c17;overflow:hidden;border-radius:7px}
 .map-title{margin:0;padding:clamp(14px,2vw,24px) clamp(18px,3vw,36px);display:flex;align-items:center;justify-content:space-between;gap:16px;background:linear-gradient(105deg,#fbf6e7,#eee2c9)}
 .map-title p{margin:0;font-size:13px;color:#80533c;font-weight:650;letter-spacing:.22em}.map-title h1{font:800 clamp(35px,5vw,57px)/1.13 var(--song);letter-spacing:.12em;margin:3px 0 0}
@@ -83,36 +75,46 @@ button.map-pin:disabled{opacity:1;cursor:default}.map-pin img{display:block;min-
 .traveller{height:24%;width:11%;z-index:2;pointer-events:none;transition:left .52s ease-in-out,top .52s ease-in-out;filter:drop-shadow(0 2px 1px #2d241a80)}
 .traveller img{width:100%;height:100%;object-fit:contain;display:block}.traveller[data-facing=left] img{transform:scaleX(-1)}
 .traveller:after{content:"";position:absolute;left:27%;right:27%;height:6%;bottom:-3%;border-radius:50%;background:#4a382d55;z-index:-1}
-.map-console,.mission-voice{display:flex;align-items:center;gap:clamp(10px,2vw,20px);padding:15px clamp(14px,2vw,27px)}
+
+.map-console{display:flex;align-items:center;gap:clamp(10px,2vw,20px)}
+.map-speech{position:relative;flex:1;min-width:0;border:1px solid #bcac8d;border-radius:13px;background:#fffaf0;padding:9px 15px}
+.map-speech h2{font:800 22px var(--song);margin:0 0 4px}
+.map-speech p{margin:0;line-height:1.55}
+.map-speech::before{content:"";position:absolute;left:-6px;top:19px;width:9px;height:9px;background:#fffaf0;border:solid #bcac8d;border-width:0 0 1px 1px;transform:rotate(45deg)}
+.map-actions,.walk-keys{display:flex;align-items:center;gap:7px}
+.map-actions{flex-wrap:wrap;justify-content:flex-end}
+.map-actions button{min-height:46px;white-space:nowrap}
+.walk-keys button{font-size:22px;padding:4px 12px;background:#f1ead6;border-color:#bcb291}
+.map-actions .primary,.book-controls .turn .primary{background:#275142;color:white}
+@media(max-width:720px){
+ .map-console{flex-wrap:wrap}
+ .map-pin span{padding:1px 5px}
+ .map-console .speaker-icon{width:52px;height:56px}
+ .map-speech h2{font-size:19px}
+}
+@media(max-width:650px){
+ .history-grid{grid-template-columns:1fr}
+ .history .lesson-head{margin-bottom:12px}
+}
+@media(max-width:470px){button.map-pin{height:40%;width:19%}.map-location{font-size:13px}}
+
 .map-console{min-height:113px}.speaker-icon{width:62px;height:66px;flex:none;border:1px solid #b5aa88;border-radius:48% 48% 8px 8px;overflow:hidden;background:#e7dec2;position:relative}
 .speaker-icon img{position:absolute;height:190%;width:auto;max-width:none;left:50%;top:3px;transform:translateX(-50%)}
-.map-speech{flex:1;min-width:0}.map-speech h2{font:800 22px var(--song);margin:0 0 4px}.map-speech p,.mission-voice p{margin:0;line-height:1.55}.map-actions,.walk-keys{display:flex;align-items:center;gap:7px}.map-actions{flex-wrap:wrap;justify-content:flex-end}.map-actions button{min-height:46px;white-space:nowrap}.walk-keys button{font-size:22px;padding:4px 12px;background:#f1ead6;border-color:#bcb291}.map-actions .primary,.book-controls .turn .primary{background:#275142;color:white}
-.mission-voice{border:1px solid #c3b998;background:#f7edcf;margin:0 0 10px;border-radius:5px}.mission-voice .speaker-icon{width:46px;height:50px}.mission-voice span{color:#80523c;font-size:14px;margin-right:12px}.mission-voice strong{font:750 19px var(--song)}.mission-voice p{margin-top:2px}
 .book-controls:has(>.book-tools[hidden]):not(:has(#join-box:not([hidden]))){display:none}
 .book-controls details:only-child,.book-controls:has(.book-tools[hidden]) details summary{padding-top:0}
-main[data-scene=lesson] .world-view{min-height:98px}main[data-scene=lesson] .world-heading{padding-block:10px}main[data-scene=lesson] .landscape h1{font-size:clamp(26px,3.3vw,42px)}main[data-scene=lesson] .landscape .intro{display:none}
 .band-choices{margin:8px 0 12px;border:0;padding:0;min-width:0}.band-choices legend{font-size:15px;color:#466151;padding:0;margin-bottom:5px;font-weight:650}
 .band-choice-list{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.band-choice-list button{min-width:0;border:1px solid #b9c1a9;background:#f6f4e7;border-radius:4px;display:flex;align-items:center;justify-content:center;gap:6px;padding:5px 3px;min-height:54px;font-size:16px;color:#1e3e32}.band-choice-list img{width:38px;height:42px;object-fit:contain;mix-blend-mode:multiply}.band-choice-list button[aria-pressed=true]{background:#dce8d5;border:2px solid #21543f;font-weight:800}.band-choice-list button[aria-pressed=true] span:after{content:" ✓";color:#234631}.band-choice-list button:disabled{opacity:.65}
 #phrase .lesson-head{margin-bottom:5px}#phrase .lesson-head h2{margin:0}.book-controls .turn{gap:6px}
-@media(max-width:720px){.map-field{aspect-ratio:2.1}.map-pin span{padding:1px 5px}.map-console{flex-wrap:wrap;min-height:90px}.map-actions{width:100%;justify-content:flex-start;padding-left:65px}.speaker-icon{width:52px;height:56px}.band-choice-list img{width:30px}.mission-voice{padding:9px 12px}.map-speech h2{font-size:19px}}
-@media(max-width:470px){button.map-pin{height:40%;width:19%}.map-field{aspect-ratio:1.8}.map-actions{padding-left:0}.map-location{font-size:13px}.band-choice-list button{flex-direction:column;gap:0;font-size:14px}.band-choice-list button[aria-pressed=true] span:after{content:""}.map-console{padding:11px;gap:8px}.book-tools .turn{width:100%}.world-route li{padding-block:3px}}
 @media(prefers-reduced-motion:reduce){.traveller{transition:none}}
 .traveller{transition:none}
-main[data-performing=true] #world-banner,main[data-performing=true] #world-route{display:none}
-main[data-performing=true] .mission-voice{padding-block:7px}
 main[data-performing=true] .band-choices{margin-bottom:6px}
 @media (orientation:landscape) and (max-height:850px){
   main[data-performing=true] .mast{padding-block:6px}
-  main[data-performing=true] .mission-voice{padding-block:4px}
-  main[data-performing=true] .mission-voice .speaker-icon{width:33px;height:35px}
-  main[data-performing=true] .mission-voice p{display:inline;margin-left:8px}
   main[data-performing=true] #phrase{padding:14px 20px}
   main[data-performing=true] #phrase .beat-cell{min-height:68px}
   main[data-performing=true] #phrase .pulse:empty{min-height:0;margin:0}
 }
 #pads,#phrase-pads,.pad{touch-action:none;-webkit-user-select:none;user-select:none}
-.mission-voice,.map-console{background:#f5ecd6}.mission-voice>div:last-child,.map-speech{position:relative;border:1px solid #bcac8d;background:#fffaf0;border-radius:13px;padding:9px 15px;flex:1}
-.mission-voice>div:last-child::before,.map-speech::before{content:"";position:absolute;left:-6px;top:19px;width:9px;height:9px;background:#fffaf0;border:solid #bcac8d;border-width:0 0 1px 1px;transform:rotate(45deg)}
 #history-text:empty{display:none}
 /* The landscape fills the stage. Keep all four towns inside the playable map. */
 main[data-scene]:not([data-scene="lesson"]){max-width:none;padding:0}
@@ -186,15 +188,6 @@ main[data-scene="lesson"]>.mast{
   padding:6px var(--lesson-gutter);background:#203d34;color:#fff6df;
 }
 main[data-scene="lesson"] .mast-end button{color:#fff6df;background:transparent;border-color:#c5bc9f}
-main[data-scene="lesson"] .landscape{border:0;min-height:0}
-main[data-scene="lesson"] .world-view{min-height:clamp(48px,10dvh,110px)}
-main[data-scene="lesson"] .world-heading{padding-block:5px}
-main[data-scene="lesson"] .world-route,main[data-scene="lesson"] .mission-voice{margin:0}
-main[data-scene="lesson"] .mission-voice .speaker-icon{width:clamp(34px,6dvh,48px);height:clamp(36px,6.4dvh,54px)}
-main[data-scene="lesson"] .mission-voice{padding:4px 8px;gap:9px}
-main[data-scene="lesson"] .mission-voice>div:last-child{padding:4px 10px;line-height:1.4}
-main[data-scene="lesson"] .mission-voice strong{font-size:clamp(15px,2.4dvh,19px)}
-main[data-scene="lesson"] .mission-voice p{font-size:clamp(14px,2.3dvh,18px);line-height:1.4}
 main[data-scene="lesson"] #book-controls:not([hidden]){
   display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;
   padding:0;margin:0;gap:5px 12px;background:transparent;border:0;
@@ -260,7 +253,6 @@ main[data-performing="true"] :is(.phrase-practice,.phrase-player){display:grid;a
   main[data-performing="true"] .phrase-player{min-width:0}
 }
 @media(max-height:800px) and (orientation:landscape){
-  main:is([data-activity="pitch"],[data-activity="rhythm"]) :is(#world-banner,#world-route,#book-page){display:none}
   main[data-scene="lesson"] #rhythm .beat-score{margin:4px 0 8px}
   main[data-scene="lesson"] #rhythm .pattern-title h3{margin:0}
   main[data-scene="lesson"] #rhythm>p:not(:empty){margin:5px 0 6px}
@@ -268,122 +260,58 @@ main[data-performing="true"] :is(.phrase-practice,.phrase-player){display:grid;a
   main[data-scene="lesson"] #rhythm :is(.pulse,.answer-note):empty{display:none}
 }
 @media(max-height:680px) and (orientation:landscape){
-  main[data-scene="lesson"] .world-view{min-height:48px}
-  main[data-scene="lesson"] .landscape h1{font-size:26px}
-  main[data-scene="lesson"] .world-route li{padding-block:3px}
   main[data-scene="lesson"] #history .qin-scene{max-height:25dvh}
   main[data-scene="lesson"] #book-example .beat-notes,
   main[data-scene="lesson"] #answer-score .beat-notes{font-size:clamp(26px,5dvh,42px)}
 }
-/* The lesson takes the main stage, with dialogue alongside. */
-main[data-dialogue="true"]{
-  --dialogue-gap:clamp(8px,1.4dvh,18px);
-  position:relative;isolation:isolate;display:grid;
-  grid-template-columns:minmax(0,1fr) clamp(208px,26vw,360px);
-  grid-template-rows:auto minmax(min-content,1fr) auto;
-  gap:var(--dialogue-gap);color:var(--ink);background:#f2eddf;
+/* Lesson slides and performance activities share the same uncluttered viewport. */
+main[data-scene="lesson"]{background:#f4f1e8}
+main[data-scene="lesson"] #book-controls{order:2}
+main:is([data-activity="pitch"],[data-activity="rhythm"]) #book-page{display:none}
+main[data-slide="true"] #book-page{
+  flex:1;display:flex;flex-direction:column;gap:var(--lesson-gap);
+  padding:clamp(12px,2.7dvh,32px) clamp(16px,4vw,60px);
+  background:#fffdf7;border:1px solid #d0c6af;border-radius:8px;
 }
-main[data-dialogue="true"]>.mast{grid-column:1/-1;grid-row:1}
-main[data-dialogue="true"] .mast-end{flex:none}
-main[data-dialogue="true"] #world-banner{
-  position:absolute;inset:0;z-index:-1;border:0;border-radius:0;background:transparent;
-}
-main[data-dialogue="true"] .world-heading{display:none}
-main[data-dialogue="true"] .world-view{position:absolute;inset:0}
-main[data-dialogue="true"] .world-view img{
-  width:100%;left:0;right:0;object-fit:cover;object-position:center;
-  filter:grayscale(1);opacity:.09;
-}
-main[data-dialogue="true"] :is(#world-route,.page-line){display:none}
-main[data-dialogue="true"] #book-page{
-  grid-area:2 / 1;min-width:0;display:flex;flex-direction:column;gap:var(--dialogue-gap);
-  padding:clamp(12px,2.5dvh,28px) clamp(14px,2.8vw,36px);
-  background:#fffdf7;border:1px solid #d0c6af;border-radius:10px;
-}
-.story-heading{line-height:1.35}
-.story-heading small{display:block;color:#5c725f;letter-spacing:.08em}
-.story-heading h1{font:750 clamp(24px,4.8dvh,56px)/1.18 var(--song);letter-spacing:.035em;margin:4px 0 10px}
-.story-heading p{font-size:clamp(16px,2.75dvh,28px);max-width:46em;line-height:1.5;margin:0}
-.story-heading .lesson-task{font-size:clamp(14px,2.3dvh,23px);color:#754832;margin-top:5px}
+main[data-slide="true"] .page-line{display:none}
+.slide-heading{line-height:1.35}
+.slide-heading small{display:block;color:#5c725f;letter-spacing:.08em}
+.slide-heading h1{font:750 clamp(25px,5.3dvh,62px)/1.2 var(--song);letter-spacing:.025em;margin:4px 0 9px}
+.slide-heading p{font-size:clamp(16px,2.85dvh,30px);max-width:50em;line-height:1.5;margin:0}
+.slide-heading .lesson-task{font-size:clamp(14px,2.3dvh,24px);color:#754832;margin-top:5px}
 .lesson-task:empty{display:none}
-main[data-dialogue="true"] #book-page article{
+main[data-slide="true"] #book-page article{
   flex:1;display:grid;align-content:center;min-width:0;
   background:transparent;border:0;border-top:1px solid #d7d0bb;border-radius:0;
-  padding:var(--dialogue-gap) 0 0;color:var(--ink);margin:0;box-shadow:none;
+  padding:var(--lesson-gap) 0 0;color:var(--ink);margin:0;box-shadow:none;
 }
-main[data-dialogue="true"] #history .lesson-head,
-main[data-dialogue="true"] #reading .lesson-head h2,
-main[data-dialogue="true"] #solution>h2,
-main[data-dialogue="true"] .reading-copy,
-main[data-dialogue="true"] .hist-action{display:none}
-main[data-dialogue="true"] #reading .lesson-head{justify-content:center;margin:0 0 6px;padding-bottom:3px}
-main[data-dialogue="true"] .reading-layout,
-main[data-dialogue="true"] .history-grid{grid-template-columns:minmax(0,1fr);gap:5px;text-align:center}
-main[data-dialogue="true"] .hist-copy:has(>button[hidden]):not(:has(#history-feedback:not(:empty))){display:none}
-main[data-dialogue="true"] .worked-example{border:0;background:transparent;padding:0}
-main[data-dialogue="true"] #book-example .beat-score{margin:0}
-main[data-dialogue="true"] #book-example .beat-notes,
-main[data-dialogue="true"] #answer-score .beat-notes{font-size:clamp(22px,6.7dvh,62px)}
-main[data-dialogue="true"] #history .qin-scene{
-  max-height:min(40dvh,510px);object-fit:contain;margin:auto;
-}
-main[data-dialogue="true"] :is(#book-hear,#history-listen,#answer-hear){justify-self:start;min-height:44px;padding:4px 14px;margin-top:4px}
-.story-side{
-  grid-area:2 / 2;min-width:0;display:flex;flex-direction:column;align-items:stretch;
-  padding:clamp(8px,1.5vw,18px);background:#e8ecdf;
-  border:1px solid #c6cfbc;border-radius:10px;gap:12px;
-}
-.story-cast{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
-.story-cast img{
-  width:100%;height:clamp(85px,21dvh,210px);object-fit:contain;object-position:bottom;
-}
-main[data-speaker="guide"] .story-hero,
-main[data-speaker="hero"] .story-guide{opacity:.62}
-.story-dialogue{min-width:0}
-.story-bubble{
-  --tail-pos:25%;--bubble:#fff9eb;--rim:#b08d67;
-  position:relative;min-width:0;padding:10px clamp(9px,1.4vw,16px);
-  background:var(--bubble);border:1px solid var(--rim);border-radius:12px;color:#243c33;
-}
-.story-bubble::before{
-  content:"";position:absolute;left:var(--tail-pos);top:-8px;width:14px;height:14px;
-  background:var(--bubble);border:solid var(--rim);border-width:1px 0 0 1px;transform:rotate(45deg);
-}
-.story-bubble:last-child{--tail-pos:73%;--bubble:#fffef9;--rim:#8b9f89}
-.story-bubble strong{font:750 clamp(17px,2.7dvh,25px)/1.25 var(--song);color:#315847}
-.story-bubble:first-child strong{color:#834a33}
-.story-bubble p{margin:4px 0 0;font-size:clamp(15px,2.35dvh,22px);line-height:1.5;overflow-wrap:anywhere}
-main[data-dialogue="true"] #book-controls{grid-area:3 / 1 / 4 / -1}
+main[data-slide="true"] #history .lesson-head,
+main[data-slide="true"] #solution>h2{display:none}
+main[data-slide="true"] #reading .lesson-head{justify-content:center;margin:0 0 6px;padding-bottom:3px}
+main[data-slide="true"] .history-grid{grid-template-columns:minmax(0,1fr);gap:6px;text-align:center}
+main[data-slide="true"] .hist-copy:has(>button[hidden]):not(:has(#history-feedback:not(:empty))){display:none}
+main[data-slide="true"] #reading .worked-example{border:0;background:transparent;padding:0}
+main[data-slide="true"] #book-example .beat-score{margin:0}
+main[data-slide="true"] :is(#book-example,#answer-score) .beat-notes{font-size:clamp(22px,6.7dvh,62px)}
+main[data-slide="true"] #history .qin-scene{max-height:min(41dvh,510px);object-fit:contain;margin:auto}
+main[data-slide="true"] :is(.string-exhibit,.gong-exhibit){max-width:760px;margin-inline:auto}
+main[data-slide="true"] :is(#book-hear,#history-listen,#answer-hear){justify-self:start;min-height:44px;padding:4px 14px;margin-top:5px}
+.activity-tip{padding:5px 10px;margin:0;border-left:3px solid #557663;background:#e8eee2;font-size:clamp(14px,2.3dvh,18px);line-height:1.4}
 @media(max-height:680px) and (orientation:landscape){
-  main[data-dialogue="true"] #history .qin-scene{max-height:32dvh}
-  main[data-dialogue="true"] .story-cast img{height:clamp(66px,23dvh,145px)}
-  .story-heading h1{margin-bottom:6px}
+  main[data-slide="true"] #history .qin-scene{max-height:33dvh}
+  .slide-heading h1{margin-bottom:6px}
 }
 @media(max-height:500px) and (orientation:landscape){
-  main[data-dialogue="true"]{--dialogue-gap:6px}
-  main[data-dialogue="true"] #book-page{padding:9px 14px}
-  .story-heading h1{font-size:22px;margin-bottom:4px}
-  .story-heading p,.story-heading .lesson-task{font-size:14px;line-height:1.35}
-  main[data-dialogue="true"] #history .qin-scene{max-height:24dvh}
-  main[data-dialogue="true"] #book-page .qin-strings{margin:4px 0;padding-block:14px;gap:6px}
-  main[data-dialogue="true"] :is(#book-example,#answer-score) .beat-notes{font-size:25px}
-}
-@media(max-width:595px) and (orientation:portrait){
-  main[data-dialogue="true"]{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto auto}
-  main[data-dialogue="true"] .story-side{grid-area:3 / 1;display:grid;grid-template-columns:116px minmax(0,1fr);align-items:center}
-  main[data-dialogue="true"] .story-cast img{height:82px}
-  .story-bubble::before{display:none}
-  main[data-dialogue="true"] #book-controls{grid-area:4 / 1}
+  main[data-slide="true"] #book-page{padding:9px 14px}
+  .slide-heading h1{font-size:23px;margin-bottom:4px}
+  .slide-heading p,.slide-heading .lesson-task{font-size:14px;line-height:1.35}
+  main[data-slide="true"] #history .qin-scene{max-height:24dvh}
+  main[data-slide="true"] #book-page .qin-strings{margin:4px 0;padding-block:14px;gap:6px}
+  main[data-slide="true"] :is(#book-example,#answer-score) .beat-notes{font-size:25px}
 }
 </style>
 <main>
 <header class="mast"><span class="brand"><b aria-hidden="true">樂</b> 小五音樂</span><div class="mast-end"><span id="role-label">數字簡譜</span><button type="button" data-sources>資料來源</button></div></header>
-<div class="landscape" id="world-banner" hidden>
-  <div class="world-heading"><p class="world-location" id="world-location">藏譜閣</p><h1 id="world-heading">古譜尋聲</h1><p class="intro" id="world-intro">如果沒有錄音，怎樣把一句音樂傳給遠方的人？</p></div>
-  <div class="world-view"><img src="river.webp" alt="山水圖卷中的藏譜閣、山谷、石橋和樂亭"></div>
-</div>
-<ol id="world-route" hidden class="world-route" aria-label="尋聲路線"><li>藏譜閣</li><li>回音谷</li><li>踏拍橋</li><li>合奏亭</li></ol>
-
 <section id="adventure" class="adventure" aria-labelledby="game-title" hidden>
   <header class="map-title"><div><p>山水樂房 · 數字簡譜</p><h1 id="game-title">古譜尋聲</h1></div><div class="map-meta" id="map-meta"><div id="map-location" class="map-location"></div><button class="map-credits" type="button" data-sources>資料來源</button></div></header>
   <div id="map-field" class="map-field" role="group" aria-label="尋聲地圖" tabindex="0">
@@ -400,20 +328,7 @@ main[data-dialogue="true"] #book-controls{grid-area:3 / 1 / 4 / -1}
     </div>
   </div>
 </section>
-<aside id="story-side" class="story-side" aria-label="角色與對話" hidden>
-<div class="story-cast" id="story-cast" aria-hidden="true">
-  <img class="story-hero" id="story-hero" alt="" draggable="false">
-  <img class="story-guide" id="story-guide" alt="" draggable="false">
-</div>
-<section class="story-dialogue" id="story-dialogue" aria-label="任務對話" aria-live="polite">
-  <div class="story-bubble" id="story-hero-line"><strong>阿音</strong><p id="story-question"></p></div>
-  <div class="story-bubble" id="story-guide-line"><strong id="story-npc"></strong><p id="story-reply"></p></div>
-</section>
-</aside>
-<div id="mission-voice" class="mission-voice" hidden>
-  <div class="speaker-icon"><img id="mission-face" alt=""></div>
-  <div><span id="mission-place"></span><strong id="mission-npc"></strong><p id="mission-line"></p></div>
-</div>
+<p class="activity-tip" id="activity-tip" hidden></p>
 <section id="book-controls" class="book-controls" hidden aria-label="教材控制">
 <div class="book-tools"><label>教材頁 <select id="page-select"></select></label><div class="turn"><button id="mission-back">地圖</button><button id="prev-page">上一頁</button><button id="next-page" class="primary">下一頁</button></div></div>
 <div id="phase-buttons" class="phase-buttons" role="group" aria-label="顯示給學生的內容"><button data-phase="read">講解</button><button data-phase="work">開放練習</button><button data-phase="review">一起核對</button></div>
@@ -421,9 +336,9 @@ main[data-dialogue="true"] #book-controls{grid-area:3 / 1 / 4 / -1}
 </section>
 <p id="connection" role="status"></p>
 <section id="book-page" hidden>
-<div class="story-heading" id="story-heading" hidden>
-  <small id="story-chapter"></small><h1 id="story-title"></h1>
-  <p id="story-main-copy"></p><p class="lesson-task" id="story-task"></p>
+<div class="slide-heading" id="slide-heading" hidden>
+  <small id="slide-chapter"></small><h1 id="slide-title"></h1>
+  <p id="slide-main-copy"></p><p class="lesson-task" id="slide-task"></p>
 </div>
 <div class="page-line"><span id="page-mark"></span><span id="phase-mark"></span></div>
 <article id="history" class="card history" hidden>
@@ -434,13 +349,13 @@ main[data-dialogue="true"] #book-controls{grid-area:3 / 1 / 4 / -1}
       <figure id="exhibit-qin" class="string-exhibit" hidden><div class="qin-strings" aria-label="七條琴弦中，第四弦以朱紅色標出"><i></i><i></i><i></i><i class="plucked"><b>四弦</b></i><i></i><i></i><i></i></div><figcaption>《關山月》減字譜中一個譜字的指法示意</figcaption></figure>
       <figure id="exhibit-gong" class="gong-exhibit" hidden><div class="gong-type" aria-label="上、尺、工、尺"><span>上</span><span>尺</span><span>工</span><span>尺</span></div><figcaption>工尺譜字練習例句</figcaption></figure>
     </div>
-    <div class="hist-copy"><p id="history-text"></p><button id="history-listen" hidden>聽四個音</button><p class="hist-action" id="history-action"></p><div class="options" id="history-choices"></div><p id="history-feedback" role="status"></p></div>
+    <div class="hist-copy"><p id="history-text"></p><button id="history-listen" hidden>聽四個音</button><div class="options" id="history-choices"></div><p id="history-feedback" role="status"></p></div>
   </div>
 </article>
 <article id="reading" class="card reading">
-<div class="lesson-head"><h2 id="book-title"></h2><span class="key-sign" id="reading-meter"></span></div>
-<div class="reading-layout"><div class="reading-copy"><p class="book-action" id="book-action"></p></div>
-<div class="worked-example"><div id="book-example"></div><button id="book-hear">聽例子</button></div></div></article>
+<div class="lesson-head"><span class="key-sign" id="reading-meter"></span></div>
+
+<div class="worked-example"><div id="book-example"></div><button id="book-hear">聽例子</button></div></article>
 <article id="solution" hidden class="solution"><h2>一起核對</h2><div id="answer-score"></div><p id="saved-answer"></p><button id="answer-hear">聽示範</button></article>
 </section>
 
@@ -979,32 +894,32 @@ wirePitchKeyboard($('pads'),press,release);
 wirePitchKeyboard($('phrase-pads'),(i,token,pad)=>inputDown('phrase',i,token,pad),inputUp);
 // Page order is shared with the classroom server. Each page has a worked example and a different task.
 const pages=[
- {title:'數字變成唱名',prompt:'這行數字要怎樣唱？',reply:'從 1 開始唱 do，讓手指跟着譜上的數字走。',tab:'pitch',index:0,text:'簡譜用 1 至 7 記下 do、re、mi、fa、sol、la、ti。本課用 C 作 do。',action:'從左到右指着數字，一邊聽，一邊唱。',notes:[1,2,3,4,5,6,7].map(d=>n(d)),answer:'右邊的 3 唱 mi。從 do 唱到 mi，中間經過 re。'},
- {title:'圓點在上方',prompt:'兩個都是 5，為甚麼右邊那個聽起來更高？',reply:'先唱普通的 sol，再試唱高一個八度的 sol。',tab:'pitch',index:1,text:'數字上方有一點，就把同一唱名提高一個八度。兩個 5 都唱 sol。',action:'先唱普通的 sol，再聽高八度的 sol。',notes:[n(5),n(5,{octave:1})],answer:'兩個 1 都唱 do。上方有點的 do 比起音高八度。'},
- {title:'圓點在下方',prompt:'這次圓點跑到數字下面了。聲音會怎樣變？',reply:'唱名一樣。把第二個音唱低一個八度試試。',tab:'pitch',index:2,text:'數字下方有一點，音就低一個八度。留意圓點在數字的哪一邊。',action:'聽聽兩個 mi。第二個音向上走，還是向下走？',notes:[n(3),n(3,{octave:-1})],answer:'下方有點的 1 是低音 do，比起音低八度。'},
- {title:'一拍裏有幾個音？',prompt:'踏一步的時間，可以彈兩個音嗎？',reply:'腳步保持一樣快，手可以在一步裏輕點兩次。',tab:'rhythm',index:0,text:'以四分音符為一拍。一個沒有下線的數字佔一拍。兩個數字共用一條下線，各佔半拍。',action:'一手拍膝維持四拍，另一手跟着每個音輕點。',example:[[half(3),half(3)],[n(3)],[n(3)],[n(3)]],answer:'練習的第二拍有兩個半拍。數「一、二及、三、四」，在「二」和「及」各輕點一次。'},
- {title:'休止也要數拍',prompt:'遇到 0，我還要繼續數拍嗎？',reply:'把聲音停下來，心裏仍要數拍。',tab:'rhythm',index:1,text:'0 表示休止。這裏一個 0 佔一拍。樂音停下來，心裏的拍子繼續。',action:'例子的第三拍只有拍子聲。試在第四拍準時接回樂音。',example:[[n(3)],[n(3)],[n(0)],[n(3)]],answer:'練習在第二拍休止，第三拍重新進入並奏兩個半拍。'},
- {title:'橫線讓聲音延長',prompt:'數字右邊多了一條橫線，要按多久？',reply:'看右邊有幾條橫線，每條多留一拍。',tab:'rhythm',index:2,text:'數字右方每一條橫線，把前一個音延長一拍。看到 3 −，就把 mi 唱足兩拍。',action:'聽最後兩拍的 mi。手按下後，甚麼時候才放開？',example:[[n(3)],[n(0)],[n(3)],[]],answer:'練習從第一拍按住，到第三拍開始時放手。第三拍休止，第四拍再按。'},
- {title:'讀奏《山雀》',prompt:'看到一段新譜，第一步應該做甚麼？',reply:'先拍節奏，再把數字唱出來，最後用箏試奏。',tab:'phrase',index:0,text:'讀一句新譜，先找每一拍的位置，拍出節奏，再唱出數字代表的唱名。',action:'先試下面的例子。到練習頁，再用這個方法讀《山雀》。',example:[[n(1)],[half(2),half(3)],[n(5)],[n(0)]],answer:'第一拍 mi，第二拍 sol、la，第三拍休止，第四拍奏高音 do。'},
- {title:'自己讀《遠山》',prompt:'我想自己試奏《遠山》，要留意哪些拍子？',reply:'找出那個要按住的音，數到指定拍子才放手。',tab:'phrase',index:3,text:'先找半拍和需要延長的音，再用箏試奏。',action:'聽例子，留意長音是從第幾拍開始。然後獨立讀下一句。',example:[[n(1)],[],[n(3)],[n(5)]],answer:'第一拍 re，第二拍 mi、sol，第三拍奏高音 do，延到第四拍結束。'},
- {title:'用箏把音連起來',prompt:'我可以把幾個音連起來，彈出自己的短句嗎？',reply:'先聽分開彈，再滑過同一組音，比較聲音怎樣接起來。',tab:'room',text:'先分開彈 1、2、3，再用一隻手指從 1 滑到 2、3，聽兩次的分別。',action:'自己選三至五個音。先按住第一音，再連着滑奏，把短句傳給同桌。',notes:[n(1),n(2),n(3)],answer:'按住同一鍵會延長一個音。連奏時，前一音接到下一音，中間聽不到空隙。'}
+ {title:'數字變成唱名',tab:'pitch',index:0,text:'簡譜用 1 至 7 記下 do、re、mi、fa、sol、la、ti。本課用 C 作 do。',action:'從左到右指着數字，一邊聽，一邊唱。',notes:[1,2,3,4,5,6,7].map(d=>n(d)),answer:'右邊的 3 唱 mi。從 do 唱到 mi，中間經過 re。'},
+ {title:'圓點在上方',tab:'pitch',index:1,text:'數字上方有一點，就把同一唱名提高一個八度。兩個 5 都唱 sol。',action:'先唱普通的 sol，再聽高八度的 sol。',notes:[n(5),n(5,{octave:1})],answer:'兩個 1 都唱 do。上方有點的 do 比起音高八度。'},
+ {title:'圓點在下方',tab:'pitch',index:2,text:'數字下方有一點，音就低一個八度。留意圓點在數字的哪一邊。',action:'聽聽兩個 mi。第二個音向上走，還是向下走？',notes:[n(3),n(3,{octave:-1})],answer:'下方有點的 1 是低音 do，比起音低八度。'},
+ {title:'一拍裏有幾個音？',tab:'rhythm',index:0,text:'以四分音符為一拍。一個沒有下線的數字佔一拍。兩個數字共用一條下線，各佔半拍。',action:'一手拍膝維持四拍，另一手跟着每個音輕點。',example:[[half(3),half(3)],[n(3)],[n(3)],[n(3)]],answer:'練習的第二拍有兩個半拍。數「一、二及、三、四」，在「二」和「及」各輕點一次。'},
+ {title:'休止也要數拍',tab:'rhythm',index:1,text:'0 表示休止。這裏一個 0 佔一拍。樂音停下來，心裏的拍子繼續。',action:'例子的第三拍只有拍子聲。試在第四拍準時接回樂音。',example:[[n(3)],[n(3)],[n(0)],[n(3)]],answer:'練習在第二拍休止，第三拍重新進入並奏兩個半拍。'},
+ {title:'橫線讓聲音延長',tab:'rhythm',index:2,text:'數字右方每一條橫線，把前一個音延長一拍。看到 3 −，就把 mi 唱足兩拍。',action:'聽最後兩拍的 mi。手按下後，甚麼時候才放開？',example:[[n(3)],[n(0)],[n(3)],[]],answer:'練習從第一拍按住，到第三拍開始時放手。第三拍休止，第四拍再按。'},
+ {title:'讀奏《山雀》',practiceTip:'第三拍休止，留意最後一拍的音高。',tab:'phrase',index:0,text:'讀一句新譜，先找每一拍的位置，拍出節奏，再唱出數字代表的唱名。',action:'先試下面的例子。到練習頁，再用這個方法讀《山雀》。',example:[[n(1)],[half(2),half(3)],[n(5)],[n(0)]],answer:'第一拍 mi，第二拍 sol、la，第三拍休止，第四拍奏高音 do。'},
+ {title:'自己讀《遠山》',practiceTip:'最後一個音要持續到第四拍結束。',tab:'phrase',index:3,text:'先找半拍和需要延長的音，再用箏試奏。',action:'聽例子，留意長音是從第幾拍開始。然後獨立讀下一句。',example:[[n(1)],[],[n(3)],[n(5)]],answer:'第一拍 re，第二拍 mi、sol，第三拍奏高音 do，延到第四拍結束。'},
+ {title:'用箏把音連起來',practiceTip:'用三至五個音編一句短句，再請同桌連着奏一次。',tab:'room',text:'先分開彈 1、2、3，再用一隻手指從 1 滑到 2、3，聽兩次的分別。',action:'自己選三至五個音。先按住第一音，再連着滑奏，把短句傳給同桌。',notes:[n(1),n(2),n(3)],answer:'按住同一鍵會延長一個音。連奏時，前一音接到下一音，中間聽不到空隙。'}
 ];
 const stops=[
-  {name:'藏譜閣',heading:'古譜尋聲',intro:'如果沒有錄音，怎樣把一句音樂傳給遠方的人？'},
-  {name:'回音谷',heading:'聽見音高',intro:'山雀唱出了第一句。沿着數字，找出它飛高、飛低的地方。'},
-  {name:'踏拍橋',heading:'走過四拍',intro:'踏着穩定的四拍過橋。哪一拍走兩步，哪一拍讓聲音停下？'},
-  {name:'合奏亭',heading:'把旋律傳下去',intro:'在河邊的樂亭留下樂譜，讓下一位樂師也能奏出你的旋律。'}
+  {name:'藏譜閣'},
+  {name:'回音谷'},
+  {name:'踏拍橋'},
+  {name:'合奏亭'}
 ];
 const historyPages=[
-  {id:9,tab:'history',exhibit:'oral',title:'沒有錄音，怎樣傳一首曲？',prompt:'沒有錄音，我怎樣把這首曲教給別人？',reply:'先把旋律唱給同桌聽，再請同桌照着唱回來。',
+  {id:9,tab:'history',exhibit:'oral',title:'沒有錄音，怎樣傳一首曲？',
    text:'老師唱一句，徒弟聽清楚，再唱回去。老師也會示範手勢，讓徒弟跟着做。這種傳授音樂的方法叫「口傳心授」。',
    action:'聽箏彈四個音，然後用「啦」唱給同桌聽。',question:'再聽一次。最後一個音比前一個音怎樣？',
    options:['較高','較低','一樣高'],correct:1,answer:'最後從 sol 回到 mi，音降低了。聽的人也能把這一句接下去。',notes:[n(1),n(3),n(5),n(3)]},
-  {id:10,tab:'history',exhibit:'qin',title:'把手勢寫進古琴譜',prompt:'如果忘了哪隻手指要動，古琴譜能提醒我嗎？',reply:'看第四條弦。譜能告訴另一位琴人該用哪隻手指。',
+  {id:10,tab:'history',exhibit:'qin',title:'把手勢寫進古琴譜',
    text:'明代《神奇秘譜》（1425 年）用減字譜保存琴曲。琴人把指法、按弦位置和弦序合在一個譜字裏，讓後人知道雙手怎樣彈。',
    action:'看七條弦。這個《關山月》的譜字提示右手用中指勾第四弦。',question:'另一位琴人看見這個指示，該做哪個動作？',
    options:['連拍四下','勾第四弦','休息四拍'],correct:1,answer:'用右手中指勾第四弦。「四」在這個指示裏說的是弦的位置。'},
-  {id:11,tab:'history',exhibit:'gong',title:'用漢字把旋律留下來',prompt:'這幾個漢字，原來也可以唱出來？',reply:'順着讀一次，聽聽哪個音回來了。',
+  {id:11,tab:'history',exhibit:'gong',title:'用漢字把旋律留下來',
    text:'廣東音樂等傳統樂種也用工尺譜。樂師用「上、尺、工」等字記音高。近代，數字簡譜經日本傳入中國，學校也開始用數字記旋律。',
    action:'從左到右讀這四個譜字，找出回來了的那個音。',question:'例句中，哪個譜字出現兩次？',
    options:['上','尺','工'],correct:1,answer:'第二個和第四個都是「尺」。沿着同一個調讀，兩處是同一個音。下一站，我們試用數字留下音高。'}
@@ -1013,21 +928,10 @@ pages.forEach((page,id)=>{page.id=id;page.stop=page.tab==='pitch'?1:page.tab==='
 historyPages.forEach(page=>{page.stop=0});
 pages.unshift(...historyPages);
 function locatePage(pageID){return pages.findIndex(page=>page.id===pageID)}
-function showWorld(page){
-  const pos=page.stop,place=stops[pos];
-  document.querySelector('main').dataset.stop=pos;
-  $('world-heading').textContent=place.heading;
-  $('world-location').textContent='山水樂房　／　'+place.name;
-  $('world-intro').textContent=place.intro;
-  Array.from($('world-route').children).forEach((item,i)=>{
-    if(i===pos)item.setAttribute('aria-current','step');else item.removeAttribute('aria-current');
-  });
-}
 function showHistory(page,phase,answer){
   $('history-title').textContent=page.title;
   for(const exhibit of ['oral','qin','gong'])$('exhibit-'+exhibit).hidden=page.exhibit!==exhibit;
   $('history-text').textContent=phase==='work'?page.question:'';
-  $('history-action').textContent=phase==='read'?page.action:'';
   $('history-listen').hidden=!page.notes;
   $('history-listen').onclick=page.notes?()=>listen(page.notes,selected):null;
   const options=$('history-choices'),feedback=$('history-feedback');
@@ -1056,14 +960,14 @@ let pageIndex=-1,phase='',revision=-1,pending=false;
 // A path stop is shared by the class. Instruments, answers and audio stay on each iPad.
 const trail=[[5,83],[14,76],[25,70],[34,71],[47,76],[59,65],[73,70],[85,76]];
 const guides=[
-  {name:'琴婆婆',hello:'我替樂師保管舊譜。先借我一雙耳朵，把我彈的四個音傳給同伴，再看看前人怎樣把音樂留下。',cues:['聽完才唱。你能把最後一個音也傳準嗎？','如果我只留下指法，下一位琴人會知道怎樣彈嗎？','找找這行譜字，哪個音回來了？']},
-  {name:'小笛',hello:'我在谷口聽見了回音。請幫我把數字唱出來，再聽聽同一個唱名怎樣飛高、落低。',cues:['我唱 do，你能順着數字接下去嗎？','兩個數字一樣，抬頭看看有甚麼不同。','這次，線索藏在數字的腳下。']},
-  {name:'橋姨',hello:'過這座橋要踏穩四拍。聽聽哪一拍走兩步、哪一拍安靜，哪個音要一直留住。',cues:['腳步維持四拍，手指可以在一拍裏輕點兩次。','聲音停了，過橋的腳步還要繼續。','手一直按住，看看長音走過哪幾拍。']},
-  {name:'沈樂師',hello:'樂隊正在等你。等老師開放試奏，請用箏的數字鍵奏出旋律。按住延音，滑到下一鍵連奏。',cues:['《山雀》第三拍歇一歇。聽聽牠最後飛到哪個音。','試把《遠山》的最後一個音一直留到第四拍結束。','留下你的數字譜，請同桌用箏連着奏回來。']}
+  {name:'琴婆婆',hello:'我替樂師保管舊譜。先借我一雙耳朵，把我彈的四個音傳給同伴，再看看前人怎樣把音樂留下。'},
+  {name:'小笛',hello:'我在谷口聽見了回音。請幫我把數字唱出來，再聽聽同一個唱名怎樣飛高、落低。'},
+  {name:'橋姨',hello:'過這座橋要踏穩四拍。聽聽哪一拍走兩步、哪一拍安靜，哪個音要一直留住。'},
+  {name:'沈樂師',hello:'樂隊正在等你。等老師開放試奏，請用箏的數字鍵奏出旋律。按住延音，滑到下一鍵連奏。'}
 ];
 const cast=JSON.parse($('rpg-cast').textContent);
 const canLead=controller;
-let scene='',position=0,dialogueTurn=0;
+let scene='',position=0;
 function guideSpot(stop){return stop*2+1}
 function showAdventure(page,previousPosition){
   const lesson=scene==='lesson',map=scene==='map',talk=scene==='talk',ended=scene==='end';
@@ -1076,13 +980,13 @@ function showAdventure(page,previousPosition){
   const join=$('join-box'),joinParent=lesson?$('book-controls'):$('map-meta');
   if(join.parentElement!==joinParent){join.open=false;joinParent.append(join)}
   main.dataset.performing=String(lesson&&phase==='work'&&['phrase','room'].includes(page.tab));
-  $('adventure').hidden=lesson;$('world-banner').hidden=!lesson;$('world-route').hidden=!lesson;
-  const dialogue=lesson&&phase!=='work';
-  main.dataset.dialogue=String(dialogue);
-  main.dataset.speaker=dialogue&&dialogueTurn===0?'hero':dialogue?'guide':'';
-  $('mission-voice').hidden=!lesson||dialogue;
-  $('story-heading').hidden=!dialogue;
-  $('story-side').hidden=!dialogue;
+  $('adventure').hidden=lesson;
+  const showSlide=lesson&&phase!=='work';
+  const showTip=lesson&&phase==='work'&&Boolean(page.practiceTip);
+  main.dataset.slide=String(showSlide);
+  $('slide-heading').hidden=!showSlide;
+  $('activity-tip').hidden=!showTip;
+  $('activity-tip').textContent=showTip?page.practiceTip:'';
   $('book-controls').hidden=!canLead;
   $('book-controls').querySelector('.book-tools').hidden=!lesson;
   $('phase-buttons').hidden=!lesson;
@@ -1111,25 +1015,13 @@ function showAdventure(page,previousPosition){
   }
   player.style.setProperty('--x',trail[position][0]+'%');player.style.setProperty('--y',trail[position][1]+'%');
   if(lesson){
-    if(dialogue){
-      $('story-hero-line').hidden=dialogueTurn!==0;
-      $('story-guide-line').hidden=dialogueTurn!==1;
-      $('story-hero').src=cast[0];
-      $('story-guide').src=cast[page.stop+1];
-      $('story-chapter').textContent=stops[page.stop].name+' · '+(pageIndex+1)+' / '+pages.length;
-      $('story-title').textContent=page.title;
-      $('story-question').textContent=phase==='review'?'我想核對剛才的答案。':page.prompt;
-      $('story-npc').textContent=guide.name;
-      $('story-main-copy').textContent=phase==='review'?page.answer:page.text;
-      $('story-reply').textContent=phase==='review'?'看看這一頁的答案，再說說你是怎樣找出來的。':page.reply;
-      $('story-task').textContent=phase==='read'?page.action:'';
+    if(showSlide){
+      $('slide-chapter').textContent=stops[page.stop].name+' · '+(pageIndex+1)+' / '+pages.length+(phase==='review'?' · 一起核對':'');
+      $('slide-title').textContent=page.title;
+      $('slide-main-copy').textContent=phase==='review'?page.answer:page.text;
+      $('slide-task').textContent=phase==='read'?page.action:'';
     }
-    $('mission-face').src=cast[page.stop+1];$('mission-place').textContent=stops[page.stop].name;
-    $('mission-npc').textContent=guide.name;
-    const first=pages.findIndex(p=>p.stop===page.stop);
-    $('mission-line').textContent=phase==='read'?page.text:phase==='review'?page.answer:guide.cues[pageIndex-first];
-    const next=pages[pageIndex+1];
-    $('next-page').textContent=dialogue&&dialogueTurn===0?'下一句':!next?'完成旅程':next.stop!==page.stop?'前往下一站':'下一頁';
+    $('next-page').textContent=pages[pageIndex+1]?'下一頁':'完成旅程';
     $('next-page').disabled=false;
     $('phase-buttons').querySelector('[data-phase=work]').textContent='課堂練習';
     return;
@@ -1156,14 +1048,8 @@ function enterMission(){
 }
 function returnToMap(){changeBook(pageIndex,'read','map',scene==='lesson'?guideSpot(pages[pageIndex].stop):position)}
 function nextMissionPage(){
-  if(scene==='lesson'&&phase!=='work'&&dialogueTurn===0){
-    changeBook(pageIndex,phase,'lesson',position,1);
-    return;
-  }
-  const page=pages[pageIndex],next=pages[pageIndex+1];
-  if(!next){changeBook(pageIndex,'review','end',guideSpot(page.stop));return}
-  if(page.stop!==next.stop){changeBook(pageIndex+1,'read','map',guideSpot(next.stop));return}
-  changeBook(pageIndex+1,'read');
+  if(pages[pageIndex+1])changeBook(pageIndex+1,'read');
+  else changeBook(pageIndex,'review','end',guideSpot(pages[pageIndex].stop));
 }
 $('adventure').style.setProperty('--map-art','url("'+$('map-art').src+'")');
 document.querySelectorAll('[data-sources]').forEach(button=>{
@@ -1210,17 +1096,16 @@ function basicGrid(groups){
 function exampleNotes(page){
   return page.notes||eventsFor(page.example).map(e=>({...e.note,beats:e.length}));
 }
-function updateBook(index,nextPhase,rev,nextScene='lesson',spot=guideSpot(pages[index]?.stop??0),turn=0){
+function updateBook(index,nextPhase,rev,nextScene='lesson',spot=guideSpot(pages[index]?.stop??0)){
   if(!pages[index]||!Object.prototype.hasOwnProperty.call(phases,nextPhase)||rev<revision)return;
   if(!['map','talk','lesson','end'].includes(nextScene)||!Number.isInteger(spot)||!trail[spot])return;
   if(nextScene==='talk'&&spot!==guideSpot(pages[index].stop))return;
-  if(rev===revision && pageIndex===index && phase===nextPhase&&scene===nextScene&&position===spot&&dialogueTurn===turn)return;
+  if(rev===revision && pageIndex===index && phase===nextPhase&&scene===nextScene&&position===spot)return;
   const previousPosition=scene?position:spot;
   scene=nextScene;position=spot;
   stopRoom();
-  pageIndex=index;phase=nextPhase;revision=rev;dialogueTurn=turn===1?1:0;
+  pageIndex=index;phase=nextPhase;revision=rev;
   const page=pages[index],answer=work[page.id]||{};
-  showWorld(page);
   $('book-page').hidden=scene!=='lesson';
   $('page-select').value=String(index);$('prev-page').disabled=index===0;$('next-page').disabled=index===pages.length-1;
   for(const b of $('phase-buttons').children)b.setAttribute('aria-pressed',String(b.dataset.phase===phase));
@@ -1233,8 +1118,7 @@ function updateBook(index,nextPhase,rev,nextScene='lesson',spot=guideSpot(pages[
   $('history').hidden=!history;
   $('reading').hidden=history||phase!=='read';$('solution').hidden=history||phase!=='review';
   if(history){showHistory(page,phase,answer);$('connection').textContent='';return}
-  $('book-title').textContent=page.title;$('reading-meter').textContent=page.example?'1 = C　4/4':'1 = C';
-  $('book-action').textContent=page.action;
+  $('reading-meter').textContent=page.example?'1 = C　4/4':'1 = C';
   $('book-example').innerHTML=page.example?basicGrid(page.example):page.notes.map(note=>'<span class="ex-note"><span>'+notation(note)+'</span><small>'+soloName(note)+'</small></span>').join('');
   if(page.tab==='pitch'){
     pitchIndex=page.index;drawPitch();
@@ -1261,9 +1145,9 @@ $('answer-hear').onclick=()=>{
   const notes=p.tab==='pitch'?[pitchTasks[p.index].a,pitchTasks[p.index].b]:p.tab==='room'?(riff.length?riff:p.notes):eventsFor(currentExercise(p.tab).groups).map(e=>({...e.note,beats:e.length}));
   listen(notes,selected,p.tab==='rhythm'||p.tab==='phrase');
 };
-function changeBook(page,phase,scene='lesson',spot=guideSpot(pages[page]?.stop??0),turn=0){
+function changeBook(page,phase,scene='lesson',spot=guideSpot(pages[page]?.stop??0)){
   if(!canLead||page<0||page>=pages.length)return;
-  parent.postMessage({type:'jianpu-move',page,phase,scene,spot,turn,revision},location.origin);
+  parent.postMessage({type:'jianpu-move',page,phase,scene,spot,revision},location.origin);
 }
 window.addEventListener('message',event=>{
   if(event.origin!==location.origin||event.source!==parent||event.data?.type!=='jianpu-state')return;
@@ -1273,7 +1157,7 @@ window.addEventListener('message',event=>{
   }
   document.querySelector('main').hidden=false;
   if(view==='student'&&pageIndex===state.page&&phase===state.phase&&scene===state.scene)return;
-  updateBook(state.page,state.phase,state.revision,state.scene,state.spot,state.turn);
+  updateBook(state.page,state.phase,state.revision,state.scene,state.spot);
 });
 pages.forEach((p,i)=>$('page-select').add(new Option((i+1)+'　'+p.title,i)));
 $('prev-page').onclick=()=>changeBook(pageIndex-1,'read');
