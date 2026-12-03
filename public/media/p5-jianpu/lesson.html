@@ -178,8 +178,13 @@ main[data-scene="lesson"]>.mast{
   padding:6px var(--lesson-gutter);background:#203d34;color:#fff6df;
 }
 main[data-scene="lesson"] .mast-end button{color:#fff6df;background:transparent;border-color:#c5bc9f}
+main[data-scene="lesson"] .slide-navigation{display:flex;align-items:center;gap:5px;white-space:nowrap}
 main[data-scene="lesson"] #slide-next{min-height:36px;padding:4px 10px;background:#fff5dd;color:#203d34;border-color:#fff5dd;white-space:nowrap}
-main[data-scene="lesson"] #slide-next:disabled{opacity:.55}
+main[data-scene="lesson"] .slide-navigation button:disabled{opacity:.55}
+@media(max-width:580px){
+  html[data-presenter] main[data-scene="lesson"]>.mast{display:block;padding-right:var(--lesson-gutter)}
+  html[data-presenter] main[data-scene="lesson"] .mast-end{margin-top:5px;flex-wrap:wrap;justify-content:flex-end}
+}
 main[data-scene="lesson"] .page-line{margin:0 0 var(--lesson-gap)}
 main[data-scene="lesson"] .card{padding:clamp(10px,2dvh,25px);box-shadow:none}
 main[data-scene="lesson"] .lesson-head{padding-bottom:6px;margin-bottom:var(--lesson-gap)}
@@ -348,7 +353,11 @@ main .beat-score.four-bars .beat-cell{padding:1px 0}
   <div class="mast-end">
     <span id="role-label">數字簡譜</span>
     <button type="button" data-sources>資料來源</button>
-    <button id="slide-next" type="button" hidden><span id="slide-next-label">下一頁</span> <span aria-hidden="true">→</span></button>
+    <nav class="slide-navigation" id="slide-navigation" aria-label="教材翻頁" hidden>
+      <button id="slide-map" type="button">返回地圖</button>
+      <button id="slide-prev" type="button"><span aria-hidden="true">←</span> 上一頁</button>
+      <button id="slide-next" type="button"><span id="slide-next-label">下一頁</span> <span aria-hidden="true">→</span></button>
+    </nav>
   </div>
 </header>
 <section id="adventure" class="adventure" aria-labelledby="game-title" hidden>
@@ -364,6 +373,7 @@ main .beat-score.four-bars .beat-cell{padding:1px 0}
     <div class="map-actions" id="map-actions" hidden>
       <div id="walk-keys" class="walk-keys"><button id="walk-left" aria-label="往左走一步">←</button><button id="walk-right" aria-label="往右走一步">→</button></div>
       <button id="map-talk" class="primary">對話</button><button id="map-enter" class="primary" hidden>進入任務</button><button id="map-back" hidden>返回地圖</button>
+      <button id="map-finish" class="primary" hidden>完成旅程</button>
     </div>
   </div>
 </section>
@@ -1066,6 +1076,8 @@ let scene='',position=0;
 function guideSpot(stop){return stop*2+1}
 function showAdventure(page,previousPosition){
   const lesson=scene==='lesson',map=scene==='map',talk=scene==='talk',ended=scene==='end';
+  const checkpointFinished=map&&phase==='review';
+  const journeyReady=checkpointFinished&&pageIndex===pages.length-1;
   const at=position%2===1?(position-1)/2:-1;
   const area=lesson?page.stop:at;
   const guide=guides[area];
@@ -1076,8 +1088,8 @@ function showAdventure(page,previousPosition){
   $('adventure').hidden=lesson||ended;
   $('journey-success').hidden=!ended;
   $('journey-return').hidden=!canLead;
-  $('slide-next').hidden=!canLead||!lesson;
-  $('slide-next-label').textContent=pageIndex===pages.length-1?'完成旅程':'下一頁';
+  $('slide-navigation').hidden=!canLead||!lesson;
+  $('slide-next-label').textContent=pages[pageIndex+1]?.stop===page.stop?'下一頁':'完成關卡';
   const showSlide=lesson&&phase!=='work';
   const showTip=lesson&&phase==='work'&&Boolean(page.practiceTip);
   main.dataset.slide=String(showSlide);
@@ -1089,6 +1101,7 @@ function showAdventure(page,previousPosition){
   $('walk-left').disabled=position===0;$('walk-right').disabled=position===trail.length-1;
   $('map-talk').hidden=!map;$('map-talk').disabled=at<0;
   $('map-enter').hidden=!talk;$('map-back').hidden=map;
+  $('map-finish').hidden=!canLead||!journeyReady;
   for(const [i,button] of Array.from($('map-places').children).entries()){
     button.disabled=!canLead||!map;
     button.dataset.near=String(guideSpot(i)===position);
@@ -1121,13 +1134,15 @@ function showAdventure(page,previousPosition){
   $('map-face').src=talk?cast[area+1]:cast[0];
   $('map-location').textContent=guide?stops[area].name:position===0?'河畔入口':'山間小徑';
   $('map-speaker').textContent=talk?guide.name:'小樂師 · 阿音';
-  $('map-line').textContent=talk?guide.hello:guide?
+  $('map-line').textContent=journeyReady?'合奏亭的教材已完成。按「完成旅程」查看旅程成果。':
+    checkpointFinished&&at===page.stop?'這個關卡已完成。你可以在地圖選擇下一站。':
+    talk?guide.hello:guide?
     (canLead?'我來到'+stops[area].name+'了。和'+guide.name+'談談吧。':'我們來到'+stops[area].name+'，準備聽'+guide.name+'的任務。'):
     (canLead?'點地名帶我前往，或用左右鍵逐步走近樂師。':'跟着老師的小樂師，沿河尋訪四位樂師。');
 }
 function travel(spot){
   if(!canLead||scene!=='map'||spot<0||spot>=trail.length||spot===position)return;
-  changeBook(pageIndex,'read','map',spot);
+  changeBook(pageIndex,phase,'map',spot);
 }
 function speak(){
   if(scene!=='map'||position%2!==1||!canLead)return;
@@ -1136,7 +1151,9 @@ function speak(){
 function enterMission(){
   if(scene==='talk'&&canLead)parent.postMessage({type:'jianpu-checkpoint',action:'enter'},location.origin);
 }
-function returnToMap(){changeBook(pageIndex,'read','map',scene==='lesson'?guideSpot(pages[pageIndex].stop):position)}
+function returnToMap(){
+  if(canLead)parent.postMessage({type:'jianpu-checkpoint',action:'map'},location.origin);
+}
 function stepPage(direction){
   if(canLead&&scene==='lesson')parent.postMessage({type:'jianpu-step',direction},location.origin);
 }
@@ -1157,6 +1174,9 @@ guides.forEach((guide,i)=>{
 $('walk-left').onclick=()=>travel(position-1);$('walk-right').onclick=()=>travel(position+1);
 $('map-talk').onclick=speak;$('map-enter').onclick=enterMission;
 $('map-back').onclick=returnToMap;
+$('map-finish').onclick=()=>parent.postMessage({type:'jianpu-checkpoint',action:'finish'},location.origin);
+$('slide-map').onclick=returnToMap;
+$('slide-prev').onclick=()=>stepPage(-1);
 $('slide-next').onclick=()=>stepPage(1);
 document.addEventListener('keydown',e=>{
   if(!canLead||e.altKey||e.ctrlKey||e.metaKey||document.querySelector('dialog[open]'))return;
@@ -1375,7 +1395,9 @@ window.addEventListener('message',event=>{
   if(event.origin!==location.origin||event.source!==parent||event.data?.type!=='jianpu-state')return;
   const state=event.data;
   if(state.revision<revision)return;
-  $('slide-next').disabled=state.connected===false;
+  const disconnected=state.connected===false;
+  $('slide-prev').disabled=disconnected||state.page===0;
+  for(const id of ['slide-next','slide-map','map-finish'])$(id).disabled=disconnected;
   if(view==='student'&&!(state.playing&&state.scene==='lesson'&&state.phase==='work'&&state.page>=9&&state.page<=11)){
     stopRoom();document.querySelector('main').hidden=true;return;
   }

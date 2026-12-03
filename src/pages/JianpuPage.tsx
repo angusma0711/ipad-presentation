@@ -3,6 +3,7 @@ import { Navigate, useParams } from 'react-router-dom';
 import { QRCodeSVG } from 'qrcode.react';
 import { getAuth } from 'firebase/auth';
 import { doc, onSnapshot, runTransaction, serverTimestamp, type Timestamp } from 'firebase/firestore';
+import { FullscreenButton } from '../components/FullscreenButton';
 import { database } from '../services/firebase';
 import { jianpuId, jianpuRoomFor, joinJianpuTeacher } from '../services/jianpuSession';
 import { appURL, assetURL } from '../utils/urls';
@@ -27,6 +28,7 @@ const validStory = (s:Story)=>Number.isInteger(s.page)&&s.page>=0&&s.page<12&&Nu
 const timeOf = (stamp?:Timestamp)=>stamp?.toMillis()??0;
 const samePosition = (a:Story,b:Story)=>a.page===b.page&&a.phase===b.phase&&a.scene===b.scene&&a.spot===b.spot;
 const readingPage = (page:number):Story=>({page,phase:'read',scene:'lesson',spot:2*Math.floor(page/3)+1});
+const endsCheckpoint = (page:number)=>page%3===2;
 const teachingPhases = [['read','講解'],['work','課堂練習'],['review','一起核對']] as const;
 function moveTo(current:Room,destination:Story):RoomUpdate|undefined {
  if(current.ended||(samePosition(current,destination)&&(current.turn??0)===(destination.turn??0)))return;
@@ -35,19 +37,32 @@ function moveTo(current:Room,destination:Story):RoomUpdate|undefined {
 }
 function stepBy(current:Room,direction:1|-1) {
  if(current.scene!=='lesson')return;
+ if(direction===1&&endsCheckpoint(current.page)){
+  return moveTo(current,{...readingPage(current.page),scene:'map',phase:'review'});
+ }
  const page=current.page+direction;
  if(page<0)return;
- if(page===12)return moveTo(current,{page:11,phase:'review',scene:'end',spot:7});
  return moveTo(current,readingPage(page));
 }
-function openCheckpoint(current:Room,action:'speak'|'enter') {
+function checkpointAction(current:Room,action:'speak'|'enter'|'map'|'finish') {
+ if(action==='map'){
+  if(current.scene!=='map')return moveTo(current,{...readingPage(current.page),scene:'map',spot:current.spot});
+  return;
+ }
+ if(action==='finish'){
+  if(current.scene==='map'&&current.page===11&&current.phase==='review'){
+   return moveTo(current,{...readingPage(11),phase:'review',scene:'end'});
+  }
+  return;
+ }
  if(action==='enter'){
   if(current.scene==='talk')return moveTo(current,readingPage(current.page));
   return;
  }
  if(current.scene!=='map'||current.spot%2!==1)return;
  const checkpoint=(current.spot-1)/2;
- const page=Math.floor(current.page/3)===checkpoint?current.page:checkpoint*3;
+ const resume=current.phase!=='review'&&Math.floor(current.page/3)===checkpoint;
+ const page=resume?current.page:checkpoint*3;
  return moveTo(current,{...readingPage(page),scene:'talk'});
 }
 
@@ -209,7 +224,7 @@ function Classroom({room,view,ticket}:{room:string;view:string;ticket:string}){
    if(msg?.type==='jianpu-close-menu'&&menu.current?.open)menu.current.open=false;
    if(msg?.type==='jianpu-move'&&validStory(msg))write(current=>moveTo(current,msg));
    if(msg?.type==='jianpu-step'&&(msg.direction===1||msg.direction===-1))write(current=>stepBy(current,msg.direction));
-   if(msg?.type==='jianpu-checkpoint'&&(msg.action==='speak'||msg.action==='enter'))write(current=>openCheckpoint(current,msg.action));
+   if(msg?.type==='jianpu-checkpoint'&&['speak','enter','map','finish'].includes(msg.action))write(current=>checkpointAction(current,msg.action));
    if((msg?.type==='jianpu-example'||msg?.type==='jianpu-ensemble')&&typeof msg.playing==='boolean'){
     const visible=msg.story??(latest.current?.revision===msg.revision?latest.current:null);
     if(!visible||!validStory(visible))return;
@@ -254,9 +269,9 @@ function Classroom({room,view,ticket}:{room:string;view:string;ticket:string}){
     </label>
     {data.scene==='lesson'&&<>
      <div className="jp-menu-row">
-      <button type="button" disabled={!confirmed} onClick={()=>write(current=>moveTo(current,{...readingPage(current.page),scene:'map'}))}>地圖</button>
+      <button type="button" disabled={!confirmed} onClick={()=>write(current=>checkpointAction(current,'map'))}>返回地圖</button>
       <button type="button" disabled={!confirmed||data.page===0} onClick={()=>write(current=>stepBy(current,-1))}>上一頁</button>
-      <button type="button" disabled={!confirmed} onClick={()=>write(current=>stepBy(current,1))}>{data.page===11?'完成旅程':'下一頁'}</button>
+      <button type="button" disabled={!confirmed} onClick={()=>write(current=>stepBy(current,1))}>{endsCheckpoint(data.page)?'完成關卡':'下一頁'}</button>
      </div>
      <div className="jp-menu-row" aria-label="教學模式" role="group">
       {teachingPhases.map(([phase,label])=><button key={phase} type="button" disabled={!confirmed} aria-pressed={data.phase===phase}
@@ -269,6 +284,7 @@ function Classroom({room,view,ticket}:{room:string;view:string;ticket:string}){
     <button type="button" className="primary" disabled={busy||!confirmed} onClick={()=>write(current=>active?{playing:false}:{playing:true,practicePage:canPlay(current)?current.page:current.practicePage??11})}>{active?'鎖定學生 iPad':'開放學生試奏'}</button>
     <button type="button" onClick={()=>setShowJoin(!showJoin)} aria-expanded={showJoin}>學生 QR code</button>
    </div>
+   <FullscreenButton/>
    {showJoin&&<div className="jp-join"><QRCodeSVG value={studentUrl} title="學生 iPad QR code" size={160} marginSize={3}/>
     <a href={studentUrl} target="_blank" rel="noreferrer">開啟學生試奏頁</a></div>}
    {!data.ended&&<button type="button" className="jp-end" disabled={busy||!confirmed} onClick={()=>{
@@ -279,6 +295,6 @@ function Classroom({room,view,ticket}:{room:string;view:string;ticket:string}){
  {(!confirmed||teacher&&commandError)&&<p className="jp-connection" role="status">
   {!confirmed?'投影重新連線中，保留目前頁面。':commandError}
  </p>}
- {teacher&&data.ended?note('故事已結束','你仍可在教師選單開放或鎖定學生箏鍵。'):<iframe ref={frame} title={view==='student'?'箏的試奏鍵盤':'古譜尋聲課堂'} onLoad={send} src={assetURL('/media/p5-jianpu/lesson.html')+'?view='+(teacher?'presenter':view)+'&room='+room+'&v=5'}/>}
+ {teacher&&data.ended?note('故事已結束','你仍可在教師選單開放或鎖定學生箏鍵。'):<iframe ref={frame} title={view==='student'?'箏的試奏鍵盤':'古譜尋聲課堂'} onLoad={send} src={assetURL('/media/p5-jianpu/lesson.html')+'?view='+(teacher?'presenter':view)+'&room='+room+'&v=6'}/>}
  </div>;
 }
