@@ -173,6 +173,108 @@ main[data-scene]:not([data-scene="lesson"])>.mast{display:none}
  .map-speech p{font-size:14px}
  .map-actions button{min-height:40px;padding-block:4px}
 }
+/* Keep the score, activity controls and instrument together in the iPad viewport. */
+main[data-scene="lesson"]{
+  --lesson-gutter:clamp(12px,3vw,38px);
+  --lesson-gap:clamp(5px,1.15dvh,14px);
+  display:flex;flex-direction:column;gap:var(--lesson-gap);
+  width:100%;min-height:100vh;min-height:100dvh;max-width:none;
+  padding:0 var(--lesson-gutter) var(--lesson-gap);background:#f8f3e5;
+}
+main[data-scene="lesson"]>.mast{
+  margin-inline:calc(-1 * var(--lesson-gutter));
+  padding:6px var(--lesson-gutter);background:#203d34;color:#fff6df;
+}
+main[data-scene="lesson"] .mast-end button{color:#fff6df;background:transparent;border-color:#c5bc9f}
+main[data-scene="lesson"] .landscape{border:0;min-height:0}
+main[data-scene="lesson"] .world-view{min-height:clamp(48px,10dvh,110px)}
+main[data-scene="lesson"] .world-heading{padding-block:5px}
+main[data-scene="lesson"] .world-route,main[data-scene="lesson"] .mission-voice{margin:0}
+main[data-scene="lesson"] .mission-voice .speaker-icon{width:clamp(34px,6dvh,48px);height:clamp(36px,6.4dvh,54px)}
+main[data-scene="lesson"] .mission-voice{padding:4px 8px;gap:9px}
+main[data-scene="lesson"] .mission-voice>div:last-child{padding:4px 10px;line-height:1.4}
+main[data-scene="lesson"] .mission-voice strong{font-size:clamp(15px,2.4dvh,19px)}
+main[data-scene="lesson"] .mission-voice p{font-size:clamp(14px,2.3dvh,18px);line-height:1.4}
+main[data-scene="lesson"] #book-controls:not([hidden]){
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;
+  padding:0;margin:0;gap:5px 12px;background:transparent;border:0;
+}
+main[data-scene="lesson"] .phase-buttons{margin:0}
+main[data-scene="lesson"] .book-tools{gap:4px 9px}
+main[data-scene="lesson"] .book-tools .turn{width:auto}
+main[data-scene="lesson"] :is(#book-controls button,.book-tools select){min-height:40px;padding:4px 9px}
+main[data-scene="lesson"] .page-line{margin:0 0 var(--lesson-gap)}
+main[data-scene="lesson"] .card{padding:clamp(10px,2dvh,25px);box-shadow:none}
+main[data-scene="lesson"] .lesson-head{padding-bottom:6px;margin-bottom:var(--lesson-gap)}
+main[data-scene="lesson"] #history .qin-scene{max-height:min(35dvh,380px);object-fit:contain}
+main[data-performing="true"] .brand b{width:27px;height:28px}
+main[data-performing="true"] #book-page{display:none}
+main[data-performing="true"] :is(#phrase,#room):not([hidden]){
+  flex:1;display:flex;flex-direction:column;justify-content:space-evenly;
+  gap:var(--lesson-gap);margin:0;
+}
+main[data-performing="true"] :is(#phrase,#room) .lesson-head{margin:0}
+main[data-performing="true"] :is(#phrase,#room) .lesson-head h2{font-size:clamp(21px,3.8dvh,36px)}
+main[data-performing="true"] .play-note{margin:0;font-size:clamp(13px,2.4dvh,18px);line-height:1.35}
+main[data-performing="true"] .beat-score{margin:0}
+main[data-performing="true"] #phrase .beat-cell{min-height:0;padding:3px 1px}
+main[data-performing="true"] .beat-notes{font-size:clamp(26px,7dvh,58px)}
+main[data-performing="true"] #phrase .controls{gap:5px}
+main[data-performing="true"] #phrase .controls button{min-height:44px;padding:4px 11px}
+main[data-performing="true"] :is(.pulse,.answer-note,.room-status){margin:0;line-height:1.35;min-height:0}
+main[data-performing="true"] :is(.pulse,.answer-note,.room-status):empty{display:none}
+main[data-performing="true"] #room .console{
+  grid-template-columns:clamp(68px,12vw,150px) minmax(0,1fr);
+  gap:10px;padding:0;
+}
+main[data-performing="true"] #room .portrait{display:grid}
+main[data-performing="true"] #room .portrait img{height:clamp(45px,11dvh,115px);width:100%}
+main[data-performing="true"] #room .caption{display:none}
+main[data-performing="true"] #room .keyboard-head{margin:0 0 5px}
+main[data-performing="true"] .room-examples{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+main[data-performing="true"] .room-examples>div{
+  margin:0;padding:8px 10px;min-width:0;border-radius:5px;border:1px solid #c6cfb9;background:#eaf0e5;
+}
+main[data-performing="true"] .room-examples .phrase-line{gap:5px}
+main[data-performing="true"] .room-examples .mini-score{margin:0}
+main[data-performing="true"] .room-examples button{min-height:44px;padding:4px 10px}
+main[data-performing="true"] :is(#phrase-pads,#pads){grid-template-columns:repeat(8,minmax(0,1fr));gap:clamp(4px,1vw,10px)}
+main[data-performing="true"] :is(#phrase-pads,#pads) .pad{height:clamp(55px,17dvh,156px)}
+main[data-performing="true"] :is(#phrase-pads,#pads) .pad .note{font-size:clamp(29px,7dvh,60px)}
+@media(max-width:540px){
+  main[data-performing="true"] :is(#phrase-pads,#pads){grid-template-columns:repeat(4,minmax(0,1fr))}
+  main[data-performing="true"] :is(#phrase-pads,#pads) .pad{height:clamp(52px,10dvh,81px)}
+  main[data-performing="true"] #room .console{grid-template-columns:1fr}
+  main[data-performing="true"] #room .portrait{display:none}
+  main[data-performing="true"] .room-examples{grid-template-columns:1fr}
+}
+@media(max-height:530px) and (orientation:landscape){
+  main[data-performing="true"] #phrase .controls button{min-height:40px}
+  main[data-performing="true"] #room .keyboard-head h3{font-size:17px}
+}
+main[data-performing="true"] :is(.phrase-practice,.phrase-player){display:grid;align-items:center;gap:var(--lesson-gap)}
+@media(min-width:720px) and (max-height:520px) and (orientation:landscape){
+  main[data-performing="true"] .phrase-practice{grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:12px}
+  main[data-performing="true"] .phrase-sheet .beat-notes{font-size:clamp(18px,2.8vw,32px)}
+  main[data-performing="true"] .phrase-sheet .beat-label{font-size:11px}
+  main[data-performing="true"] .phrase-player{min-width:0}
+}
+@media(max-height:800px) and (orientation:landscape){
+  main:is([data-activity="pitch"],[data-activity="rhythm"]) :is(#world-banner,#world-route,#book-page){display:none}
+  main[data-scene="lesson"] #rhythm .beat-score{margin:4px 0 8px}
+  main[data-scene="lesson"] #rhythm .pattern-title h3{margin:0}
+  main[data-scene="lesson"] #rhythm>p:not(:empty){margin:5px 0 6px}
+  main[data-scene="lesson"] #rhythm .tap-surface{padding-block:7px}
+  main[data-scene="lesson"] #rhythm :is(.pulse,.answer-note):empty{display:none}
+}
+@media(max-height:680px) and (orientation:landscape){
+  main[data-scene="lesson"] .world-view{min-height:48px}
+  main[data-scene="lesson"] .landscape h1{font-size:26px}
+  main[data-scene="lesson"] .world-route li{padding-block:3px}
+  main[data-scene="lesson"] #history .qin-scene{max-height:25dvh}
+  main[data-scene="lesson"] #book-example .beat-notes,
+  main[data-scene="lesson"] #answer-score .beat-notes{font-size:clamp(26px,5dvh,42px)}
+}
 </style>
 <main>
 <header class="mast"><span class="brand"><b aria-hidden="true">樂</b> 小五音樂</span><div class="mast-end"><span id="role-label">數字簡譜</span><button type="button" data-sources>資料來源</button></div></header>
@@ -233,13 +335,15 @@ main[data-scene]:not([data-scene="lesson"])>.mast{display:none}
 <button data-tab="room" aria-pressed="true">自由演奏</button><button data-tab="pitch" aria-pressed="false">唱名與音高</button><button data-tab="rhythm" aria-pressed="false">節奏與時值</button><button data-tab="phrase" aria-pressed="false">短句拍唱</button>
 </nav>
 <section class="card room" id="room" hidden>
-<div class="room-top"><h2>箏的演奏室</h2></div>
+<div class="lesson-head"><h2>箏的演奏室</h2><span class="key-sign">1 = C</span></div>
 <div class="console">
 <div class="portrait"><img id="portrait" alt=""><div class="caption"><span>彈撥樂器</span><strong>箏</strong></div></div>
-<div class="keyboard"><div class="keyboard-head"><h3>按數字演奏</h3><span>1 = C</span></div>
-<div id="pads" role="group" aria-label="簡譜音鍵"></div><p class="key-help">輕撥一下，聽弦聲漸弱。按住可延音，滑到下一鍵可連奏。 鍵盤 1–8 亦可演奏。</p></div></div>
-<div class="ribbon"><div class="phrase-line"><span class="small-label">我的短句</span><div id="trail" aria-live="off">彈幾個音，這裏會記下來。</div></div><div class="listen-buttons"><button id="replay" disabled>等拍重奏</button><button id="clear-riff" disabled>清除</button></div></div>
+<div class="keyboard"><div class="keyboard-head"><h3>按數字演奏</h3></div>
+<div id="pads" role="group" aria-label="簡譜音鍵"></div></div></div>
+<p class="play-note">輕點聽餘音，按住可延音，滑到下一鍵可連奏。</p>
+<div class="room-examples"><div class="ribbon"><div class="phrase-line"><span class="small-label">我的短句</span><div id="trail" aria-live="off">彈幾個音，這裏會記下來。</div></div><div class="listen-buttons"><button id="replay" disabled>等拍重奏</button><button id="clear-riff" disabled>清除</button></div></div>
 <div class="prompt-line"><div><strong>聽一個短句</strong><div id="jasmine-score" class="mini-score" aria-label="do re mi"></div></div><div class="listen-buttons"><button id="jasmine">聽示範</button><button id="room-stop" disabled>停止</button></div></div>
+</div>
 <p id="room-status" class="room-status" role="status"></p>
 </section>
 
@@ -271,16 +375,18 @@ main[data-scene]:not([data-scene="lesson"])>.mast{display:none}
 
 </section>
 <section class="card lesson" id="phrase" hidden aria-labelledby="phrase-title">
-<div class="lesson-head"><h2 id="phrase-title" tabindex="-1">讀奏短句</h2><span class="key-sign">箏</span></div>
-<p>輕點數字，放手聽餘音。按住可延音，滑到下一鍵可連奏。</p>
-<div class="pattern-title"><h3 id="phrase-name"></h3><button id="phrase-change">換一句</button></div>
-<div class="key-sign">1 = C　4/4　♩ = 80</div><div id="phrase-score" class="beat-score"></div>
+<div class="lesson-head"><h2 id="phrase-title" tabindex="-1">讀奏短句</h2><span class="key-sign">箏 · 1 = C　4/4　♩ = 80</span></div>
+<p class="play-note">輕點聽餘音，按住可延音，滑到下一鍵可連奏。</p>
+<div class="phrase-practice"><div class="phrase-sheet"><div class="pattern-title"><h3 id="phrase-name"></h3><button id="phrase-change">換一句</button></div>
+<div id="phrase-score" class="beat-score"></div></div>
+<div class="phrase-player">
 <div class="controls"><button id="phrase-clap">先試拍</button><button id="phrase-start" class="primary">開始試奏</button><button id="phrase-reference">聽起音</button><button id="phrase-model" disabled>聽示範</button><button id="phrase-stop" hidden>停止</button></div>
 <p class="pulse" id="phrase-pulse"></p>
 <button class="tap-surface" id="phrase-tap" hidden>拍一下 <small>也可按空白鍵</small></button>
 <div id="phrase-pads" class="performance-keys" role="group" aria-label="短句音鍵"></div>
-<p class="key-help">鍵盤 1–7 對應簡譜數字，8 是高音 do。</p>
+
 <p id="phrase-result" class="answer-note" role="status"></p>
+</div></div>
 </section>
 <dialog id="sources" class="sources-dialog" aria-label="資料來源"><form method="dialog"><button>關閉</button></form><footer class="foot"><details><summary>記譜史料與插畫</summary><p>古琴減字譜與第四弦的例子據<a href="https://www.lcsd.gov.hk/tc/mo/activities/communityprogrammes/roving_exhibition_guqin.html">香港音樂事務處古琴展覽</a>。《神奇秘譜》的年代及記譜法見<a href="https://www.info.gov.hk/gia/general/201405/24/P201405220431.htm">康文署演奏會資料</a>。工尺譜在地方樂種的使用見<a href="https://www.ihchina.cn/art/detail/id/7507.html">中國非物質文化遺產數字博物館</a>。數字簡譜的傳入參考本單元教師用書第 2.16 頁。山水路線、師徒場景和冒險角色為本課創作的教學插畫。</p></details><details><summary>音色與圖片來源</summary><p>箏取樣自 Pufermufin 的 <a href="https://freesound.org/people/Pufermufin/sounds/396868/">Lovely Chinese Guzheng Plucked</a>（<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>）。錄音已截取單音並調音；本課循環撥弦後的餘音，讓學生用手指控制時值。</p><p>箏的照片由 Mojmir Churavy 拍攝，已縮放。<a href="https://commons.wikimedia.org/wiki/File:Chinese.Zither.Zheng.Guzheng.jpg">原圖</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></p></details></footer></dialog>
 </main>
@@ -852,6 +958,7 @@ function showAdventure(page,previousPosition){
   const guide=guides[area];
   const main=document.querySelector('main');
   main.dataset.scene=scene;
+  main.dataset.activity=lesson&&phase==='work'?page.tab:'';
   const join=$('join-box'),joinParent=lesson?$('book-controls'):$('map-meta');
   if(join.parentElement!==joinParent){join.open=false;joinParent.append(join)}
   main.dataset.performing=String(lesson&&phase==='work'&&['phrase','room'].includes(page.tab));
