@@ -667,9 +667,13 @@ $('jasmine').onclick=()=>roomPhrase(freeExample,'留意 1、2、3 之間的連�
 $('replay').onclick=()=>roomPhrase(riff,'用箏按穩定的拍子重奏。');
 $('clear-riff').onclick=()=>{stopRoom();riff=[];renderRiff();remember({riff:[]})};
 $('room-stop').onclick=stopRoom;
-window.addEventListener('blur',()=>{if(!activeExample)stopRoom()});
+window.addEventListener('blur',()=>{
+  if(!activeExample&&!sharedGuideStart){stopRoom();return}
+  clearGestures.forEach(clear=>clear());
+  for(const token of downInputs.keys())inputUp(token);
+  for(const token of held.keys())release(token);
+});
 window.addEventListener('pagehide',stopRoom);
-document.addEventListener('visibilitychange',()=>{if(document.hidden)stopRoom()});
 const beatSeconds = .75;
 const syllables = ['', 'do','re','mi','fa','sol','la','ti'];
 function soloName(note) {
@@ -893,12 +897,12 @@ const startPhrase=$('phrase-start').onclick;
 $('phrase-start').onclick=()=>{
   if(!canLead||currentExercise('phrase').groups.length===4){startPhrase();return}
   void ready().catch(audioFailure);
-  parent.postMessage({type:'jianpu-ensemble',playing:true,revision},location.origin);
+  sendPlayback('jianpu-ensemble',true);
 };
 const stopPhrase=$('phrase-stop').onclick;
 $('phrase-stop').onclick=()=>{
   if(canLead&&sharedGuideStart!==0){
-    parent.postMessage({type:'jianpu-ensemble',playing:false,revision},location.origin);
+    sendPlayback('jianpu-ensemble',false);
   }else stopPhrase();
 };
 let sharedGuideStart=0,sharedGuideLast=0;
@@ -1058,7 +1062,7 @@ const params=new URLSearchParams(location.search);
 const roomId=params.get('room');
 const view=params.get('view');
 const controller=view==='teacher' && window.parent!==window;
-let pageIndex=-1,phase='',revision=-1,pending=false;
+let pageIndex=-1,phase='',revision=-1;
 // A path stop is shared by the class. Instruments, answers and audio stay on each iPad.
 const trail=[[5,83],[14,76],[25,70],[34,71],[47,76],[59,65],[73,70],[85,76]];
 const guides=[
@@ -1152,9 +1156,8 @@ function enterMission(){
   if(scene==='talk'&&canLead)changeBook(pageIndex,'read','lesson',position);
 }
 function returnToMap(){changeBook(pageIndex,'read','map',scene==='lesson'?guideSpot(pages[pageIndex].stop):position)}
-function nextMissionPage(){
-  if(pages[pageIndex+1])changeBook(pageIndex+1,'read');
-  else changeBook(pageIndex,'review','end',guideSpot(pages[pageIndex].stop));
+function stepPage(direction){
+  if(canLead&&scene==='lesson')parent.postMessage({type:'jianpu-step',direction},location.origin);
 }
 document.querySelector('main').style.setProperty('--map-art','url("'+$('map-art').src+'")');
 $('journey-return').onclick=returnToMap;
@@ -1352,7 +1355,7 @@ async function toggleExample(kind){
   const wasPlaying=activeExample?.kind===kind,version=playback;
   if(canLead){
     if(!wasPlaying){try{await ready()}catch{audioFailure()}}
-    if(version===playback)parent.postMessage({type:'jianpu-example',kind,playing:!wasPlaying,revision},location.origin);
+    if(version===playback)sendPlayback('jianpu-example',!wasPlaying,kind);
     return;
   }
 
@@ -1375,9 +1378,16 @@ function changeBook(page,phase,scene='lesson',spot=guideSpot(pages[page]?.stop??
   if(!canLead||page<0||page>=pages.length)return;
   parent.postMessage({type:'jianpu-move',page,phase,scene,spot,revision},location.origin);
 }
+function sendPlayback(type,playing,kind){
+  parent.postMessage({type,playing,kind,story:{page:pageIndex,phase,scene,spot:position}},location.origin);
+}
+function requestClassroomState(){
+  if(parent!==window)parent.postMessage({type:'jianpu-ready'},location.origin);
+}
 window.addEventListener('message',event=>{
   if(event.origin!==location.origin||event.source!==parent||event.data?.type!=='jianpu-state')return;
   const state=event.data;
+  if(state.revision<revision)return;
   if(view==='student'&&!(state.playing&&state.scene==='lesson'&&state.phase==='work'&&state.page>=9&&state.page<=11)){
     stopRoom();document.querySelector('main').hidden=true;return;
   }
@@ -1387,16 +1397,24 @@ window.addEventListener('message',event=>{
   // Guide updates for the current ensemble should never reload the playable keys.
   if(!samePage)updateBook(state.page,state.phase,state.revision,state.scene,state.spot);
   else revision=Math.max(revision,state.revision);
-  if(state.page===11&&state.phase==='work'&&state.scene==='lesson')showEnsembleGuide(state.ensembleAt??0);
-  if(view!=='student')syncExample(state.example);
+  if(!document.hidden){
+    if(state.page===11&&state.phase==='work'&&state.scene==='lesson')showEnsembleGuide(state.ensembleAt??0);
+    if(view!=='student')syncExample(state.example);
+  }
 });
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden){
+    stopRoom();sharedGuideLast=0;sharedExampleKey='';
+  }else requestClassroomState();
+});
+window.addEventListener('pageshow',event=>{if(event.persisted)requestClassroomState()});
 pages.forEach((p,i)=>$('page-select').add(new Option((i+1)+'　'+p.title,i)));
-$('prev-page').onclick=()=>changeBook(pageIndex-1,'read');
-$('next-page').onclick=nextMissionPage;
+$('prev-page').onclick=()=>stepPage(-1);
+$('next-page').onclick=()=>stepPage(1);
 $('page-select').onchange=e=>changeBook(Number(e.target.value),'read');
 for(const b of $('phase-buttons').children)b.onclick=()=>changeBook(pageIndex,b.dataset.phase);
 $('role-label').textContent=controller?'教師控制台':view==='student'?'箏 · 試奏':'課堂投影';
 document.querySelector('main').hidden=true;
-if(parent!==window)parent.postMessage({type:'jianpu-ready'},location.origin);
+requestClassroomState();
 </script>
 </html>

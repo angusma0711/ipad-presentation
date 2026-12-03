@@ -11,6 +11,8 @@ import './jianpu.css';
 type Story = {page:number; phase:'read'|'work'|'review'; scene:'map'|'talk'|'lesson'|'end'; spot:number; turn?:0|1};
 type Example = {kind:string; at:number};
 type Room = Story & {owner:string; practicePage?:number; ensembleAt?:number|null; example?:Example|null; playing:boolean; ended:boolean; revision:number; updated:Timestamp; created:Timestamp};
+type RoomUpdate = Partial<Story & Pick<Room,'practicePage'|'ensembleAt'|'example'|'playing'|'ended'>>;
+type TeacherAction = (current:Room) => RoomUpdate | undefined;
 const day = 86400000;
 const canPlay = (s:Story)=>s.scene==='lesson' && s.page>=9 && s.page<=11;
 function canDemonstrate(story:Story,kind:string){
@@ -23,6 +25,19 @@ function canDemonstrate(story:Story,kind:string){
 }
 const validStory = (s:Story)=>Number.isInteger(s.page)&&s.page>=0&&s.page<12&&Number.isInteger(s.spot)&&s.spot>=0&&s.spot<8&&['read','work','review'].includes(s.phase)&&['lesson','talk','end','map'].includes(s.scene)&&(s.turn===undefined||s.turn===0||(s.turn===1&&s.scene==='lesson'&&s.phase!=='work'));
 const timeOf = (stamp?:Timestamp)=>stamp?.toMillis()??0;
+const samePosition = (a:Story,b:Story)=>a.page===b.page&&a.phase===b.phase&&a.scene===b.scene&&a.spot===b.spot;
+function moveTo(current:Room,destination:Story):RoomUpdate|undefined {
+ if(current.ended||(samePosition(current,destination)&&(current.turn??0)===(destination.turn??0)))return;
+ const {page,phase,scene,spot,turn=0}=destination;
+ return {page,phase,scene,spot,turn,example:null,...(canPlay(destination)?{practicePage:page}:{})};
+}
+function stepBy(current:Room,direction:1|-1) {
+ if(current.scene!=='lesson')return;
+ const page=current.page+direction;
+ if(page<0)return;
+ if(page===12)return moveTo(current,{page:11,phase:'review',scene:'end',spot:7});
+ return moveTo(current,{page,phase:'read',scene:'lesson',spot:2*Math.floor(page/3)+1});
+}
 
 export default function JianpuPage(){
  const {room='',view='',ticket=''}=useParams();
@@ -32,9 +47,14 @@ export default function JianpuPage(){
 }
 function Classroom({room,view,ticket}:{room:string;view:string;ticket:string}){
  const [data,setData]=useState<Room|null>(null),[mine,setMine]=useState(false);
- const [confirmed,setConfirmed]=useState(false),[busy,setBusy]=useState(false),[error,setError]=useState('');
+ const [confirmed,setConfirmed]=useState(false),[busy,setBusy]=useState(false);
+ const [connectionError,setConnectionError]=useState(''),[commandError,setCommandError]=useState('');
  const [now,setNow]=useState(Date.now),[showJoin,setShowJoin]=useState(false);
- const frame=useRef<HTMLIFrameElement>(null),inFlight=useRef(false);
+ const frame=useRef<HTMLIFrameElement>(null);
+ const latest=useRef<Room|null>(null);
+ const connection=useRef({ready:false,generation:0});
+ const commands=useRef<Promise<void>>(Promise.resolve());
+ const pendingCount=useRef(0);
  const [projection,setProjection]=useState(false);
  const [deviceTicket,setDeviceTicket]=useState(()=>{try{return localStorage.getItem('jianpu-screen-'+room)||''}catch{return ''}});
  useEffect(()=>{
@@ -43,53 +63,101 @@ function Classroom({room,view,ticket}:{room:string;view:string;ticket:string}){
  const valid=/^[a-zA-Z0-9]{20}$/.test(room)&&['teacher','student','screen'].includes(view);
  const teacher=view==='teacher'&&mine;
  const expired=Boolean(data&&now>=timeOf(data.created)+day);
- const active=Boolean(data?.playing&&confirmed&&!expired);
+ const active=Boolean(data?.playing&&!expired);
  const studentUrl=appURL('/jianpu/student/'+room);
  const screenUrl=appURL('/jianpu/screen/'+room+'/'+deviceTicket);
  useEffect(()=>{
   if(!valid)return;
-  let closed=false,sequence=0,detach=()=>{};
-  function reset(){
-   const current=++sequence;detach();detach=()=>{};setConfirmed(false);
+  let sequence=0,retry=1000,retryTimer=0,hiddenAt=0,verifiedTeacher='';
+  let detach=()=>{};
+  function connected(ready:boolean) {
+   if(!ready&&connection.current.ready)connection.current.generation++;
+   connection.current.ready=ready;
+   setConfirmed(ready);
+  }
+  function reconnect(message:string,current:number) {
+   if(current!==sequence)return;
+   connected(false);setConnectionError(message);
+   retryTimer=window.setTimeout(subscribe,retry);
+   retry=Math.min(retry*2,15000);
+  }
+  function subscribe(){
+   const current=++sequence;
+   window.clearTimeout(retryTimer);
+   detach();detach=()=>{};
+   connected(false);
    if(!navigator.onLine||(view==='student'&&document.hidden))return;
    void database().then(async db=>{
-    let paired=false;
-    if(view==='teacher'){
-     paired=await joinJianpuTeacher(room,ticket).catch(()=>false);
-     if(closed||current!==sequence)return;
+    const uid=getAuth().currentUser?.uid;
+    let paired=Boolean(uid&&uid===verifiedTeacher);
+    if(view==='teacher'&&!paired){
+     paired=await joinJianpuTeacher(room,ticket).catch(error=>{
+      if(['unavailable','deadline-exceeded','aborted'].includes(error?.code))throw error;
+      return false;
+     });
+     if(current!==sequence)return;
+     if(paired&&uid)verifiedTeacher=uid;
      try { setDeviceTicket(localStorage.getItem('jianpu-screen-'+room)||''); } catch {}
     }
-    if(closed||current!==sequence)return;
+    if(current!==sequence)return;
     detach=onSnapshot(doc(db,'jianpuRooms',room),{includeMetadataChanges:true},snap=>{
-     if(closed||current!==sequence)return;
+     if(current!==sequence)return;
      if(snap.metadata.hasPendingWrites)return;
-     if(snap.metadata.fromCache){setConfirmed(false);return}
-     if(!snap.exists()){setData(null);setConfirmed(false);setError('找不到這個課堂，請重新掃描老師的 QR code。');return}
+     if(snap.metadata.fromCache||!navigator.onLine){connected(false);return}
+     if(!snap.exists()){
+      latest.current=null;setData(null);connected(false);
+      setConnectionError('找不到這個課堂，請重新掃描老師的 QR code。');return;
+     }
      const value=snap.data() as Room;
-     setData(value);setMine(value.owner===getAuth().currentUser?.uid||paired);setConfirmed(true);setNow(Date.now());setError('');
-    },()=>{setConfirmed(false);setError('無法讀取課堂，請重新連線。')});
-   }).catch(()=>{if(!closed&&current===sequence){setError('未能連接課堂，請重新載入。');setConfirmed(false)}});
+     if(latest.current&&value.revision<latest.current.revision)return;
+     latest.current=value;
+     retry=1000;setData(value);setMine(value.owner===getAuth().currentUser?.uid||paired);
+     connected(true);setNow(Date.now());setConnectionError('');
+    },()=>reconnect('未能讀取課堂，正在重新連線。',current));
+   }).catch(()=>reconnect('未能連接課堂，正在重試。',current));
   }
-  const visibility=()=>{if(view==='student')reset()};
-  reset();
+  const offline=()=>{
+   connected(false);
+   if(view==='student')subscribe();
+  };
+  const visibility=()=>{
+   if(document.hidden)hiddenAt=Date.now();
+   if(view==='student'||(!document.hidden&&(!connection.current.ready||Date.now()-hiddenAt>10000)))subscribe();
+  }
+  const restore=(event:PageTransitionEvent)=>{if(event.persisted)subscribe()};
+  subscribe();
   const tick=window.setInterval(()=>setNow(Date.now()),1000);
-  window.addEventListener('online',reset);window.addEventListener('offline',reset);document.addEventListener('visibilitychange',visibility);
-  return()=>{closed=true;sequence++;detach();clearInterval(tick);window.removeEventListener('online',reset);window.removeEventListener('offline',reset);document.removeEventListener('visibilitychange',visibility)};
+  window.addEventListener('online',subscribe);window.addEventListener('offline',offline);
+  window.addEventListener('pageshow',restore);document.addEventListener('visibilitychange',visibility);
+  return()=>{
+   sequence++;connection.current.ready=false;connection.current.generation++;
+   detach();clearInterval(tick);clearTimeout(retryTimer);
+   window.removeEventListener('online',subscribe);window.removeEventListener('offline',offline);
+   window.removeEventListener('pageshow',restore);document.removeEventListener('visibilitychange',visibility);
+  };
  },[room,valid,view,ticket]);
- const write=useCallback(async(patch:Partial<Pick<Room,'page'|'phase'|'scene'|'spot'|'turn'|'playing'|'ended'|'practicePage'|'ensembleAt'|'example'>>,revision:number)=>{
-  if(!teacher||!confirmed||expired||inFlight.current)return;
-  inFlight.current=true;setBusy(true);setError('');
-  try{
+ const write=useCallback((action:TeacherAction)=>{
+  if(!teacher||expired||!connection.current.ready)return;
+  const {generation}=connection.current;
+  const canSend=()=>connection.current.ready&&connection.current.generation===generation;
+  pendingCount.current++;setBusy(true);setCommandError('');
+  // Subsequent taps use the last committed slide, even before its snapshot reaches the iPad.
+  commands.current=commands.current.then(async()=>{
+   if(!canSend())return;
    const db=await database(),ref=doc(db,'jianpuRooms',room);
    await runTransaction(db,async tx=>{
-    const snap=await tx.get(ref),old=snap.data() as Room|undefined;
-    if(!old||old.revision!==revision)throw Error('stale');
-    tx.update(ref,{...patch,revision:revision+1,updated:serverTimestamp()});
+    const snap=await tx.get(ref),current=snap.data() as Room|undefined;
+    if(!canSend()||!current)return;
+    const next=action(current);
+    if(next)tx.update(ref,{...next,revision:current.revision+1,updated:serverTimestamp()});
    });
-  }catch{setError('未能同步這個操作。請查看學生鎖定狀態後再試。')}
-  finally{inFlight.current=false;setBusy(false)}
- },[teacher,confirmed,expired,room]);
- const latest=useRef(data);latest.current=data;
+  }).catch(()=>{
+   if(canSend())setCommandError('這個操作未能同步。請再試一次。');
+  }).finally(()=>{
+   pendingCount.current--;
+   if(!pendingCount.current)setBusy(false);
+  });
+ },[teacher,expired,room]);
  const send=useCallback(()=>{
   const state=latest.current;
   if(!state)return;
@@ -102,37 +170,43 @@ function Classroom({room,view,ticket}:{room:string;view:string;ticket:string}){
   function message(e:MessageEvent){
    if(e.origin!==location.origin||e.source!==frame.current?.contentWindow)return;
    const msg=e.data;if(msg?.type==='jianpu-ready'){send();return}
-   const state=latest.current;
-   if(msg?.type==='jianpu-example'&&teacher&&state&&!state.ended&&typeof msg.playing==='boolean'&&canDemonstrate(state,msg.kind)){
-    void write(msg.playing?{example:{kind:msg.kind,at:Date.now()+1500},ensembleAt:null}:{example:null},msg.revision);
-   }
-   if(msg?.type==='jianpu-ensemble'&&teacher&&typeof msg.playing==='boolean'){
-    if(state&&state.page===11&&state.phase==='work'&&state.scene==='lesson'&&!state.ended){
-     void write({ensembleAt:msg.playing?Date.now()+2000:null,example:null},msg.revision);
-    }
-   }
-   if(msg?.type==='jianpu-move'&&validStory(msg)&&teacher&&!latest.current?.ended){
-    void write({page:msg.page,spot:msg.spot,phase:msg.phase,scene:msg.scene,turn:msg.turn??0,example:null,...(canPlay(msg)?{practicePage:msg.page}:{})},msg.revision);
+   if(!teacher)return;
+   if(msg?.type==='jianpu-move'&&validStory(msg))write(current=>moveTo(current,msg));
+   if(msg?.type==='jianpu-step'&&(msg.direction===1||msg.direction===-1))write(current=>stepBy(current,msg.direction));
+   if((msg?.type==='jianpu-example'||msg?.type==='jianpu-ensemble')&&typeof msg.playing==='boolean'){
+    const visible=msg.story??(latest.current?.revision===msg.revision?latest.current:null);
+    if(!visible||!validStory(visible))return;
+    write(current=>{
+     if(current.ended||!samePosition(current,visible))return;
+     if(msg.type==='jianpu-example'&&canDemonstrate(current,msg.kind)){
+      return msg.playing?{example:{kind:msg.kind,at:Date.now()+1500},ensembleAt:null}:{example:null};
+     }
+     if(msg.type==='jianpu-ensemble'&&current.page===11&&current.phase==='work'&&current.scene==='lesson'){
+      return {ensembleAt:msg.playing?Date.now()+2000:null,example:null};
+     }
+    });
    }
   }
   window.addEventListener('message',message);return()=>window.removeEventListener('message',message);
  },[send,teacher,write]);
- useEffect(()=>{send()},[data?.revision,send]);
+ useEffect(()=>{send()},[data?.revision,confirmed,send]);
  const note=(title:string,detail:string)=><main className="jp-wait"><div><small>小五音樂 · 古譜尋聲</small><h1>{title}</h1><p>{detail}</p></div></main>;
  if(!valid)return note('課堂連結無效','請重新掃描課堂 QR code。');
  if(view==='screen'&&!projection)return note('請使用專用投影連結','老師可在控制頁開啟投影。');
  if(expired)return note('課堂連結已到期','請向老師取得新的課堂連結。');
- if(!confirmed||!data)return note('正在連接課堂',error||'正在取得老師最新的課堂設定。');
+ if(!data)return note('正在連接課堂',connectionError||'正在取得老師最新的課堂設定。');
  if(view==='teacher'&&!mine)return note('教師控制頁','請掃描建立課堂頁上的教師 QR code。已配對的教師 iPad 可直接開啟控制頁。');
  if(view==='screen'&&data.ended)return note('故事已結束','謝謝各位小樂師。');
- if(view==='student'&&!active)return note('箏鍵已鎖定','請放下 iPad，望向老師。開放試奏時，箏鍵會自動出現。');
+ if(view==='student'&&(!confirmed||!active))return note('箏鍵已鎖定','請放下 iPad，望向老師。開放試奏時，箏鍵會自動出現。');
  return <div className="jp-shell">
  {teacher&&<header className="jp-bar"><strong>古譜尋聲</strong><span role="status">{active?'學生正在試奏':'學生箏鍵已鎖定'}</span>
- <button className="primary" disabled={busy} onClick={()=>void write(active?{playing:false}:{playing:true,practicePage:canPlay(data)?data.page:data.practicePage??11},data.revision)}>{active?'鎖定學生 iPad':'開放學生試奏'}</button>
+ <button className="primary" disabled={busy||!confirmed} onClick={()=>write(current=>active?{playing:false}:{playing:true,practicePage:canPlay(current)?current.page:current.practicePage??11})}>{active?'鎖定學生 iPad':'開放學生試奏'}</button>
  <button onClick={()=>setShowJoin(!showJoin)} aria-expanded={showJoin}>學生加入</button>{deviceTicket&&<a href={screenUrl} target="_blank" rel="noreferrer">開啟投影</a>}
- <button disabled={busy||data.ended} onClick={()=>{if(window.confirm('結束故事投影？學生箏鍵維持目前狀態。'))void write({ended:true},data.revision)}}>結束故事</button></header>}
+ <button disabled={busy||!confirmed||data.ended} onClick={()=>{if(window.confirm('結束故事投影？學生箏鍵維持目前狀態。'))write(current=>current.ended?undefined:{ended:true})}}>結束故事</button></header>}
  {teacher&&showJoin&&<aside className="jp-join"><QRCodeSVG value={studentUrl} size={158} marginSize={3}/><div><strong>學生用 iPad 掃描加入</strong><p><a href={studentUrl} target="_blank" rel="noreferrer">學生連結</a></p>{deviceTicket&&<p><a href={screenUrl} target="_blank" rel="noreferrer">投影連結</a> · 可複製到課室電腦</p>}</div></aside>}
- {teacher&&error&&<p role="alert">{error}</p>}
- {teacher&&data.ended?note('故事已結束','你仍可在上方開放或鎖定學生箏鍵。'):<iframe ref={frame} title={view==='student'?'箏的試奏鍵盤':'古譜尋聲課堂'} onLoad={send} src={assetURL('/media/p5-jianpu/lesson.html')+'?view='+view+'&room='+room}/>}
+ {(!confirmed||teacher&&commandError)&&<p className="jp-connection" role="status">
+  {!confirmed?(teacher?'教師連線中斷，正在重新連線。':'投影重新連線中，保留目前頁面。'):commandError}
+ </p>}
+ {teacher&&data.ended?note('故事已結束','你仍可在上方開放或鎖定學生箏鍵。'):<iframe ref={frame} title={view==='student'?'箏的試奏鍵盤':'古譜尋聲課堂'} onLoad={send} src={assetURL('/media/p5-jianpu/lesson.html')+'?view='+view+'&room='+room+'&v=2'}/>}
  </div>;
 }
