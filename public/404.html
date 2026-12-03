@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>開啟 I-board</title>
+  <script>
+    const base = '/ipad-presentation/';
+    if (location.pathname.startsWith(base)) {
+      const route = location.pathname.slice(base.length).replace(/\/$/, '');
+      const knownPage = /^(start|jianpu|preview\/[^/]+|present\/[^/]+|control\/[^/]+|jianpu\/(screen|student|teacher)\/[^/]+(\/[^/]+)?)$/;
+      if (knownPage.test(route)) {
+        const destination = new URL(base, location.origin);
+        destination.hash = '/' + route + location.search;
+        location.replace(destination.href);
+      }
+    }
+  </script>
+</head>
+<body style="margin:2rem;background:#f4f7f8;color:#172f3c;font:1rem/1.6 system-ui,sans-serif">
+  <main>
+    <h1>這個 I-board 連結無法開啟</h1>
+    <p><a href="/ipad-presentation/#/start">返回 I-board 首頁</a></p>
+  </main>
+</body>
+</html>

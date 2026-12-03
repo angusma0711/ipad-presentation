@@ -1,1 +1,46 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><title>課堂簡報遙控器</title></head><body><div id="root"></div><script type="module" src="/src/main.tsx"></script></body></html>
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>課堂簡報遙控器</title>
+  <style>
+    #launch-recovery{position:fixed;inset:0;z-index:1000;padding:2rem;background:#f4f7f8;color:#172f3c;font:1rem/1.6 system-ui,sans-serif}
+    #launch-recovery button{padding:.6rem 1rem;font:inherit}
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <section id="launch-recovery" hidden role="alert">
+    <h1>I-board 網頁載入失敗</h1>
+    <button type="button" id="reload-iboard">重新載入 I-board</button>
+  </section>
+  <script>
+    (() => {
+      const retryKey = 'iboard-retry';
+      const recovery = document.getElementById('launch-recovery');
+      let refreshing = false;
+      function freshPage() {
+        if (refreshing) return;
+        refreshing = true;
+        const target = new URL(location.href);
+        target.searchParams.set(retryKey, Date.now().toString());
+        location.replace(target.href);
+      }
+      function recover() {
+        if (!navigator.onLine || new URL(location.href).searchParams.has(retryKey)) {
+          recovery.hidden = false;
+        } else {
+          freshPage();
+        }
+      }
+      window.addEventListener('vite:preloadError', recover);
+      window.addEventListener('error', event => {
+        if (event.target instanceof HTMLScriptElement && event.target.type === 'module') recover();
+      }, true);
+      document.getElementById('reload-iboard').addEventListener('click', freshPage);
+    })();
+  </script>
+  <script type="module" src="/src/main.tsx"></script>
+</body>
+</html>
