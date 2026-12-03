@@ -1131,12 +1131,10 @@ function travel(spot){
 }
 function speak(){
   if(scene!=='map'||position%2!==1||!canLead)return;
-  const area=(position-1)/2;
-  const i=pages[pageIndex].stop===area?pageIndex:pages.findIndex(p=>p.stop===area);
-  changeBook(i,'read','talk',position);
+  parent.postMessage({type:'jianpu-checkpoint',action:'speak'},location.origin);
 }
 function enterMission(){
-  if(scene==='talk'&&canLead)changeBook(pageIndex,'read','lesson',position);
+  if(scene==='talk'&&canLead)parent.postMessage({type:'jianpu-checkpoint',action:'enter'},location.origin);
 }
 function returnToMap(){changeBook(pageIndex,'read','map',scene==='lesson'?guideSpot(pages[pageIndex].stop):position)}
 function stepPage(direction){

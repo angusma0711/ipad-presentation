@@ -40,6 +40,16 @@ function stepBy(current:Room,direction:1|-1) {
  if(page===12)return moveTo(current,{page:11,phase:'review',scene:'end',spot:7});
  return moveTo(current,readingPage(page));
 }
+function openCheckpoint(current:Room,action:'speak'|'enter') {
+ if(action==='enter'){
+  if(current.scene==='talk')return moveTo(current,readingPage(current.page));
+  return;
+ }
+ if(current.scene!=='map'||current.spot%2!==1)return;
+ const checkpoint=(current.spot-1)/2;
+ const page=Math.floor(current.page/3)===checkpoint?current.page:checkpoint*3;
+ return moveTo(current,{...readingPage(page),scene:'talk'});
+}
 
 export default function JianpuPage(){
  const {room='',view='',ticket=''}=useParams();
@@ -199,6 +209,7 @@ function Classroom({room,view,ticket}:{room:string;view:string;ticket:string}){
    if(msg?.type==='jianpu-close-menu'&&menu.current?.open)menu.current.open=false;
    if(msg?.type==='jianpu-move'&&validStory(msg))write(current=>moveTo(current,msg));
    if(msg?.type==='jianpu-step'&&(msg.direction===1||msg.direction===-1))write(current=>stepBy(current,msg.direction));
+   if(msg?.type==='jianpu-checkpoint'&&(msg.action==='speak'||msg.action==='enter'))write(current=>openCheckpoint(current,msg.action));
    if((msg?.type==='jianpu-example'||msg?.type==='jianpu-ensemble')&&typeof msg.playing==='boolean'){
     const visible=msg.story??(latest.current?.revision===msg.revision?latest.current:null);
     if(!visible||!validStory(visible))return;
@@ -268,6 +279,6 @@ function Classroom({room,view,ticket}:{room:string;view:string;ticket:string}){
  {(!confirmed||teacher&&commandError)&&<p className="jp-connection" role="status">
   {!confirmed?'投影重新連線中，保留目前頁面。':commandError}
  </p>}
- {teacher&&data.ended?note('故事已結束','你仍可在教師選單開放或鎖定學生箏鍵。'):<iframe ref={frame} title={view==='student'?'箏的試奏鍵盤':'古譜尋聲課堂'} onLoad={send} src={assetURL('/media/p5-jianpu/lesson.html')+'?view='+(teacher?'presenter':view)+'&room='+room+'&v=4'}/>}
+ {teacher&&data.ended?note('故事已結束','你仍可在教師選單開放或鎖定學生箏鍵。'):<iframe ref={frame} title={view==='student'?'箏的試奏鍵盤':'古譜尋聲課堂'} onLoad={send} src={assetURL('/media/p5-jianpu/lesson.html')+'?view='+(teacher?'presenter':view)+'&room='+room+'&v=5'}/>}
  </div>;
 }
