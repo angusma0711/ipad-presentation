@@ -26,6 +26,8 @@ function canDemonstrate(story:Story,kind:string){
 const validStory = (s:Story)=>Number.isInteger(s.page)&&s.page>=0&&s.page<12&&Number.isInteger(s.spot)&&s.spot>=0&&s.spot<8&&['read','work','review'].includes(s.phase)&&['lesson','talk','end','map'].includes(s.scene)&&(s.turn===undefined||s.turn===0||(s.turn===1&&s.scene==='lesson'&&s.phase!=='work'));
 const timeOf = (stamp?:Timestamp)=>stamp?.toMillis()??0;
 const samePosition = (a:Story,b:Story)=>a.page===b.page&&a.phase===b.phase&&a.scene===b.scene&&a.spot===b.spot;
+const readingPage = (page:number):Story=>({page,phase:'read',scene:'lesson',spot:2*Math.floor(page/3)+1});
+const teachingPhases = [['read','講解'],['work','課堂練習'],['review','一起核對']] as const;
 function moveTo(current:Room,destination:Story):RoomUpdate|undefined {
  if(current.ended||(samePosition(current,destination)&&(current.turn??0)===(destination.turn??0)))return;
  const {page,phase,scene,spot,turn=0}=destination;
@@ -36,36 +38,54 @@ function stepBy(current:Room,direction:1|-1) {
  const page=current.page+direction;
  if(page<0)return;
  if(page===12)return moveTo(current,{page:11,phase:'review',scene:'end',spot:7});
- return moveTo(current,{page,phase:'read',scene:'lesson',spot:2*Math.floor(page/3)+1});
+ return moveTo(current,readingPage(page));
 }
 
 export default function JianpuPage(){
  const {room='',view='',ticket=''}=useParams();
  if(!room)return <Navigate to={'/start?lesson='+jianpuId} replace/>;
+ if(view==='teacher')return <LegacyProjection room={room} ticket={ticket}/>;
  // Remount when opening another link so no previous room's state is ever displayed.
  return <Classroom key={room+'/'+view+'/'+ticket} room={room} view={view} ticket={ticket}/>;
+}
+function LegacyProjection({room,ticket}:{room:string;ticket:string}) {
+ const [screen,setScreen]=useState('');
+ const [unavailable,setUnavailable]=useState(false);
+ useEffect(()=>{
+  let stopped=false;
+  void (ticket?joinJianpuTeacher(room,ticket):Promise.resolve(true)).then(paired=>{
+   const link=paired?localStorage.getItem('jianpu-screen-'+room):null;
+   if(!stopped&&link)setScreen('/jianpu/screen/'+room+'/'+link);
+   else if(!stopped)setUnavailable(true);
+  }).catch(()=>{if(!stopped)setUnavailable(true)});
+  return()=>{stopped=true};
+ },[room,ticket]);
+ if(screen)return <Navigate to={screen} replace/>;
+ return <main className="jp-wait"><div><h1>{unavailable?'請從投影電腦開啟課堂':'正在開啟投影'}</h1>
+  {unavailable&&<a href={appURL('/start?lesson='+jianpuId)}>返回 I-board</a>}
+ </div></main>;
 }
 function Classroom({room,view,ticket}:{room:string;view:string;ticket:string}){
  const [data,setData]=useState<Room|null>(null),[mine,setMine]=useState(false);
  const [confirmed,setConfirmed]=useState(false),[busy,setBusy]=useState(false);
  const [connectionError,setConnectionError]=useState(''),[commandError,setCommandError]=useState('');
  const [now,setNow]=useState(Date.now),[showJoin,setShowJoin]=useState(false);
+ const [pageTitles,setPageTitles]=useState<string[]>([]);
  const frame=useRef<HTMLIFrameElement>(null);
+ const menu=useRef<HTMLDetailsElement>(null);
  const latest=useRef<Room|null>(null);
  const connection=useRef({ready:false,generation:0});
  const commands=useRef<Promise<void>>(Promise.resolve());
  const pendingCount=useRef(0);
  const [projection,setProjection]=useState(false);
- const [deviceTicket,setDeviceTicket]=useState(()=>{try{return localStorage.getItem('jianpu-screen-'+room)||''}catch{return ''}});
  useEffect(()=>{
   if(view==='screen'&&/^[0-9a-f]{40}$/.test(ticket))void jianpuRoomFor(ticket).then(id=>setProjection(id===room));
  },[room,view,ticket]);
- const valid=/^[a-zA-Z0-9]{20}$/.test(room)&&['teacher','student','screen'].includes(view);
- const teacher=view==='teacher'&&mine;
+ const valid=/^[a-zA-Z0-9]{20}$/.test(room)&&['student','screen'].includes(view);
+ const teacher=view==='screen'&&projection&&mine;
  const expired=Boolean(data&&now>=timeOf(data.created)+day);
  const active=Boolean(data?.playing&&!expired);
  const studentUrl=appURL('/jianpu/student/'+room);
- const screenUrl=appURL('/jianpu/screen/'+room+'/'+deviceTicket);
  useEffect(()=>{
   if(!valid)return;
   let sequence=0,retry=1000,retryTimer=0,hiddenAt=0,verifiedTeacher='';
@@ -90,14 +110,15 @@ function Classroom({room,view,ticket}:{room:string;view:string;ticket:string}){
    void database().then(async db=>{
     const uid=getAuth().currentUser?.uid;
     let paired=Boolean(uid&&uid===verifiedTeacher);
-    if(view==='teacher'&&!paired){
-     paired=await joinJianpuTeacher(room,ticket).catch(error=>{
+    let usedOldTeacherLink=false;
+    try { usedOldTeacherLink=view==='screen'&&localStorage.getItem('jianpu-screen-'+room)===ticket; } catch {}
+    if(usedOldTeacherLink&&!paired){
+     paired=await joinJianpuTeacher(room,'').catch(error=>{
       if(['unavailable','deadline-exceeded','aborted'].includes(error?.code))throw error;
       return false;
      });
      if(current!==sequence)return;
      if(paired&&uid)verifiedTeacher=uid;
-     try { setDeviceTicket(localStorage.getItem('jianpu-screen-'+room)||''); } catch {}
     }
     if(current!==sequence)return;
     detach=onSnapshot(doc(db,'jianpuRooms',room),{includeMetadataChanges:true},snap=>{
@@ -141,7 +162,7 @@ function Classroom({room,view,ticket}:{room:string;view:string;ticket:string}){
   const {generation}=connection.current;
   const canSend=()=>connection.current.ready&&connection.current.generation===generation;
   pendingCount.current++;setBusy(true);setCommandError('');
-  // Subsequent taps use the last committed slide, even before its snapshot reaches the iPad.
+  // Subsequent taps use the last committed slide even if its snapshot is still on the way.
   commands.current=commands.current.then(async()=>{
    if(!canSend())return;
    const db=await database(),ref=doc(db,'jianpuRooms',room);
@@ -169,8 +190,13 @@ function Classroom({room,view,ticket}:{room:string;view:string;ticket:string}){
  useEffect(()=>{
   function message(e:MessageEvent){
    if(e.origin!==location.origin||e.source!==frame.current?.contentWindow)return;
-   const msg=e.data;if(msg?.type==='jianpu-ready'){send();return}
+   const msg=e.data;
+   if(msg?.type==='jianpu-ready'){
+    if(teacher&&Array.isArray(msg.titles)&&msg.titles.length===12&&msg.titles.every((title:unknown)=>typeof title==='string'))setPageTitles(msg.titles);
+    send();return;
+   }
    if(!teacher)return;
+   if(msg?.type==='jianpu-close-menu'&&menu.current?.open)menu.current.open=false;
    if(msg?.type==='jianpu-move'&&validStory(msg))write(current=>moveTo(current,msg));
    if(msg?.type==='jianpu-step'&&(msg.direction===1||msg.direction===-1))write(current=>stepBy(current,msg.direction));
    if((msg?.type==='jianpu-example'||msg?.type==='jianpu-ensemble')&&typeof msg.playing==='boolean'){
@@ -192,21 +218,56 @@ function Classroom({room,view,ticket}:{room:string;view:string;ticket:string}){
  useEffect(()=>{send()},[data?.revision,confirmed,send]);
  const note=(title:string,detail:string)=><main className="jp-wait"><div><small>小五音樂 · 古譜尋聲</small><h1>{title}</h1><p>{detail}</p></div></main>;
  if(!valid)return note('課堂連結無效','請重新掃描課堂 QR code。');
- if(view==='screen'&&!projection)return note('請使用專用投影連結','老師可在控制頁開啟投影。');
+ if(view==='screen'&&!projection)return note('請使用專用投影連結','在投影電腦的 I-board 開啟課堂。');
  if(expired)return note('課堂連結已到期','請向老師取得新的課堂連結。');
  if(!data)return note('正在連接課堂',connectionError||'正在取得老師最新的課堂設定。');
- if(view==='teacher'&&!mine)return note('教師控制頁','請掃描建立課堂頁上的教師 QR code。已配對的教師 iPad 可直接開啟控制頁。');
- if(view==='screen'&&data.ended)return note('故事已結束','謝謝各位小樂師。');
+ if(view==='screen'&&!teacher&&data.ended)return note('故事已結束','謝謝各位小樂師。');
  if(view==='student'&&(!confirmed||!active))return note('箏鍵已鎖定','請放下 iPad，望向老師。開放試奏時，箏鍵會自動出現。');
  return <div className="jp-shell">
- {teacher&&<header className="jp-bar"><strong>古譜尋聲</strong><span role="status">{active?'學生正在試奏':'學生箏鍵已鎖定'}</span>
- <button className="primary" disabled={busy||!confirmed} onClick={()=>write(current=>active?{playing:false}:{playing:true,practicePage:canPlay(current)?current.page:current.practicePage??11})}>{active?'鎖定學生 iPad':'開放學生試奏'}</button>
- <button onClick={()=>setShowJoin(!showJoin)} aria-expanded={showJoin}>學生加入</button>{deviceTicket&&<a href={screenUrl} target="_blank" rel="noreferrer">開啟投影</a>}
- <button disabled={busy||!confirmed||data.ended} onClick={()=>{if(window.confirm('結束故事投影？學生箏鍵維持目前狀態。'))write(current=>current.ended?undefined:{ended:true})}}>結束故事</button></header>}
- {teacher&&showJoin&&<aside className="jp-join"><QRCodeSVG value={studentUrl} size={158} marginSize={3}/><div><strong>學生用 iPad 掃描加入</strong><p><a href={studentUrl} target="_blank" rel="noreferrer">學生連結</a></p>{deviceTicket&&<p><a href={screenUrl} target="_blank" rel="noreferrer">投影連結</a> · 可複製到課室電腦</p>}</div></aside>}
+ {teacher&&<details ref={menu} className="jp-menu" onKeyDown={event=>{
+  if(event.key==='Escape'&&menu.current?.open){
+   menu.current.open=false;menu.current.querySelector('summary')?.focus();
+  }
+ }}>
+  <summary>教師選單</summary>
+  <div className="jp-menu-panel">
+   {!data.ended&&<>
+    <label>教材頁
+     <select value={data.scene==='lesson'?data.page:''} disabled={!confirmed||!pageTitles.length} onChange={event=>{
+      const page=Number(event.currentTarget.value);
+      write(current=>moveTo(current,readingPage(page)));
+     }}>
+      <option value="" disabled>選擇教材頁</option>
+      {pageTitles.map((title,index)=><option key={index} value={index}>{index+1}　{title}</option>)}
+     </select>
+    </label>
+    {data.scene==='lesson'&&<>
+     <div className="jp-menu-row">
+      <button type="button" disabled={!confirmed} onClick={()=>write(current=>moveTo(current,{...readingPage(current.page),scene:'map'}))}>地圖</button>
+      <button type="button" disabled={!confirmed||data.page===0} onClick={()=>write(current=>stepBy(current,-1))}>上一頁</button>
+      <button type="button" disabled={!confirmed} onClick={()=>write(current=>stepBy(current,1))}>{data.page===11?'完成旅程':'下一頁'}</button>
+     </div>
+     <div className="jp-menu-row" aria-label="教學模式" role="group">
+      {teachingPhases.map(([phase,label])=><button key={phase} type="button" disabled={!confirmed} aria-pressed={data.phase===phase}
+       onClick={()=>write(current=>current.scene==='lesson'?moveTo(current,{...readingPage(current.page),phase}):undefined)}>{label}</button>)}
+     </div>
+    </>}
+   </>}
+   <p className="jp-menu-status" role="status">{active?'學生箏鍵已開放':'學生箏鍵已鎖定'}</p>
+   <div className="jp-menu-row">
+    <button type="button" className="primary" disabled={busy||!confirmed} onClick={()=>write(current=>active?{playing:false}:{playing:true,practicePage:canPlay(current)?current.page:current.practicePage??11})}>{active?'鎖定學生 iPad':'開放學生試奏'}</button>
+    <button type="button" onClick={()=>setShowJoin(!showJoin)} aria-expanded={showJoin}>學生 QR code</button>
+   </div>
+   {showJoin&&<div className="jp-join"><QRCodeSVG value={studentUrl} title="學生 iPad QR code" size={160} marginSize={3}/>
+    <a href={studentUrl} target="_blank" rel="noreferrer">開啟學生試奏頁</a></div>}
+   {!data.ended&&<button type="button" className="jp-end" disabled={busy||!confirmed} onClick={()=>{
+    if(window.confirm('結束故事投影？學生箏鍵維持目前狀態。'))write(current=>current.ended?undefined:{ended:true});
+   }}>結束故事</button>}
+  </div>
+ </details>}
  {(!confirmed||teacher&&commandError)&&<p className="jp-connection" role="status">
-  {!confirmed?(teacher?'教師連線中斷，正在重新連線。':'投影重新連線中，保留目前頁面。'):commandError}
+  {!confirmed?'投影重新連線中，保留目前頁面。':commandError}
  </p>}
- {teacher&&data.ended?note('故事已結束','你仍可在上方開放或鎖定學生箏鍵。'):<iframe ref={frame} title={view==='student'?'箏的試奏鍵盤':'古譜尋聲課堂'} onLoad={send} src={assetURL('/media/p5-jianpu/lesson.html')+'?view='+view+'&room='+room+'&v=2'}/>}
+ {teacher&&data.ended?note('故事已結束','你仍可在教師選單開放或鎖定學生箏鍵。'):<iframe ref={frame} title={view==='student'?'箏的試奏鍵盤':'古譜尋聲課堂'} onLoad={send} src={assetURL('/media/p5-jianpu/lesson.html')+'?view='+(teacher?'presenter':view)+'&room='+room+'&v=3'}/>}
  </div>;
 }

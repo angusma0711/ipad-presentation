@@ -1,6 +1,19 @@
 .jp-shell{position:relative;display:flex;flex-direction:column;height:100vh;height:100dvh;background:#f8f2e4;color:#26483d}
 .jp-shell iframe{border:0;min-height:0;flex:1;width:100%;background:#faf5e9}
-.jp-bar,.jp-join{display:flex;align-items:center;flex-wrap:wrap;gap:10px 15px;padding:8px 16px;border-bottom:1px solid #c7bca6;background:#faf5e9}
-.jp-bar button{min-height:42px;padding:6px 12px}.jp-bar strong,.jp-join strong{font-family:"Songti TC",serif}.jp-bar span{font-size:.88rem}.jp-bar .primary{background:#285744;color:white}.jp-bar a,.jp-join a{color:#285744}
+.jp-menu{position:absolute;z-index:3;top:7px;right:12px;width:min(340px,calc(100% - 24px));pointer-events:none}
+.jp-menu summary{width:max-content;margin-left:auto;min-height:34px;display:flex;align-items:center;gap:.55em;padding:4px 10px;border:1px solid #c5bc9f;border-radius:5px;background:#203d34;color:#fff6df;font-size:.9rem;font-weight:700;cursor:pointer;pointer-events:auto}
+.jp-menu summary::before{content:'▾';font-size:.85em}
+.jp-menu[open] summary::before{content:'▴'}
+.jp-menu-panel{display:grid;gap:10px;max-height:calc(100dvh - 62px);overflow:auto;margin-top:6px;padding:14px;border:1px solid #b6aa8e;border-radius:9px;background:#fffaee;box-shadow:0 10px 26px #14282140;pointer-events:auto}
+.jp-menu-panel label{display:grid;gap:4px;font-size:.9rem;font-weight:700}
+.jp-menu-panel select{width:100%;min-height:42px;border:1px solid #a8b6a6;border-radius:5px;background:#fffefa;color:#26483d;font:inherit}
+.jp-menu-row{display:flex;gap:6px;flex-wrap:wrap}
+.jp-menu-panel button{min-height:42px;padding:5px 9px;font-size:.9rem}
+.jp-menu-panel :is(.primary,[aria-pressed="true"]){background:#285744;color:white;border-color:#285744}
+.jp-menu-status{margin:4px 0 0;font-size:.86rem;font-weight:700}
+.jp-menu-panel .jp-end{justify-self:start}
+.jp-join{display:grid;justify-items:center;gap:6px;padding:8px;border-radius:5px;background:#fff}
+.jp-join a{color:#285744}
 .jp-connection{position:absolute;z-index:2;top:8px;right:12px;max-width:calc(100% - 24px);margin:0;padding:5px 10px;border:1px solid #b08e4b;border-radius:5px;background:#fff2ce;color:#593719;font-size:.88rem;pointer-events:none}
+.jp-menu ~ .jp-connection{top:48px}
 .jp-wait{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:1.5rem;background:#f4efdf;color:#284d40;text-align:center}.jp-wait h1{font:700 clamp(2.3rem,6vw,4rem)/1.3 "Songti TC",serif;margin:.4em 0}.jp-wait p{font-size:1.1rem;line-height:1.7}

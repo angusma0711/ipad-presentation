@@ -1,5 +1,5 @@
 import { getAuth } from 'firebase/auth';
-import { doc, getDocFromServer, runTransaction, serverTimestamp, writeBatch } from 'firebase/firestore';
+import { doc, getDocFromServer, runTransaction, serverTimestamp, setDoc } from 'firebase/firestore';
 import { database } from './firebase';
 
 export const jianpuId = 'p5-jianpu-rpg';
@@ -18,21 +18,15 @@ export async function jianpuRoomFor(ticket: string) {
 
 export async function createJianpuSession() {
     const db = await database();
-    const teacherTicket = newTicket();
     const screenTicket = newTicket();
     const room = await jianpuRoomFor(screenTicket);
-    const batch = writeBatch(db);
-    batch.set(doc(db, 'jianpuRooms', room), {
+    await setDoc(doc(db, 'jianpuRooms', room), {
         owner: getAuth().currentUser!.uid,
         page: 0, phase: 'read', scene: 'map', spot: 0,
         playing: false, ended: false, revision: 0,
         created: serverTimestamp(), updated: serverTimestamp(),
     });
-    batch.set(doc(db, 'jianpuTeacherLinks', teacherTicket), { room, screenTicket });
-    await batch.commit();
-    // Keep the projection link available when the creator opens the teacher page on this device.
-    try { localStorage.setItem('jianpu-screen-' + room, screenTicket); } catch {}
-    return { room, teacherTicket, screenTicket };
+    return { room, screenTicket };
 }
 
 export async function joinJianpuTeacher(room: string, ticket: string) {

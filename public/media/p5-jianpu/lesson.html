@@ -40,10 +40,7 @@ nav button{flex:1}nav button:last-child{flex:0 1 auto;margin-left:auto}
 .lesson-end{justify-content:flex-end;margin-top:12px}.pattern-title button{font-size:15px}.notes button{font-size:18px}.notes button small{font-size:14px}
 @media(max-width:670px){.pitch-layout{grid-template-columns:1fr;gap:12px}.pitch-paper{display:flex;align-items:center;justify-content:space-evenly}.pitch-paper>button{margin:0}.pitch-task h3{margin:.3em 0 .5em}.controls{gap:6px}.controls button{padding:8px 11px}nav button:last-child{margin-left:0}}
 @media(max-width:520px){.performance-keys{grid-template-columns:repeat(4,minmax(0,1fr))}.performance-keys .pad{height:62px}.mast{font-size:12px}.lesson-head{margin-bottom:10px}.beat-cell{padding:5px 1px}}
-.book-controls{padding:14px clamp(12px,2vw,22px);margin:12px 0;background:#f8f8ef;border:1px solid #c3cbb8;border-radius:5px}
-.book-tools,.turn,.phase-buttons,.page-line{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.book-tools{justify-content:space-between}.book-tools label{font-weight:700;font-size:15px}.book-tools select{font:inherit;color:var(--ink);max-width:100%;padding:7px 9px;border:1px solid #a9b8a5;border-radius:4px;background:#fffdf7;min-height:44px}
-.book-controls button{font-size:15px;min-height:44px}.phase-buttons{margin-top:8px}.book-controls summary{cursor:pointer;color:var(--jade);padding-top:10px;width:fit-content}.book-controls details p{margin:.5em 0 .1em}.book-controls details a{overflow-wrap:anywhere;color:var(--jade)}
+.page-line{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 #connection{font-size:14px;color:var(--rust);margin:10px 0}#connection:empty{display:none}.page-line{justify-content:space-between;font-size:14px;font-weight:650;letter-spacing:.04em;color:#4d6253;margin:12px 0 6px}
 .worked-example{padding:16px 12px;background:#eaf0e2;border:1px solid #c7d2bc;text-align:center}.worked-example>button{margin-top:14px}
 #book-example{display:flex;justify-content:center;gap:clamp(5px,1.2vw,14px);flex-wrap:wrap}
@@ -51,7 +48,6 @@ nav button{flex:1}nav button:last-child{flex:0 1 auto;margin-left:auto}
 .solution{border-left:4px solid var(--jade);padding:15px 20px;background:#e5eddf;margin:10px 0}.solution h2{font-size:23px}.solution p{margin:5px 0}.solution button{margin-top:8px}.foot .source-details{margin-top:10px}
 nav[aria-label="活動"],#pitch-next,#pitch-compare,#rhythm-change,#phrase-change,.lesson-end,.lesson .reference{display:none}
 .feedback:empty{display:none}#book-example>.beat-score{width:100%;margin:0}.performance-keys[hidden]{display:none!important}
-@media(max-width:670px){.book-tools{gap:6px}.book-controls{padding:12px}.phase-buttons button,.turn button{padding:6px 10px}}
 .review-pitch{font-size:32px}.solution button{min-height:44px}
 
 .history-grid{display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:clamp(16px,2.7vw,34px)}.hist-exhibit{min-width:0}.hist-exhibit figure{margin:0}.qin-scene{width:100%;display:block;border-radius:3px}.hist-exhibit figcaption{margin:5px 0 0;color:#51625a;font-size:13px;line-height:1.5}
@@ -82,7 +78,7 @@ button.map-pin:disabled{opacity:1;cursor:default}.map-pin img{display:block;min-
 .map-actions{flex-wrap:wrap;justify-content:flex-end}
 .map-actions button{min-height:46px;white-space:nowrap}
 .walk-keys button{font-size:22px;padding:4px 12px;background:#f1ead6;border-color:#bcb291}
-.map-actions .primary,.book-controls .turn .primary{background:#275142;color:white}
+.map-actions .primary{background:#275142;color:white}
 @media(max-width:720px){
  .map-console{flex-wrap:wrap}
  .map-pin span{padding:1px 5px}
@@ -97,11 +93,9 @@ button.map-pin:disabled{opacity:1;cursor:default}.map-pin img{display:block;min-
 
 .map-console{min-height:113px}.speaker-icon{width:62px;height:66px;flex:none;border:1px solid #b5aa88;border-radius:48% 48% 8px 8px;overflow:hidden;background:#e7dec2;position:relative}
 .speaker-icon img{position:absolute;height:190%;width:auto;max-width:none;left:50%;top:3px;transform:translateX(-50%)}
-.book-controls:has(>.book-tools[hidden]):not(:has(#join-box:not([hidden]))){display:none}
-.book-controls details:only-child,.book-controls:has(.book-tools[hidden]) details summary{padding-top:0}
 .band-choices{margin:8px 0 12px;border:0;padding:0;min-width:0}.band-choices legend{font-size:15px;color:#466151;padding:0;margin-bottom:5px;font-weight:650}
 .band-choice-list{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.band-choice-list button{min-width:0;border:1px solid #b9c1a9;background:#f6f4e7;border-radius:4px;display:flex;align-items:center;justify-content:center;gap:6px;padding:5px 3px;min-height:54px;font-size:16px;color:#1e3e32}.band-choice-list img{width:38px;height:42px;object-fit:contain;mix-blend-mode:multiply}.band-choice-list button[aria-pressed=true]{background:#dce8d5;border:2px solid #21543f;font-weight:800}.band-choice-list button[aria-pressed=true] span:after{content:" ✓";color:#234631}.band-choice-list button:disabled{opacity:.65}
-#phrase .lesson-head{margin-bottom:5px}#phrase .lesson-head h2{margin:0}.book-controls .turn{gap:6px}
+#phrase .lesson-head{margin-bottom:5px}#phrase .lesson-head h2{margin:0}
 @media(prefers-reduced-motion:reduce){.traveller{transition:none}}
 .traveller{transition:none}
 main[data-performing=true] .band-choices{margin-bottom:6px}
@@ -135,10 +129,9 @@ main[data-scene]:not([data-scene="lesson"])>.mast{display:none}
 .map-title p{color:#f5e5bf}
 .map-meta{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:7px 13px}
 .map-location{color:inherit;border-left-color:#d3ab6b}
-.map-credits,.map-meta summary{color:#fff7e7;background:#19352c;border:1px solid #d2c29c;border-radius:6px;padding:5px 10px;min-height:36px;font-size:13px;white-space:nowrap}
-.map-meta details{position:relative}
-.map-meta .local-links{position:absolute;right:0;top:100%;width:min(330px,85vw);overflow-wrap:anywhere;background:#fcf8eb;color:#233c33;border-radius:8px;padding:12px;box-shadow:0 6px 20px #182d2880}
-.map-meta .local-links p{color:inherit;letter-spacing:0}
+html[data-presenter] .map-title,html[data-presenter] main[data-scene="lesson"]>.mast{padding-right:126px}
+@media(max-width:580px){html[data-presenter] #role-label{display:none}}
+.map-credits{color:#fff7e7;background:#19352c;border:1px solid #d2c29c;border-radius:6px;padding:5px 10px;min-height:36px;font-size:13px;white-space:nowrap}
 .map-field{width:100%;height:min(100%,45vw);align-self:center;aspect-ratio:auto;border:0;box-shadow:0 0 32px #10292061}
 .map-console{
   min-height:0;align-self:end;background:linear-gradient(#20392dc2,#182e27);
@@ -185,14 +178,6 @@ main[data-scene="lesson"]>.mast{
   padding:6px var(--lesson-gutter);background:#203d34;color:#fff6df;
 }
 main[data-scene="lesson"] .mast-end button{color:#fff6df;background:transparent;border-color:#c5bc9f}
-main[data-scene="lesson"] #book-controls:not([hidden]){
-  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;
-  padding:0;margin:0;gap:5px 12px;background:transparent;border:0;
-}
-main[data-scene="lesson"] .phase-buttons{margin:0}
-main[data-scene="lesson"] .book-tools{gap:4px 9px}
-main[data-scene="lesson"] .book-tools .turn{width:auto}
-main[data-scene="lesson"] :is(#book-controls button,.book-tools select){min-height:40px;padding:4px 9px}
 main[data-scene="lesson"] .page-line{margin:0 0 var(--lesson-gap)}
 main[data-scene="lesson"] .card{padding:clamp(10px,2dvh,25px);box-shadow:none}
 main[data-scene="lesson"] .lesson-head{padding-bottom:6px;margin-bottom:var(--lesson-gap)}
@@ -263,7 +248,6 @@ main[data-performing="true"] :is(.phrase-practice,.phrase-player){display:grid;a
 }
 /* Lesson slides and performance activities share the same uncluttered viewport. */
 main[data-scene="lesson"]{background:#f4f1e8}
-main[data-scene="lesson"] #book-controls{order:2}
 main:is([data-activity="pitch"],[data-activity="rhythm"]) #book-page{display:none}
 main[data-slide="true"] #book-page{
   flex:1;display:flex;flex-direction:column;gap:var(--lesson-gap);
@@ -380,11 +364,6 @@ main .beat-score.four-bars .beat-cell{padding:1px 0}
   <button id="journey-return" hidden>返回地圖</button></div>
 </section>
 <p class="activity-tip" id="activity-tip" hidden></p>
-<section id="book-controls" class="book-controls" hidden aria-label="教材控制">
-<div class="book-tools"><label>教材頁 <select id="page-select"></select></label><div class="turn"><button id="mission-back">地圖</button><button id="prev-page">上一頁</button><button id="next-page" class="primary">下一頁</button></div></div>
-<div id="phase-buttons" class="phase-buttons" role="group" aria-label="顯示給學生的內容"><button data-phase="read">講解</button><button data-phase="work">開放練習</button><button data-phase="review">一起核對</button></div>
-<details id="join-box" hidden><summary>學生加入課堂</summary><div class="local-links"><p>學生用同一 Wi-Fi，在 Safari 開啟這條連結。</p><a id="join-link" target="_blank" rel="noopener"></a><p><a id="teacher-ipad" target="_blank" rel="noopener">老師 iPad 控制連結</a></p></div></details>
-</section>
 <p id="connection" role="status"></p>
 <section id="book-page" hidden>
 <div class="slide-heading" id="slide-heading" hidden>
@@ -1061,7 +1040,8 @@ function showHistory(page,phase,answer){
 const params=new URLSearchParams(location.search);
 const roomId=params.get('room');
 const view=params.get('view');
-const controller=view==='teacher' && window.parent!==window;
+const controller=view==='presenter' && window.parent!==window;
+if(controller)document.documentElement.dataset.presenter='true';
 let pageIndex=-1,phase='',revision=-1;
 // A path stop is shared by the class. Instruments, answers and audio stay on each iPad.
 const trail=[[5,83],[14,76],[25,70],[34,71],[47,76],[59,65],[73,70],[85,76]];
@@ -1083,8 +1063,6 @@ function showAdventure(page,previousPosition){
   const main=document.querySelector('main');
   main.dataset.scene=scene;
   main.dataset.activity=lesson&&phase==='work'?page.tab:'';
-  const join=$('join-box'),joinParent=lesson?$('book-controls'):$('map-meta');
-  if(join.parentElement!==joinParent){join.open=false;joinParent.append(join)}
   main.dataset.performing=String(lesson&&phase==='work'&&['phrase','room'].includes(page.tab));
   $('adventure').hidden=lesson||ended;
   $('journey-success').hidden=!ended;
@@ -1095,9 +1073,6 @@ function showAdventure(page,previousPosition){
   $('slide-heading').hidden=!showSlide;
   $('activity-tip').hidden=!showTip;
   $('activity-tip').textContent=showTip?page.practiceTip:'';
-  $('book-controls').hidden=!canLead;
-  $('book-controls').querySelector('.book-tools').hidden=!lesson;
-  $('phase-buttons').hidden=!lesson;
   $('map-actions').hidden=!canLead;
   $('walk-keys').hidden=!map;
   $('walk-left').disabled=position===0;$('walk-right').disabled=position===trail.length-1;
@@ -1129,9 +1104,6 @@ function showAdventure(page,previousPosition){
       $('slide-main-copy').textContent=phase==='review'?page.answer:page.text;
       $('slide-task').textContent=phase==='read'?page.action:'';
     }
-    $('next-page').textContent=pages[pageIndex+1]?'下一頁':'完成旅程';
-    $('next-page').disabled=false;
-    $('phase-buttons').querySelector('[data-phase=work]').textContent='課堂練習';
     return;
   }
   if(ended)return;
@@ -1175,12 +1147,19 @@ guides.forEach((guide,i)=>{
 });
 $('walk-left').onclick=()=>travel(position-1);$('walk-right').onclick=()=>travel(position+1);
 $('map-talk').onclick=speak;$('map-enter').onclick=enterMission;
-$('map-back').onclick=$('mission-back').onclick=returnToMap;
+$('map-back').onclick=returnToMap;
 document.addEventListener('keydown',e=>{
-  if(!canLead||scene!=='map'||e.altKey||e.ctrlKey||e.metaKey||e.target.closest('input,select,textarea,summary,a'))return;
-  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
-    e.preventDefault();if(!e.repeat)travel(position+(e.key==='ArrowLeft'?-1:1));
-  }else if(e.key==='Enter'&&!e.target.closest('button')){
+  if(!canLead||e.altKey||e.ctrlKey||e.metaKey||document.querySelector('dialog[open]'))return;
+  if(e.key==='Escape'){
+    parent.postMessage({type:'jianpu-close-menu'},location.origin);
+    return;
+  }
+  if(e.target.closest('input,select,textarea,summary,a'))return;
+  if((scene==='map'||scene==='lesson')&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){
+    e.preventDefault();
+    const direction=e.key==='ArrowLeft'?-1:1;
+    if(!e.repeat){if(scene==='map')travel(position+direction);else stepPage(direction)}
+  }else if(scene==='map'&&e.key==='Enter'&&!e.target.closest('button')){
     e.preventDefault();if(!e.repeat)speak();
   }
 });
@@ -1219,8 +1198,6 @@ function updateBook(index,nextPhase,rev,nextScene='lesson',spot=guideSpot(pages[
   pageIndex=index;phase=nextPhase;revision=rev;
   const page=pages[index],answer=work[page.id]||{};
   $('book-page').hidden=scene!=='lesson';
-  $('page-select').value=String(index);$('prev-page').disabled=index===0;$('next-page').disabled=index===pages.length-1;
-  for(const b of $('phase-buttons').children)b.setAttribute('aria-pressed',String(b.dataset.phase===phase));
   $('page-mark').textContent='第 '+(index+1)+'／'+pages.length+' 頁　'+page.title;
   $('phase-mark').textContent=phases[phase];
   for(const id of ['pitch','rhythm','phrase','room'])$(id).hidden=true;
@@ -1382,7 +1359,7 @@ function sendPlayback(type,playing,kind){
   parent.postMessage({type,playing,kind,story:{page:pageIndex,phase,scene,spot:position}},location.origin);
 }
 function requestClassroomState(){
-  if(parent!==window)parent.postMessage({type:'jianpu-ready'},location.origin);
+  if(parent!==window)parent.postMessage({type:'jianpu-ready',titles:pages.map(p=>p.title)},location.origin);
 }
 window.addEventListener('message',event=>{
   if(event.origin!==location.origin||event.source!==parent||event.data?.type!=='jianpu-state')return;
@@ -1407,13 +1384,9 @@ document.addEventListener('visibilitychange',()=>{
     stopRoom();sharedGuideLast=0;sharedExampleKey='';
   }else requestClassroomState();
 });
+if(controller)document.addEventListener('pointerdown',()=>parent.postMessage({type:'jianpu-close-menu'},location.origin));
 window.addEventListener('pageshow',event=>{if(event.persisted)requestClassroomState()});
-pages.forEach((p,i)=>$('page-select').add(new Option((i+1)+'　'+p.title,i)));
-$('prev-page').onclick=()=>stepPage(-1);
-$('next-page').onclick=()=>stepPage(1);
-$('page-select').onchange=e=>changeBook(Number(e.target.value),'read');
-for(const b of $('phase-buttons').children)b.onclick=()=>changeBook(pageIndex,b.dataset.phase);
-$('role-label').textContent=controller?'教師控制台':view==='student'?'箏 · 試奏':'課堂投影';
+$('role-label').textContent=view==='student'?'箏 · 試奏':'課堂投影';
 document.querySelector('main').hidden=true;
 requestClassroomState();
 </script>
